@@ -18,7 +18,7 @@ namespace OFFalloutEditor
             string left;
             if (DialogueTerms.Conditions.TryGetValue(c.Kind, out DialogueTerm term))
             {
-                left = term.Write(c.Ref, c.Extra, 0);
+                left = term.Write(c.Ref, c.Extra, 0, DialogueRules.SharedKey(c.Text));
                 if (term.YesNo) return DialogueRules.Compare(1, c.Op, c.Value) ? left : "(not " + left + ")";
                 return "(" + left + " " + Ops[(int)c.Op] + " " + Num(c.Value) + ")";
             }
@@ -119,7 +119,7 @@ namespace OFFalloutEditor
                 case ActionKind.CallPart: sb.Append(pad).Append("call ").Append(a.Text).Append(";\r\n"); break;
                 case ActionKind.DebugNote: sb.Append(pad).Append("debug_msg(").Append(DialogueScript.Tidy(a.Script)).Append(");\r\n"); break;
                 default:
-                    if (DialogueTerms.Actions.TryGetValue(a.Kind, out DialogueTerm term)) foreach (string line in term.Write(a.Ref, a.Extra, a.Value, DialogueTexts.Clean(a.Text).Replace("\"", "")).Split((char)10)) sb.Append(pad).Append(line).Append("\r\n");
+                    if (DialogueTerms.Actions.TryGetValue(a.Kind, out DialogueTerm term)) foreach (string line in term.Write(a.Ref, a.Extra, a.Value, a.Kind == ActionKind.SharedValue || a.Kind == ActionKind.AddSharedValue ? DialogueRules.SharedKey(a.Text) : DialogueTexts.Clean(a.Text).Replace("\"", "")).Split((char)10)) sb.Append(pad).Append(line).Append("\r\n");
                     break;
             }
         }

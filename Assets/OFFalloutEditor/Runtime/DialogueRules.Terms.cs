@@ -60,7 +60,7 @@ namespace OFFalloutEditor
             string op = OpWords[(int)c.Op] + " " + c.Value;
             if (c.Kind == CondKind.Variable) return IsNot(c) ? c.Text + " is not set" : c.Op == CondOp.NotEqual && c.Value == 0 ? c.Text + " is set" : c.Text + " " + op;
             if (!DialogueTerms.Conditions.TryGetValue(c.Kind, out DialogueTerm t)) return null;
-            string says = Say(t, c.Ref, c.Extra, c.Value, "", names, protos);
+            string says = Say(t, c.Ref, c.Extra, c.Value, c.Text ?? "", names, protos);
             return t.YesNo ? (Compare(1, c.Op, c.Value) ? "" : "Not: ") + says : says + " " + op;
         }
 
@@ -98,7 +98,21 @@ namespace OFFalloutEditor
         }
 
         /// <summary>The name a value has in the test character: its script.</summary>
-        public static string Key(DialogueCondition c) { return c.Kind == CondKind.Variable ? c.Text : DialogueTerms.Conditions[c.Kind].Write(c.Ref, c.Extra, 0); }
+        public static string Key(DialogueCondition c) { return c.Kind == CondKind.Variable ? c.Text : DialogueTerms.Conditions[c.Kind].Write(c.Ref, c.Extra, 0, SharedKey(c.Text)); }
+
+        /// <summary>
+        /// The name sfall keeps a shared value under: exactly eight characters. A name of eight stays as it is; a shorter one is filled up;
+        /// a longer one keeps its first four letters and gets four more from all of its letters, so that two long names rarely meet.
+        /// </summary>
+        public static string SharedKey(string name)
+        {
+            string s = (name ?? "").Replace("\"", "").Replace("\\", "");
+            if (s.Length == 8) return s;
+            if (s.Length < 8) return s.PadRight(8, '_');
+            uint h = 2166136261;
+            foreach (char ch in s) h = (h ^ ch) * 16777619;
+            return s.Substring(0, 4) + ((h ^ (h >> 16)) & 0xFFFF).ToString("X4");
+        }
 
         private static int ActualTerm(DialogueCondition c, TestCharacter p)
         {
@@ -146,6 +160,8 @@ namespace OFFalloutEditor
                 case ActionKind.LocalFlagOff: p.Locals[a.Ref] = p.Local(a.Ref) & ~a.Extra; return null;
                 case ActionKind.SetMapVar: p.Other[Of(CondKind.MapVar)] = a.Value; return null;
                 case ActionKind.AddMapVar: p.Add(Of(CondKind.MapVar), a.Value); return null;
+                case ActionKind.SharedValue: p.Other[DialogueTerms.Conditions[CondKind.SharedValue].Write(0, 0, 0, SharedKey(a.Text))] = a.Value; return null;
+                case ActionKind.AddSharedValue: p.Add(DialogueTerms.Conditions[CondKind.SharedValue].Write(0, 0, 0, SharedKey(a.Text)), a.Value); return null;
                 case ActionKind.Caps: p.Items[ProtoCaps] = System.Math.Max(0, p.Item(ProtoCaps) + a.Value); return null;
                 case ActionKind.NpcCaps: p.Add(Of(CondKind.NpcCaps), a.Value); return null;
                 case ActionKind.MarkArea: p.Other[Of(CondKind.AreaKnown)] = a.Value; return null;

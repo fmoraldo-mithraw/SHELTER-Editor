@@ -87,7 +87,7 @@ namespace OFFalloutEditor
             ActionKind.RadiationUp, ActionKind.RadiationDown, ActionKind.TrainSkill, ActionKind.GivePerk, ActionKind.MarkArea, ActionKind.WorldMap,
             ActionKind.HurtPlayer, ActionKind.Explosion, ActionKind.CritterAppears, ActionKind.EnemyAppears, ActionKind.ItemAppears,
             ActionKind.ObjectOpens, ActionKind.ObjectUnlocks, ActionKind.ObjectLocks, ActionKind.ObjectGone, ActionKind.ShowEndings,
-            ActionKind.SharedValue, ActionKind.RunScript
+            ActionKind.SharedValue, ActionKind.AddSharedValue, ActionKind.RunScript
         };
 
         public static SceneryScript Create(string title, string name) { var s = new SceneryScript { Title = title, Name = name }; s.AddRule(); return s; }

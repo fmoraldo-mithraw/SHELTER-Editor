@@ -100,7 +100,7 @@ namespace OFFalloutEditor
             testCharacter.Skills[skill] = IntSlider(GameNames.Skills[skill], testCharacter.Skills[skill], 0, 300);
             Bold("Items, variables, perks");
             Mini("Everything the dialogue checks, with the test character's value. Change a value and click Restart.");
-            foreach (DialogueCondition c in graph.AllConditionLists().SelectMany(l => l).Where(c => c.Kind >= CondKind.Item && c.Kind != CondKind.Karma && c.Kind != CondKind.Script).GroupBy(c => c.Kind + ":" + c.Ref + ":" + (c.Kind == CondKind.Variable ? c.Text : c.Kind > CondKind.Script ? c.Extra.ToString() : "")).Select(g => g.First()).Take(80))
+            foreach (DialogueCondition c in graph.AllConditionLists().SelectMany(l => l).Where(c => c.Kind >= CondKind.Item && c.Kind != CondKind.Karma && c.Kind != CondKind.Script).GroupBy(c => c.Kind + ":" + c.Ref + ":" + (c.Kind == CondKind.Variable || c.Kind == CondKind.SharedValue ? c.Text : c.Kind > CondKind.Script ? c.Extra.ToString() : "")).Select(g => g.First()).Take(80))
                 if (c.Kind > CondKind.Script) EditTestTerm(c); else EditTestValue(c);
             GUILayout.EndVertical();
         }

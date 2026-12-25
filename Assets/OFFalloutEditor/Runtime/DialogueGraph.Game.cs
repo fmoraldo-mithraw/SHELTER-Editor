@@ -82,7 +82,7 @@ namespace OFFalloutEditor
                     if (a.Kind == ActionKind.Remember && a.Tests.Count == 0) issues.Add(n.Title + ": \"Remember an answer\" has no question.");
                     if ((a.Kind == ActionKind.DebugNote || a.Script.Length > 0) && DialogueScript.TestProblem(a.Script) is string wrong) issues.Add(n.Title + ": a value in script cannot run: " + wrong + ".");
                     if (a.HasWords && a.Text.Length == 0 && a.Msg == 0) issues.Add(n.Title + ": a message has no words.");
-                    if (a.Kind == ActionKind.SharedValue && (a.Text.Length != 8 || a.Text.Contains("\""))) issues.Add(n.Title + ": the name of a shared value must have exactly 8 letters.");
+                    if ((a.Kind == ActionKind.SharedValue || a.Kind == ActionKind.AddSharedValue) && a.Text.Trim().Length == 0) issues.Add(n.Title + ": a shared value has no name.");
                 }
         }
 

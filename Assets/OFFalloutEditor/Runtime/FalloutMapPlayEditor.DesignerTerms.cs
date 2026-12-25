@@ -80,7 +80,7 @@ namespace OFFalloutEditor
             DialogueTerms.Conditions.TryGetValue(c.Kind, out DialogueTerm t);
             if (t == null && c.Kind != CondKind.Variable) return false;
             if (t == null) DrawVariableName(ref c.Text, k);
-            else { DrawAbout(t.Ref, ref c.Ref, k); DrawExtra(t, ref c.Extra, k); }
+            else { DrawAbout(t.Ref, ref c.Ref, k); DrawExtra(t, ref c.Extra, k); if (c.Kind == CondKind.SharedValue) DrawVariableName(ref c.Text, k); }
             if (t != null && t.YesNo)
             {
                 bool yes = DialogueRules.Compare(1, c.Op, c.Value);
@@ -118,7 +118,7 @@ namespace OFFalloutEditor
                 if (t.Value == DialogueTerms.HexValue && t.Ref != TermRef.Placed)
                     HexButton("Which hex?", a.Value, a.Extra, (hex, level) => { a.Value = hex; a.Extra = level; graphDirty = designerOpen || graphDirty; });
                 if (a.Kind == ActionKind.PlaySound) Words(k + "sound", ref a.Text);
-                if (a.Kind == ActionKind.SharedValue) DrawVariableName(ref a.Text, k);
+                if (a.Kind == ActionKind.SharedValue || a.Kind == ActionKind.AddSharedValue) DrawVariableName(ref a.Text, k);
                 return true;
             }
             if (a.HasWords)

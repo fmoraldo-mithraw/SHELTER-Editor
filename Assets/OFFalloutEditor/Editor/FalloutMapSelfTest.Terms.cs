@@ -59,6 +59,7 @@ namespace OFFalloutEditor
         {
             var c = new DialogueCondition { Kind = k, Ref = k == CondKind.Karma || k == CondKind.Level || k == CondKind.Gender ? 0 : k == CondKind.OtherStat ? 9 : 2, Extra = 1, Op = CondOp.AtLeast, Value = 3 };
             if (k == CondKind.Variable) c.Text = "kept";
+            if (k == CondKind.SharedValue) c.Text = "CRFT_FOD";
             if (k == CondKind.Script) c.Text = "tile_num(dude_obj) == 5";
             if (k == CondKind.Script || DialogueTerms.Conditions.TryGetValue(k, out DialogueTerm t) && t.YesNo) { c.Op = CondOp.NotEqual; c.Value = 0; }
             return c;
@@ -72,7 +73,7 @@ namespace OFFalloutEditor
             if (a.HasWords) a.Text = "Words of " + k;
             else if (a.HasVariable) a.Text = "kept";
             else if (k == ActionKind.PlaySound) a.Text = "WHN1XXX1";
-            else if (k == ActionKind.SharedValue) a.Text = "CRFT_FOD";
+            else if (k == ActionKind.SharedValue || k == ActionKind.AddSharedValue) a.Text = "CRFT_FOD";
             else if (k == ActionKind.RunScript) a.Text = "animate_stand_obj(self_obj);";
             else if (k == ActionKind.DebugNote) a.Script = "\"note\"";
             if (k == ActionKind.Remember) a.Tests.Add(Sample(CondKind.GlobalVar));

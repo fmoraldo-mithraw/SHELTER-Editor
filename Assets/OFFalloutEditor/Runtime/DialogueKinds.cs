@@ -14,7 +14,7 @@ namespace OFFalloutEditor
         public static readonly CondKind[] CondOrder = new[] {
             CondKind.Skill, CondKind.Stat, CondKind.OtherStat, CondKind.Level, CondKind.Gender, CondKind.Perk, CondKind.Trait, CondKind.Karma, CondKind.Health, CondKind.PlayerIsHurt, CondKind.Poisoned,
             CondKind.Item, CondKind.HasItem, CondKind.Caps, CondKind.Wears, CondKind.HoldsWeapon, CondKind.InParty, CondKind.PartySize, CondKind.RoomForFollower, CondKind.Quest, CondKind.GlobalVar, CondKind.GlobalFlag, CondKind.GlobalPart,
-            CondKind.LocalVar, CondKind.LocalFlag, CondKind.MapVar, CondKind.Variable, CondKind.Hour, CondKind.Days, CondKind.Month, CondKind.MonthDay, CondKind.OnMap, CondKind.InTown, CondKind.AreaKnown, CondKind.FirstVisit }
+            CondKind.LocalVar, CondKind.LocalFlag, CondKind.MapVar, CondKind.SharedValue, CondKind.Variable, CondKind.Hour, CondKind.Days, CondKind.Month, CondKind.MonthDay, CondKind.OnMap, CondKind.InTown, CondKind.AreaKnown, CondKind.FirstVisit }
             .Concat(DialogueTerms.Conditions.Keys.Where(k => k.ToString().StartsWith("Npc") || k == CondKind.SeesPlayer)).Concat(new[] { CondKind.LineExists, CondKind.Script }).ToArray();
         public static readonly ActionKind[] ActionOrder = new[] {
             ActionKind.GiveItem, ActionKind.TakeItem, ActionKind.HandOver, ActionKind.Caps, ActionKind.GiveXp, ActionKind.Karma, ActionKind.SetQuest, ActionKind.SetGlobal, ActionKind.AddGlobal, ActionKind.GlobalFlagOn, ActionKind.GlobalFlagOff,

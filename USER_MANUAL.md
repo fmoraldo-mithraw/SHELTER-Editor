@@ -589,6 +589,9 @@ It needs sfall 4.4 (or 3.8.40) or newer, or Fallout 2 CE. Fallout 1 has no `mods
 
 - **Choose item...**, **How many it makes** — the `output` of the recipe. The picture sizes `pic_w` and `pic_h` are set from the item's inventory picture.
 - **Unlocked by variable** — the `gvar` line: the name of an sfall global (exactly 8 letters) or the number of a global variable. A dialogue sets the first kind with the result **Set a shared value (sfall)**.
+
+**Shared values (sfall): story variables without a limit.** The game has a fixed number of global variables, and a mod that adds one shifts the saved games of every other mod. A shared value has a name instead of a number, is saved with the game, and there are as many as you like. In the dialogue designer: the condition **Shared value (sfall)** compares one with a number, the results **Set a shared value (sfall)** and **Add to a shared value (sfall)** change it. A value never set is 0. The name may have any length: sfall keeps it under exactly eight characters, so a name of eight is used as it is, a shorter one is filled up with `_`, and a longer one keeps its first four letters and gets four more worked out from the whole name. The Pip-Boy quest list and the ending slides read global variables only.
+
 - **Components** (`input1`, `input2`...), **Tools** (`tool1`...) and **Skills** (`skill1`...) — each line is needed. Items of one line replace each other; skills of one line are added up.
 - **Needs a schematic** and **Can be taken apart again** — the `schema` and `undo` lines.
 - **Save recipes** writes the file into the open mod, or into the `data` folder. Lines that you did not change keep every byte, also their notes. New problems must be fixed before saving; problems the mod already had do not stop it.
