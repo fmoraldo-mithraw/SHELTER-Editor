@@ -105,10 +105,10 @@ namespace OFFalloutEditor
             return wide.SelectMany(c => Enumerable.Range(from, to - from + 1).Select(a => At(row, a, c))).ToList();
         }
 
-        /// <summary>The longest part of a street that has ground under all of its width. False when that is too short for a street.</summary>
+        /// <summary>The longest part of a street with ground under all of its width and no house in the way. False when that is too short.</summary>
         private bool Shorten(bool row, int across, int from, int to, string kind, out int first, out int last)
         {
-            IEnumerable<int> gaps = Cells(row, across, from, to, ref kind).Where(ground.Bare.Contains);
+            IEnumerable<int> gaps = Cells(row, across, from, to, ref kind).Where(c => ground.Bare.Contains(c) || ground.Houses.Contains(c));
             var bare = new HashSet<int>(gaps.Select(c => row ? c % TownPlan.Size : c / TownPlan.Size));
             first = last = from;
             int most = 0;

@@ -76,12 +76,16 @@ namespace OFFalloutEditor
         {
             var list = new List<string>();
             if (IsKnownByNumber(p.Pid)) list.Add(copy ? "The game knows " + p.Name + " by its number. The copy gets its values, but not the special things only that number does." : "The game knows this one by its number. Some of what it does is not in these values.");
-            if (copy) return list;
             List<ProtoInfo> file = ProtoWriter.SameFile(db, p), text = ProtoWriter.SameText(db, p);
+            // What it is stands in the English texts. A name of its own gets a new number, and the editor writes that only in the game's language.
+            bool english = p.EnglishName.Length > 0, own = copy || text.Count > 0 && !now.SameText(saved);
+            string was = Role(english ? p.EnglishName : saved.Name), next = Role(english && !own ? p.EnglishName : now.Name);
+            if (now.Type == (int)ObjectType.Scenery && was != next && (english || !copy))
+                list.Add("This editor finds blocking hexes, windows, wall lamps and pictures by their English name. With its new text it counts "
+                    + (next.Length > 0 ? "as a " + next : "no longer as a " + was) + ".");
+            if (copy) return list;
             if (file.Count > 0) list.Add(Count(file.Count, "other number uses", "other numbers use") + " the same file and will change too: " + Names(file) + ".");
             if (text.Count > 0) list.Add("It shares its name with " + Names(text) + ". A new name here gets its own text; the others keep theirs.");
-            if (now.Type == (int)ObjectType.Scenery && p.EnglishName.Length == 0 && Role(now.Name) != Role(saved.Name))
-                list.Add("This editor finds blocking hexes, windows, wall lamps and pictures by their name. With this new name it counts " + (Role(now.Name).Length > 0 ? "as a " + Role(now.Name) : "no longer as a " + Role(saved.Name)) + ".");
             return list;
         }
 

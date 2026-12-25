@@ -23,6 +23,9 @@ namespace OFFalloutEditor
             return null;
         }
 
+        /// <summary>True when only the write folder has the file in this language. An English one below does not count.</summary>
+        public bool OnlyInDataFolder(string relativePath) { return InDataFolder(relativePath) && UnderData(Localized(relativePath)) == null; }
+
         /// <summary>True when the write folder itself has the file.</summary>
         public bool InDataFolder(string relativePath) { return System.IO.File.Exists(GameList.PathOf(this, relativePath)); }
     }

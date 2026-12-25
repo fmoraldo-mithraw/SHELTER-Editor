@@ -86,7 +86,8 @@ namespace OFFalloutEditor
             foreach (ProtoInfo p in protos.Catalog)
             {
                 if (PidUtil.TypeOf(p.Pid) != type) continue;
-                if (s.Length > 0 && !(p.Name + " " + p.SubtypeName + " " + ((uint)p.Pid).ToString("X8")).ToLowerInvariant().Contains(s)) continue;
+                string names = p.Name + " " + p.EnglishName;
+                if (s.Length > 0 && !(names + " " + p.SubtypeName + " " + ((uint)p.Pid).ToString("X8")).ToLowerInvariant().Contains(s)) continue;
                 stripProtos.Add(p);
             }
         }

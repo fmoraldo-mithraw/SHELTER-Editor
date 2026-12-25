@@ -21,6 +21,19 @@ namespace OFFalloutEditor
             bool leaves = after.All(k => Found(RuleStart.Leaves, k) == 1 && Found(RuleStart.Enters, k) == 0);
             Check(leaves && Found(RuleStart.WalksIn, ActionKind.Explosion, ActionKind.Explosion) == 1 && Found(RuleStart.WalksIn, ActionKind.Explosion) == 0,
                 "Place scripts: a fight when the player leaves, and two explosions at once, are refused");
+            // Two explosions that exclude each other are fine, and so is what a roll that is switched off would do.
+            SceneryScript mine = PlaceRules.Create(ScriptHome.Area, "x", "MTEST1"), bye = PlaceRules.Create(ScriptHome.Map, "x", "MTEST2");
+            foreach (int hex in new[] { 20100, 20300 })
+            {
+                var blast = new DialogueAction { Kind = ActionKind.Explosion, Ref = 20, Value = hex };
+                blast.When.Add(new DialogueCondition { Kind = CondKind.GlobalVar, Ref = 1 });
+                mine.Rules[0].Results.Add(blast);
+            }
+            bye.Rules[0].Start = RuleStart.Leaves; bye.Rules[0].Says = "Bye.";
+            bye.Rules[0].Fails.Add(new DialogueAction { Kind = ActionKind.HurtPlayer, Value = 5 });
+            int hidden = bye.Problems().Count;
+            bye.Rules[0].Check = CheckKind.SkillRoll;
+            Check(mine.Problems().Count == 0 && hidden == 0 && bye.Problems().Count == 1, "Place scripts: explosions with conditions, and the results of a roll that is off, do not stop a script");
         }
 
         /// <summary>A walk stops before the player is moved, and a long pause does not keep a rule from its first time.</summary>
@@ -36,6 +49,22 @@ namespace OFFalloutEditor
             string later = w.Do("spatial_p_proc");
             Check(first == "reg_anim_func 2,<dude>; move_to <dude>,20105,0" && soon == "" && later == first,
                 "Script area: the player stops walking before they are moved, and a pause of a day starts after the first time (" + string.Join(" | ", first, soon, later) + ")");
+        }
+
+        /// <summary>A rule of every minute waits until the map is open, also when a rule of the arrival lets time pass.</summary>
+        private static void TestPlaceOpening(GameFileSystem fs, string sslc)
+        {
+            SceneryScript s = PlaceRules.Create(ScriptHome.Map, "Late", "MLATE1");
+            s.Memory = 0;
+            s.Rules[0].Results.Add(new DialogueAction { Kind = ActionKind.PassTime, Value = 60 });
+            SceneryRule away = PlaceRules.AddTo(s);
+            away.Start = RuleStart.EveryMinute; away.Goes = PlayerGoes.Map; away.Map = 3;
+            PlaceWorld w = PlayPlace(fs, sslc, s);
+            if (w == null) return;
+            string enter = w.Do("map_enter_p_proc"), opening = w.Do("map_update_p_proc");
+            w.Time += 10;
+            string later = w.Do("map_update_p_proc");
+            Check(enter == "game_time_advance 36000" && opening == "" && later == "load_map 3,0", "Map script: a rule of every minute waits until the map is open (" + string.Join(" | ", enter, opening, later) + ")");
         }
 
         /// <summary>The open script belongs to the map in its tab: it goes along with Save As, and not to another map of the same name.</summary>

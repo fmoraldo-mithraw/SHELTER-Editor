@@ -29,8 +29,11 @@ namespace OFFalloutEditor
             StoryBook.Move(now.Slides, 0, 1);
             int same = now.NewProblems(old, 20, null).Count;
             now.Slides[1].Gvar = 98;
-            Check(now.Problems(20, null).Count == 2 && same == 0 && now.NewProblems(old, 20, null).Count == 1, "Story: a problem the game had already does not stop a save when its line moves");
+            int more = now.NewProblems(old, 20, null).Count;
+            now.Slides[0].Value = 7; now.Slides[1].Gvar = 5; now.Slides[0].Voice = old.Slides[1].Voice = "nar_town10";
+            Check(same == 0 && more == 1 && now.NewProblems(old, 20, null).Count == 0, "Story: a problem the game had already does not stop a save when its line moves");
 
+            now = StoryBook.Load(fs);
             now.Deaths[0].Words = string.Join("\n", Enumerable.Repeat(new string('a', 49), 10));
             bool tooLong = now.Problems(0, null).Any(p => p.StartsWith("Death 1: the text is too long by 19", StringComparison.Ordinal));
             now.Deaths[0].Words = new string('a', 100) + " " + new string('b', 100);
@@ -62,7 +65,7 @@ namespace OFFalloutEditor
                 Check(asked && taken && made.Voice == "free_1" && made.Words == "Changed by hand." && hand.Get<Action>("pendingModalYes") == null, "Story: a narrator file with a text is shown before it is taken over, and a free name is taken at once");
                 hand.Set("storyVoiceFor", made); hand.Set("storyVoice", "typed");
                 hand.Call("SaveStory");
-                Check(hand.Get<string>("pendingModalTitle").Contains("narrator file") && hand.Get<bool>("storyDirty"), "Story: a name that is typed but not used stops the save");
+                Check((bool)hand.Call("VoiceWaits") && hand.Get<string>("pendingModalTitle").Contains("narrator file") && hand.Get<bool>("storyDirty"), "Story: a name that is typed but not used stops the save");
                 object before = hand.Get<EndingPictures>("endingPictures");
                 hand.Set("keepGameEdits", true);
                 hand.Call("TryLoadGameFolder", dir, false);

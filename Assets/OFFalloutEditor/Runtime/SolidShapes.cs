@@ -54,7 +54,7 @@ namespace OFFalloutEditor
             // The maps only show direction 0; a turned picture can cover other hexes.
             if (frame != null && frame.Direction == 0 && Learned.TryGetValue(Key(container, frame.Path), out Shape known)) return known;
             db.TryGet(o.Pid, out ProtoInfo proto);
-            if (StaysOpen(container, proto.Name)) return Nothing;
+            if (StaysOpen(container, proto.KindName)) return Nothing;
             if (frame == null) return new Shape(new[] { Vector2Int.zero }, false);
             return guesses.GetValue(frame, f => new Shape(GuessFor(f, container), false));
         }

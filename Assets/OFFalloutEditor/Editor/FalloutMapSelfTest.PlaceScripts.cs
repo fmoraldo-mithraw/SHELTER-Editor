@@ -45,6 +45,7 @@ namespace OFFalloutEditor
                     case "roll_vs_skill": return 1;
                     case "is_success": return RollWorks ? 1 : 0;
                     case "message_str": return words[I(1)];
+                    case "game_time_advance": Time += I(0); Did.Add("game_time_advance " + a[0]); return 0;
                     case "display_msg": Did.Add("says " + a[0]); return 0;
                     case "tile_contains_pid_obj": return "<" + string.Join(",", a) + ">";
                     case "create_object_sid": Did.Add("makes " + string.Join(",", a)); return "<new>";
@@ -103,6 +104,7 @@ namespace OFFalloutEditor
                     TestMapPlayed(fs, sslc, town);
                     TestPlaceKeeps(fs, sslc);
                     TestPlaceMoves(fs, sslc);
+                    TestPlaceOpening(fs, sslc);
                 }
             }
             finally { try { Directory.Delete(dir, true); } catch (IOException) { } }

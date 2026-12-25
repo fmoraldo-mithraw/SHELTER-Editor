@@ -71,7 +71,8 @@ namespace OFFalloutEditor
                 else if (wantedType >= 0 && PidUtil.TypeOf(info.Pid) != wantedType) continue;
                 if (search.Length > 0)
                 {
-                    string hay = (info.Name + " " + info.TypeName + " " + info.SubtypeName + " " + ((uint)info.Pid).ToString("X8") + " " + info.Pid).ToLowerInvariant();
+                    string names = info.Name + " " + info.EnglishName;
+                    string hay = (names + " " + info.TypeName + " " + info.SubtypeName + " " + ((uint)info.Pid).ToString("X8") + " " + info.Pid).ToLowerInvariant();
                     if (!hay.Contains(search)) continue;
                 }
                 matches.Add(info);

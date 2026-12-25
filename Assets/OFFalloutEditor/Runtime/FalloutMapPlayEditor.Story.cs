@@ -69,9 +69,9 @@ namespace OFFalloutEditor
             if (selStory >= rows.Count) selStory = -1;
             GUILayout.BeginArea(new Rect(0, 0, UiWidth, TopBarHeight - 26f), panelStyle);
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(Tip("< Back", "Story back"))) storyOpen = false;
+            if (GUILayout.Button(Tip("< Back", "Story back")) && !VoiceWaits()) storyOpen = false;
             Divider();
-            if (GUILayout.Button(Tip(storySide == 0 ? "New ending" : storySide == 1 ? "New death" : "New holodisk"))) { NewStoryRow(); GUIUtility.ExitGUI(); }
+            if (GUILayout.Button(Tip(storySide == 0 ? "New ending" : storySide == 1 ? "New death" : "New holodisk"))) { if (!VoiceWaits()) NewStoryRow(); GUIUtility.ExitGUI(); }
             GUI.enabled = selStory >= 0;
             if (GUILayout.Button(Tip("Delete", "Story delete"))) { AskDeleteStoryRow(); GUIUtility.ExitGUI(); }
             GUI.enabled = selStory > 0;
@@ -104,6 +104,7 @@ namespace OFFalloutEditor
         {
             storyListScroll = BeginStoryScroll(storyListScroll);
             int side = GUILayout.Toolbar(storySide, UiTips.Tips(StorySides, "Story:"));
+            if (side != storySide && VoiceWaits()) GUIUtility.ExitGUI();
             if (side != storySide) { storySide = side; selStory = -1; openChoiceKey = null; GUIUtility.ExitGUI(); }
             storySearch = TextField("Find", storySearch);
             string s = (storySearch ?? "").Trim().ToLowerInvariant();
@@ -112,6 +113,7 @@ namespace OFFalloutEditor
                 string text = StoryRowText(rows[i], i);
                 if (s.Length > 0 && !(text + " " + rows[i].Words + " " + gameNames.Global(rows[i].Gvar)).ToLowerInvariant().Contains(s)) continue;
                 if (!GUILayout.Button(text.Length > 70 ? text.Substring(0, 70) + "..." : text, i == selStory ? accentStyleButton : GUI.skin.button)) continue;
+                if (i != selStory && VoiceWaits()) GUIUtility.ExitGUI();
                 selStory = i;
                 openChoiceKey = null;
                 GUIUtility.ExitGUI();
@@ -184,7 +186,7 @@ namespace OFFalloutEditor
         {
             try
             {
-                if (StoryVoiceOpen) { ShowMessage("Finish the narrator file first", "You typed another name at Narrator file. Click Use this name, or Keep the old name."); return; }
+                if (VoiceWaits()) return;
                 List<string> issues = story.NewProblems(StoryBook.Load(gameFs), gameNames.Globals.Count, endingPictures);
                 if (issues.Count > 0) { ShowMessage("Fix these first", string.Join("\n", issues.Take(20))); return; }
                 if (addedGlobals.Count > 0) gameFs.NeedVisible("data/vault13.gam");

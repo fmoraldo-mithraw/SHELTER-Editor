@@ -13,7 +13,6 @@ namespace OFFalloutEditor
             FalloutMap map = FalloutMap.CreateNew("OLD.MAP", FalloutGame.Fallout2);
             for (int s = 0; s < MapConstants.SquareCount; s++) map.Tiles[0][s] = (uint)MapConstants.NoTile << 16 | 5u;
             style.Stamp(map, 0, db, 91, 61, 121, 87);
-            uint[] roofs = map.Tiles[0].Select(t => t >> 16).ToArray();
             TownGround ground = TownGround.Of(map, 0, db);
             // Without its roof the rooms still count as a house, because walls close them in.
             FalloutMap open = map.Clone();
@@ -27,10 +26,10 @@ namespace OFFalloutEditor
                 if (TownFaults(plan, ground) is string f && f.Length > 0) faults += seed + ": " + f + "; ";
                 FalloutMap built = map.Clone();
                 TownBuilder.Build(built, 0, db, plan, streets, null, seed);
-                int lost = Enumerable.Range(0, roofs.Length).Count(s => (roofs[s] & 0x0FFF) > MapConstants.NoTile && built.Tiles[0][s] >> 16 != roofs[s]);
-                if (lost > 0) faults += seed + ": " + lost + " roof squares changed; ";
+                int lost = ground.Houses.Select(TownPlan.Mirror).Count(s => built.Tiles[0][s] != map.Tiles[0][s]);
+                if (lost > 0) faults += seed + ": " + lost + " squares of the house changed; ";
             }
-            Check(inside && faults.Length == 0, "Town: a house that stands there keeps its rooms and its roof in 60 towns " + faults);
+            Check(inside && faults.Length == 0, "Town: a house that stands there keeps its floor and its roof in 60 towns " + faults);
 
             var small = FalloutMap.CreateNew("SMALL.MAP", FalloutGame.Fallout2);
             bool Middle(int v) { return v >= 35 && v < 65; }

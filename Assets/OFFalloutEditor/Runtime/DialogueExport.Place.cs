@@ -58,7 +58,6 @@ namespace OFFalloutEditor
                 foreach (SceneryRule r in s.Rules.Where(PlaceRules.MovesOnArrival))
                     sb.Append("   if (fixed_param == ").Append(MoveTimer + r.Id).Append(") then move_to(dude_obj, ").Append(r.Hex).Append(", ").Append(r.Level).Append(");\r\n");
             // The game also runs this while the map opens, more than once, and forgets then where a rule sends the player. So the rules wait a second.
-            if (procedure == "map_enter_p_proc" && s.Rules.Any(r => r.Start == RuleStart.EveryMinute)) sb.Append("   map_opened := game_time;\r\n");
             bool update = procedure == "map_update_p_proc" && rules.Count > 0;
             if (update) sb.Append("   if (game_time >= (map_opened + 10)) then begin\r\n");
             if (rules.Count > 0) sb.Append("   rules_now := 0;\r\n");
@@ -72,6 +71,8 @@ namespace OFFalloutEditor
             if (timed) foreach (SceneryRule r in rules) sb.Append("   if (fixed_param == ").Append(FirstTimer + r.Id).Append(") then ").Append(Remember(g, WaitSlot(g, r), "0")).Append("\r\n");
             foreach (SceneryRule r in rules) sb.Append("   if ((rules_now bwand ").Append(Flag(r.Id)).Append(") != 0) then call Rule").Append(r.Id).Append(";\r\n");
             if (update) sb.Append("   end\r\n");
+            // Last, because a rule can let time pass.
+            if (procedure == "map_enter_p_proc" && s.Rules.Any(r => r.Start == RuleStart.EveryMinute)) sb.Append("   map_opened := game_time;\r\n");
             sb.Append("end\r\n");
         }
 

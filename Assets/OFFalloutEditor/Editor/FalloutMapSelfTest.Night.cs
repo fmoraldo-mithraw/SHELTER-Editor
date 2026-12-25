@@ -92,7 +92,8 @@ namespace OFFalloutEditor
                     uint[] Draw(int percent)
                     {
                         var px = new uint[W * H];
-                        MapScenePainter.Render(px, W, H, map, 0, art, 1f, left, top, out _, out _, scene: new MapScene { Light = new MapLighting(map, 0, percent, null) });
+                        var scene = new MapScene { Light = new MapLighting(map, 0, percent, null) };
+                        MapScenePainter.Render(px, W, H, map, 0, art, 1f, left, top, out _, out _, scene: scene);
                         return px;
                     }
                     uint[] day = Draw(100), night = Draw(40);

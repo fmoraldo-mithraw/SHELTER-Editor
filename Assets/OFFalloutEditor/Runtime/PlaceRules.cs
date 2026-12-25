@@ -88,7 +88,12 @@ namespace OFFalloutEditor
         }
 
         private static bool Leaves(SceneryRule r) { return Has(r, ActionKind.GoToMap, ActionKind.WorldMap); }
-        private static bool Has(SceneryRule r, params ActionKind[] kinds) { return r.Results.Concat(r.Fails).Any(a => kinds.Contains(a.Kind)); }
+
+        /// <summary>The results of a failed roll count only while there is a roll; the screen hides them otherwise.</summary>
+        private static bool Has(SceneryRule r, params ActionKind[] kinds)
+        {
+            return r.Results.Concat(r.Check != CheckKind.None ? r.Fails : new List<DialogueAction>()).Any(a => kinds.Contains(a.Kind));
+        }
 
         /// <summary>The procedures of the game that the rules of an area or a map need.</summary>
         public static IEnumerable<string> Procedures(SceneryScript s)

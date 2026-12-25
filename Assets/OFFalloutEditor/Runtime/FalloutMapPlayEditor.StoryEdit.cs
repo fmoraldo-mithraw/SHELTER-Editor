@@ -137,6 +137,14 @@ namespace OFFalloutEditor
             get { return storyVoiceFor != null && StoryRows.Contains(storyVoiceFor) && storyVoice != StoryBook.VoiceOf(storyVoiceFor); }
         }
 
+        /// <summary>True, with a message, while a typed name is not used yet: going on would drop it without a word.</summary>
+        private bool VoiceWaits()
+        {
+            if (!StoryVoiceOpen) return false;
+            ShowMessage("Finish the narrator file first", "You typed another name at Narrator file. Click Use this name, or Keep the old name.");
+            return true;
+        }
+
         private void AskVoice(StoryRow r, string name)
         {
             if (!DialogueDocument.IsValidName(name + ".MSG", out _)) { ShowMessage("Narrator file", "A name has 1 to 8 letters, numbers, _ or -."); return; }
@@ -158,8 +166,13 @@ namespace OFFalloutEditor
         {
             GUILayout.Space(6);
             GUILayout.Label("The narrator says");
+            // The text goes to the file of the name that counts, so it waits until the typed name does.
+            bool waits = StoryVoiceOpen && ReferenceEquals(storyVoiceFor, r);
+            GUI.enabled = !waits;
             string words = TextBox("storywords", r.Words, 110f);
-            if (words != r.Words) { story.SetWords(r, words); storyDirty = true; }
+            GUI.enabled = true;
+            if (waits) Mini("You typed another narrator file. Click Use this name or Keep the old name, then write.");
+            else if (words != r.Words) { story.SetWords(r, words); storyDirty = true; }
             string voice = StoryBook.VoiceOf(r);
             DrawVoiceName(r, voice);
             int others = story.Slides.Concat<StoryRow>(story.Deaths).Count(o => o != r && StoryBook.Same(StoryBook.VoiceOf(o), voice));

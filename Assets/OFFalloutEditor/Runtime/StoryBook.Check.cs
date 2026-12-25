@@ -6,7 +6,7 @@ namespace OFFalloutEditor
 {
     public sealed partial class StoryBook
     {
-        /// <summary>What is wrong with one row. The key says the same without the place in the list, which changes when rows move.</summary>
+        /// <summary>What is wrong with one row. The key names the row by the line it was read from, which stays when it is moved or changed.</summary>
         private struct Problem { public string Key, Text; }
 
         /// <summary>What is wrong, each with the name of what it is about. Globals is the number of the game's variables; 0 when it is not known.</summary>
@@ -35,7 +35,7 @@ namespace OFFalloutEditor
             for (int i = 0; i < Slides.Count; i++)
             {
                 EndingSlide s = Slides[i];
-                string at = "Ending " + (i + 1), key = "Ending " + s.Voice + " " + s.Gvar + " " + s.Value;
+                string at = "Ending " + (i + 1), key = "Ending " + s.Raw.Trim();
                 Common(at, key, s, s.Words);
                 Voice(at, key, s.Voice);
                 if (pictures?.Problem(s.Art) is string bad) Add(at, key, bad);
@@ -44,7 +44,7 @@ namespace OFFalloutEditor
             for (int i = 0; i < Deaths.Count; i++)
             {
                 DeathEnding d = Deaths[i];
-                string at = "Death " + (i + 1), key = "Death " + d.Voice + " " + d.Gvar + " " + d.Value;
+                string at = "Death " + (i + 1), key = "Death " + d.Raw.Trim();
                 Common(at, key, d, d.Words);
                 Voice(at, key, d.Voice);
                 if (d.Chance < 0 || d.Chance > 100) Add(at, key, "the chance goes from 0 to 100.");
@@ -56,7 +56,7 @@ namespace OFFalloutEditor
             for (int i = 0; i < Disks.Count; i++)
             {
                 Holodisk h = Disks[i];
-                string at = h.Name.Trim().Length > 0 ? "Holodisk " + h.Name.Trim() : "Holodisk " + (i + 1), key = "Holodisk " + h.NameId + " " + h.TextId;
+                string at = h.Name.Trim().Length > 0 ? "Holodisk " + h.Name.Trim() : "Holodisk " + (i + 1), key = "Holodisk " + h.Raw.Trim();
                 Common(at, key, h, h.Name + h.Words);
                 if (h.Name.Trim().Length == 0) Add(at, key, "give it a name.");
                 if (h.Words.Trim().Length == 0) Add(at, key, "write its text.");

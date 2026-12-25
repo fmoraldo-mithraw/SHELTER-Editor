@@ -270,7 +270,7 @@ Puts a whole town on the map: streets that cross, houses with doors and windows 
 - **Village** has one street, **Small town** a main street and two side streets, **Town** two streets each way.
 - **Most houses** and **Some other houses** pick the styles. **Ruins, %** says how many are broken. **Built on, %** leaves gaps.
 - **No street** leaves open ground between the houses, for a village of tents or huts.
-- Nothing is built where something stands, in or right beside a house you made, at the player's start, or where the map has no ground. A street is cut short there, or left out.
+- Nothing is built where something stands, in or right beside a house you made, at the player's start, or where the map has no ground. A street ends at such a house and where the ground ends. It does go on under other things.
 - One **Undo** takes the whole town back.
 - After that it is a map like any other. The houses are empty and nobody lives there: place furniture, people and lamps yourself.
 
