@@ -144,7 +144,7 @@ namespace OFFalloutEditor
             {
                 ProtoInfo p = stripProtos[index];
                 label = p.Name;
-                selected = selectedProto != null && selectedProto.Pid == p.Pid && tool == ToolMode.Object;
+                selected = selectedProto != null && selectedProto.Pid == p.Pid && (tool == ToolMode.Object || tool == ToolMode.Spray);
                 tex = thumbs.ForObject(canvas.Art, p.Fid, placeRotation);
             }
             if (e.type == EventType.Repaint)
@@ -184,8 +184,9 @@ namespace OFFalloutEditor
             else
             {
                 selectedProto = stripProtos[index];
-                tool = ToolMode.Object;
-                statusMessage = "Placing " + selectedProto.Name + ". Click a hex. Press R to rotate.";
+                tool = ToolForPicked(selectedProto);
+                statusMessage = tool == ToolMode.Spray ? "The spray takes " + (sprayMix.Count > 0 ? "its mix. Add " + selectedProto.Name + " to it in the Build tab." : selectedProto.Name + ". Drag on the map.")
+                    : "Placing " + selectedProto.Name + ". Click a hex. Press R to rotate.";
             }
             canvasDirty = true;
         }

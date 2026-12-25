@@ -70,6 +70,8 @@ namespace OFFalloutEditor
                 "Delete — Delete the area selection (Area tool)\n" +
                 "Arrow keys — Move the area selection one hex (Area tool)\n" +
                 "R — Turn the area selection (Area tool); rotate the object to place\n" +
+                "[ and ] — Smaller or larger brush (Spray, Eraser, Erase, Road, Cave)\n" +
+                "{ and } — Fewer or more at once (Spray)\n" +
                 "Ctrl+Shift+T — Reopen the last closed tab\n" +
                 "Ctrl+Shift+S — Save all\n" +
                 "T — Test the map from the mouse hex\n" +

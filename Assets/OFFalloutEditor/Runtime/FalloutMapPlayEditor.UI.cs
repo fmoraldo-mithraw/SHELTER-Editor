@@ -64,6 +64,7 @@ namespace OFFalloutEditor
             HandleUndoKeys();
             HandleGroupKeys();
             HandleStripKeys();
+            HandleBrushKeys();
             HandleTestKey();
             // Fixed screen areas: the top bar, the side panel and the map. What a tab holds never moves the map.
             float topHeight = TopBarHeight + (showGameDetails ? 64f : 0f);

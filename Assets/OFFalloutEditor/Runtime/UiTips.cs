@@ -253,6 +253,7 @@ namespace OFFalloutEditor
             foreach (KeyValuePair<string, string> tip in UiTipsModExport.Text) Text[tip.Key] = tip.Value;
             foreach (KeyValuePair<string, string> tip in UiTipsNew.Text) Text[tip.Key] = tip.Value;
             foreach (KeyValuePair<string, string> tip in UiTipsPlaces.Text) Text[tip.Key] = tip.Value;
+            foreach (KeyValuePair<string, string> tip in UiTipsBrushes.Text) Text[tip.Key] = tip.Value;
         }
 
         /// <summary>The control's label with its tooltip. Key is the label, or a key like "Hide:Walls".</summary>

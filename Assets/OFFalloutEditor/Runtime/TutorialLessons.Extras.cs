@@ -21,6 +21,17 @@ namespace OFFalloutEditor
                         "Click *Show me* to see the map. In the top bar, click *History*.",
                         "At the top of the list, click *Snapshots*. Type a name.",
                         "Click *Save snapshot*. Later, *Open* beside its name opens the copy in a new tab."),
+                    new TutorialStep("Bring something to the front", "A radio on a table can hide behind the table. The game decides that by the hex, so the editor finds a better one.", "select").Do(
+                        "Click *Show me*, then click a small thing that another one covers.",
+                        "In the panel on the left, click *To front*. *Backward* puts it behind the next thing again.",
+                        "The picture stays on its spot. Then click *Next*."),
+                    new TutorialStep("Save a picture of your map", "For a forum or a guide. It shows what you see now, also without roofs or at night.", "maptab").Do(
+                        "Click *Show me*. In the *Map* tab, scroll down to View.",
+                        "Choose the size, then click *Save a picture of the map...* and choose a folder. Then click *Next*."),
+                    new TutorialStep("Paint over a critter of the game", "All its moves as pictures, with their numbers beside them, so that nothing has to be measured.", "people").Do(
+                        "Click *Show me*, put a critter on the map and select it.",
+                        "In the panel on the left, click *Save its moves as sprite sheets...* and choose a folder.",
+                        "Paint over a picture, then take it in at *New character...* with *From sprite sheets...*. Then click *Next*."),
                     new TutorialStep("Check a character's moves", "The editor compares your own critter with how the game makes its critters.", "characters", "movecheck", StepRule.On).Do(
                         "Click *Show me*. In the list on the left, click a character. You made one in the lesson about your own items and looks.",
                         "At the top, click *Check moves...*. No character yet? Skip this step."),

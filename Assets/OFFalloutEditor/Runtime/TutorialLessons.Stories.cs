@@ -96,6 +96,10 @@ namespace OFFalloutEditor
                         "On the right, type a name at *Name*. If the panel is empty, click *Show me* and then your circle.",
                         "Under *Entrances*, click the button with the name of a map and choose another map.",
                         "Drag the circle to where the place should be."),
+                    new TutorialStep("Give it a label", "The town list beside the world map shows a small picture with the name of each place. This writes into the open mod or the game.", "world", "labelmade", StepRule.Up).Do(
+                        "Pick your place. On the right, scroll to *Name in the town list*. No place there? Click *Show me* first.",
+                        "Change the words if you like. The picture shows how it will look.",
+                        "Click *Make this label...*, then *OK*. To leave the game as it is, click Skip."),
                     new TutorialStep("Switch on Encounters", "Encounters are the people and animals one meets while travelling.", "world", "encounters", StepRule.On).Do(
                         "Click *Show me* if needed.",
                         "Tick or click *Encounters* at the top. The map shows its squares."),

@@ -23,7 +23,7 @@ namespace OFFalloutEditor
         private int exitMap = -2, exitTile = -1, exitElevation, exitRotation;
 
         private bool IsSquareTool { get { return tool == ToolMode.Fill || tool == ToolMode.Erase || tool == ToolMode.Road || tool == ToolMode.FillRect || tool == ToolMode.Street || tool == ToolMode.Cave; } }
-        private bool IsHexTool { get { return tool == ToolMode.Blocker || tool == ToolMode.ExitGrid || tool == ToolMode.Zone; } }
+        private bool IsHexTool { get { return tool == ToolMode.Blocker || tool == ToolMode.ExitGrid || tool == ToolMode.Zone || IsBrushTool; } }
 
         private void EnsureTileBlend()
         {
@@ -58,6 +58,7 @@ namespace OFFalloutEditor
                 toolStartHex = toolEndHex = tile;
                 if (tool == ToolMode.Blocker) BlockerStroke(-1, tile);
                 if (tool == ToolMode.Zone) AreaDown(tile);
+                if (IsBrushTool) BrushDown(tile);
             }
             mapToolDragging = true;
             return true;
@@ -75,8 +76,8 @@ namespace OFFalloutEditor
             else if (IsHexTool && canvas.ScreenToHex(canvasRect, mouse, out int tile, out _, out _))
             {
                 if (tool == ToolMode.Blocker) BlockerStroke(toolEndHex, tile);
+                if (IsBrushTool && tile != toolEndHex) BrushDrag(toolEndHex, tile);
                 toolEndHex = tile;
-
             }
         }
 
@@ -88,6 +89,7 @@ namespace OFFalloutEditor
             if (tool == ToolMode.Zone) AreaUp();
             if (tool == ToolMode.Street) DrawStreet(toolStartSquare, toolEndSquare);
             if (tool == ToolMode.Cave) DrawCaveStroke();
+            if (IsBrushTool) BrushUp();
         }
 
         /// <summary>Squares under a brush stroke from one square to another, brush size wide.</summary>
@@ -216,6 +218,9 @@ namespace OFFalloutEditor
             DrawTerrainSettings();
             if (tool == ToolMode.Blocker) DrawBlockerSettings();
             if (tool == ToolMode.Zone) DrawScriptAreaPanel();
+            if (tool == ToolMode.Spray) DrawSpraySettings();
+            if (tool == ToolMode.Eraser) DrawEraserSettings();
+            if (tool == ToolMode.BlackEdge) DrawBlackEdgeSettings();
             if (tool == ToolMode.ExitGrid)
             {
                 Mini("Drag along a row or column of hexes. Each exit grid leads to:");
@@ -241,6 +246,11 @@ namespace OFFalloutEditor
                 case ToolMode.Street: return "Drag along a row or column of squares to draw a street with curbs. It joins the streets it meets.";
                 case ToolMode.Ruin: return "Click the map to place the picked ruin from the city maps.";
                 case ToolMode.Cave: return "Paint the walkable cave floor; rock, cliffs and boulders form around it as in the game.";
+                case ToolMode.Spray: return "Click or drag to scatter the picked object. It never lands on another one. The keys [ and ] change the spread.";
+                case ToolMode.Eraser: return "Click or drag to delete the objects under the brush. The keys [ and ] change its size.";
+                case ToolMode.BlackEdge:
+                    return edgeAsLine ? "Drag a line across or down the screen: the black hides what is on its outer side."
+                        : "Drag a box round what the player may see: black goes all round it and hides the ragged edge of the floor.";
             }
             return "Pick the brush tile in the Tile palette or in the sprite strip (Floors, Roofs).";
         }

@@ -124,6 +124,7 @@ These keys work in the editor:
 - **Ctrl+C**: copy the area selection (Area tool). **Ctrl+V**: paste (when a copy exists; also the Area tool). **Ctrl+D**: duplicate the area selection (Area tool).
 - **Delete**: delete the area selection (Area tool). **Arrow keys**: move it one hex (Area tool). **R**: turn the area selection (Area tool); also rotates the object to place.
 - **Ctrl+Shift+T**: reopen the last closed tab. **Ctrl+Shift+S**: save all.
+- **[** and **]**: make a brush smaller or larger. **{** and **}**: fewer or more at once (Spray).
 - **T**: test the map from the mouse hex. **F1**: help. **Ctrl+Q**: quit.
 
 ## What's new {whatsnew}
@@ -249,6 +250,37 @@ Paints roads and yards in any direction. Every square gets the tile whose corner
 - **Rough ground** over a road takes it away.
 - The broken edges are for desert and rough ground. Other floors beside your stroke, such as grass, a cave or a house, stay as they are, so the edge there is hard.
 
+## Spray and Eraser {spray}
+Two round brushes for objects. Both are in the **Build** tab, under **More tools**. Each drag is one Undo step.
+
+**Spray** (Spray objects) scatters grass, bushes, stones, rubbish, items or critters.
+1. Pick **Spray**, then click an object in the strip under the map.
+2. Click or drag on the map. Blue hexes show how far it reaches.
+3. For a mix, click **Add picked object to the mix**, pick the next object and add it too. The spray takes one of them by chance. The **x** beside a line takes it out.
+
+- **Spread (hexes)** is how far from the mouse it reaches. **How many at once** is the size of each handful.
+- It never puts two things on one hex, and keeps the player start, doors, ladders, exits and people free. Wide things get their blockers.
+- **Only where there is a floor** leaves out the black part of the map. **Turn critters by chance** lets each one look to another side.
+- Walls, doors and ladders cannot be sprayed: they have their own place.
+
+**Eraser** (Erase objects) deletes all objects under the red hexes, with their blockers, scripts and what they carry.
+- It takes only what you see. Hide a layer above the map, such as **Walls**, and it stays.
+- Exit grids, wall blockers and scroll blockers go only while their **Show** switch is on.
+- For floor and roof squares use **Erase**.
+
+The keys **[** and **]** make every brush smaller or larger, also Erase, Road and Cave. **{** and **}** change how many the spray puts down.
+
+## Black edge {blackedge}
+The floor of a map ends in a zigzag. Black pieces over it make a straight edge, as on the maps of the Restoration Project.
+1. In the **Build** tab open **More tools** and pick **Black edge**.
+2. Drag from one corner of what the player may see to the corner across. You see the black before you let go.
+
+- **Rows of black**: take more when you still see floor outside the black.
+- **One line** lays a single side. The black goes away from the middle of the map; **Black on the other side** turns it round.
+- The pieces are normal scenery that stops nobody. **Eraser** or **Delete** takes them away.
+- They come with the Restoration Project (`black002` and `black003`). Without it, the panel says that they are missing. Players of your map need it too.
+- They only cover the view. To stop the view from moving on, use scroll blockers or the edges of the Hi-Res Patch.
+
 ## Draw street {street}
 Draws a whole street like New Reno's: curbs on both sides, road with lane marks in the middle.
 1. In the **Build** tab open **More tools** and pick **Street** (Draw street). The first time, click **Learn streets from the game maps**.
@@ -295,6 +327,16 @@ Walls, wide scenery and containers get invisible blockers on the hexes they cove
 - Click an object to select it. The **Objects** tab shows it: hex, direction, frame, light, script, the data of its type, and what it carries.
 - Change any value there; the map changes at once. Only **Tile** waits: type the hex and press **Enter**, or click somewhere else.
 - Moving an object takes its blockers along.
+
+## In front or behind {depth}
+The game draws objects by the number of their hex. So a radio on a table can vanish behind the table.
+1. Select the object. The **Objects** tab shows four buttons under **Frame**.
+2. **To front** draws it over everything it overlaps, and **To back** behind everything. **Forward** and **Backward** go past one object at a time.
+
+- The picture stays on its spot. The object itself moves to a hex near by, and its own shift takes the picture back. The line under the map says which hex.
+- When it blocked the way, an invisible blocker keeps the old hex closed.
+- Click the new hex to select it again.
+- Doors, ladders, stairs and critters work by their hex, so they have no such buttons.
 
 ## Select, move and copy an area {selectarea}
 Move or copy a whole house, or any part of a map.
@@ -509,6 +551,17 @@ Adds your own critter to the game, with your own pictures. In the **Objects** ta
 - Players of your map need its files too. The message at the end lists them.
 - **Save a copy...** makes a `.character` file with the pictures, for other people.
 
+## Sprite sheets of a critter {crittersheets}
+Save the moves of any critter as PNG pictures, paint over them, and make your own critter from them.
+1. Select a critter on the map. In the **Objects** tab click **Save its moves as sprite sheets...** and choose a folder.
+2. Paint over the pictures in any paint program. Keep their size.
+3. Open **New character...**, click **From sprite sheets...** and choose the picture that ends with `aa.png`. Add the others with **PNG...** beside each move.
+
+- Every picture has six rows, one for each side, and a column for each frame. The empty part is see-through.
+- Keep the `.json` file beside its picture. The editor reads the size of the cells, the foot point, the speed and the step length from it, so you measure nothing.
+- A few long or wide moves, mostly bloody deaths, are too large to be taken back. The message at the end names them.
+- The pictures of the game belong to its makers. Think of that before you share them.
+
 ## Wall blockers {blockers}
 Every wall blocks its own hex, so a row of walls side by side needs no blockers. Pale orange hexes show this while you use the blocker tool or **Show: Wall blockers**. Wide walls also cover other hexes: the editor adds blockers there, and in a gap of one hex to the next wall.
 
@@ -703,6 +756,13 @@ Draw the map as dark as it is in the game at night, with the light of its lamps.
 - A lamp is any object with a **Light distance** and a **Light intensity** (65536 is full). Select it to change them in the **Objects** tab. An intensity of 0 switches the light off. Eight hexes is the most.
 - Walls keep the light back, and the outside of a wall stays dark.
 - **Night** only changes the view. In the game the script of the map sets the light: see **What happens on a map**. Without one the map is always bright.
+
+## A picture of the map {mappicture}
+Saves the whole open elevation as a PNG picture, for a forum, a guide or a wiki.
+1. In the **Map** tab, scroll down to **View** and choose the size: **Full size**, **Half size** or **Quarter size**.
+2. Click **Save a picture of the map...** and choose a folder.
+
+It shows what you see now: hidden roofs or walls are left out, and with **Night** on the map is dark. Grids and markers are not in it. A large map at full size is about 8000 pixels wide.
 
 ## Scripts and variables {scripts}
 - **Map script index** (Map tab) is the map's own script, by its line in `scripts.lst`. 0 means none.
@@ -904,6 +964,10 @@ Edit the places on the Fallout 2 world map.
 4. **New location** adds one. **Save to game folder**, then start a new game.
 5. **Undo world map** and **Redo world map** (or **Ctrl+Z** and **Ctrl+Y**) take back and redo changes, until you save or reload.
 
+**The name in the town list.** Beside the world map the game lists the places the player knows, each with a small picture of its name. A new place has none.
+- Under **Name in the town list**, change the **Words** and look at the picture. Accents become plain capitals, as in the game.
+- Click **Make this label...**. It writes the picture into the open mod, or the game's data folder. Then click **Save to game folder**.
+
 The game's own places cannot be removed (scripts find them by number); untick **Known at the start of the game** to hide one.
 
 ## Random encounters {encounters}
@@ -1016,6 +1080,7 @@ The editor adds a readme that tells how to install and remove the mod. It reads 
 - **Right click**: switch to **Select** and back.
 - **Right drag**, **middle drag**, **Alt + left drag**: move the view. **Wheel**: zoom.
 - **R**: turn the object you are placing.
+- **[** and **]**: make the brush smaller or larger. **{** and **}**: how many the spray puts down.
 - **Delete**: delete the selected object, or the selected box or reply in the dialogue designer.
 - **Ctrl+Z**: undo. **Ctrl+Y** or **Ctrl+Shift+Z**: redo. They work on the map, the cave plan, a cave module, the world map or the dialogue: whatever is open.
 - **Double click** a cave module: edit it.

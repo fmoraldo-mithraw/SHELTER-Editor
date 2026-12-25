@@ -124,6 +124,7 @@ namespace OFFalloutEditor
                 case "world": return OneIf(worldMapOpen);
                 case "place": return OneIf(worldMapOpen && selLocation >= 0);
                 case "places": return worldLocations == null ? TutorialRun.Unknown : worldLocations.Locations.Count;
+                case "labelmade": return labelsMade;
                 case "encounters": return OneIf(encountersOpen);
                 case "square": return OneIf(encountersOpen && selSquare.x >= 0);
                 case "tables": return encounters == null ? TutorialRun.Unknown : encounters.Tables.Count;

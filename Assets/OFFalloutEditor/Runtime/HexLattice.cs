@@ -60,6 +60,15 @@ namespace OFFalloutEditor
             return line;
         }
 
+        /// <summary>How many steps it is from one hex to another on open ground.</summary>
+        public static int Steps(int a, int b)
+        {
+            Center(a, out Vector2Int from);
+            Center(b, out Vector2Int to);
+            int across = Mathf.Abs(to.x - from.x) / 16, down = Mathf.Abs(to.y - from.y) / 12;
+            return down + Mathf.Max(0, (across - down) / 2);
+        }
+
         /// <summary>The hex at a screen offset from a hex, or -1 off the map.</summary>
         public static int Step(int tile, Vector2Int offset)
         {

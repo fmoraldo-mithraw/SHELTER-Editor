@@ -12,6 +12,8 @@ namespace OFFalloutEditor
     {
         private const string PrefMoreTools = "OFFalloutEditor.Play.MoreTools", BasicsGroup = "Basics", BuildGroup = "Build", StartGroup = "Start and exits", GroundGroup = "More ground", TownGroup = "Streets and ruins", HelpersGroup = "Helpers";
 
+        private const string BrushGroup = "Object brushes";
+
         private static readonly (string, ToolMode[])[] ToolGroups =
         {
             (BasicsGroup, new[] { ToolMode.Select, ToolMode.Area, ToolMode.Object, ToolMode.Delete }),
@@ -23,7 +25,8 @@ namespace OFFalloutEditor
         {
             (GroundGroup, new[] { ToolMode.Roof, ToolMode.Fill, ToolMode.FillRect, ToolMode.Erase, ToolMode.Road }),
             (TownGroup, new[] { ToolMode.Street, ToolMode.Ruin }),
-            (HelpersGroup, new[] { ToolMode.Blocker })
+            (BrushGroup, new[] { ToolMode.Spray, ToolMode.Eraser }),
+            (HelpersGroup, new[] { ToolMode.Blocker, ToolMode.BlackEdge })
         };
 
         private int moreTools = -1;
@@ -57,6 +60,8 @@ namespace OFFalloutEditor
                 case ToolMode.ExitGrid: return "Exit grid";
                 case ToolMode.Street: return "Street";
                 case ToolMode.Ruin: return "Ruin";
+                case ToolMode.Spray: return "Spray";
+                case ToolMode.Eraser: return "Eraser";
                 default: return ToolNames[(int)t];
             }
         }

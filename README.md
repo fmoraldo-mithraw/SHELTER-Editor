@@ -22,6 +22,11 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 - **Town generator**: streets, houses with doors and windows, and ruins, in one click.
 - **Endings and holodisks**: change the pictures and words at the end of the game, the narrator's lines at a death, and the texts of the Pip-Boy, or add your own.
 - **See the map at night**: a switch draws the map as dark as in the game at night, with the glow of every lamp and fire and the shadow of the walls.
+- **Spray and eraser**: scatter grass, stones or a mix of objects with a round brush, and rub objects out again. The eraser takes only what you can see.
+- **Town list labels**: a new place on the world map gets its name in the town list, in the look of the game's own labels.
+- **Black edge**: drag a box, and black pieces hide the ragged end of the floor, as on the maps of the Restoration Project.
+- **In front or behind**: bring a hidden object before the one that covers it, without moving its picture.
+- **Pictures**: save a whole map as a PNG, or all moves of a critter as sprite sheets that you can paint over and take back.
 - **Games in other languages**: names, dialogues, quests and all other texts are read and written in the language your game is set to, also with Polish, Czech or Russian letters.
 
 **Improved and fixed**
@@ -100,6 +105,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Map tabs**: several maps open at once, as tabs under the Hide row. Click a tab to switch; drag a tab left or right to move it. With many tabs, use < and >, or All for the full list. Each tab keeps its view, elevation and undo steps. The x on the tab or the middle mouse button closes it. The editor always asks first, also when the map is saved. Reopen opens the last closed tab again (Ctrl+Shift+T); Save all saves every changed map after one question (Ctrl+Shift+S); Close all closes every map after one question. (6.7)
 - **Hide and show**: hide walls, roofs, objects or critters to work on what is under them. Show the things the game never draws: scroll blockers, wall blockers, exit grids and lights.
 - **Night view**: see the map in the dark, with the light of its lamps, as the game works it out. Set how dark it is. (next)
+- **Picture of the map**: save a whole elevation as a PNG, with or without roofs, by day or at night. (next)
 - **Living critters**: people and animals on the map play their idle animation every few seconds, as in the game. (6.0)
 - **Follow the exits**: double click an exit grid, a ladder or stairs to open the map it leads to, at the place where the player arrives.
 
@@ -109,6 +115,8 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Seamless desert**: the game's sand is one big picture cut into tiles. The editor puts every tile in its right place, so the desert shows no seams. (5.1)
 - **Road brush**: paint asphalt, sidewalk, dark earth or rough ground in any direction. The edges blend into the ground around them with the game's own edge tiles.
 - **Fill the ground**: lay the floor of a whole map in one go, from a template such as desert with rough patches, grass, a farm field or a vault floor. Click **New seed** until you like the result. You can also copy the ground of any map in the game, or save your own as a template. (6.0)
+
+- **Black edge**: drag a box or a line, and black scenery hides the ragged end of the floor, so the map stops on a straight line. Needs the pieces of the Restoration Project. (next)
 
 ### Buildings
 - **Draw building**: drag a box and get a complete house at that size, with walls, corners, floor, roof and the blockers that stop the player. There are 16 styles, among them brick, plaster, metal, shack, adobe, warehouse, vault, Navarro, military base, Enclave, rusty ship and stone temple.
@@ -138,10 +146,14 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Tilesets**: make your own building styles, floor and roof patterns, roads and caves from any pictures in the game, and see the result while you choose. A tileset is a file you can share. (6.0)
 - **New pictures**: add walls and tiles of your own, from PNG or FRM files, to the game and use them in tilesets. (6.0)
 - **New character**: add your own critter from sprite sheets or FRM files. One sheet with the standing pose is enough: the editor makes the other moves the game needs, or borrows them from a critter you choose. Watch it walk beside a critter of the game before you use it, and save it as a file for other people. (6.0)
+- **Sprite sheets of any critter**: save all moves of a critter as PNG pictures with their numbers, paint over them, and take them back in **New character** with everything set. (next)
 - **Check moves...**: every move of your character from all six sides, frame by frame, with a list of what to fix: missing moves, uneven frames, colours that flicker, figures cut off by their cell, moves that do not start like the standing pose, get-ups and bleeding that do not fit the fall. (7.0)
 
 ### Objects, items and people
 - **Place objects**: search all walls, scenery, items and critters of the game by name, with their real pictures. A see-through picture shows where the object will stand, and **R** turns it.
+- **Spray objects**: scatter plants, stones, rubbish, items or critters round the mouse, one kind or a mix. Nothing lands on another object, and doors, exits and the player start stay free. (next)
+- **Erase objects**: a round brush that deletes objects. Hidden layers are safe. (next)
+- **In front or behind**: four buttons change what covers what. The picture stays on its spot, and what blocked the way still does. (next)
 - **Edit any object**: click it and change its place, direction, picture, light, script and all the data of its type.
 - **Select area**: drag a box over a house or any other part of a map. Then move, copy, paste, duplicate or delete it, also to another elevation or another map. People, scenery and items in it can be turned. (6.2)
 - **Stamps**: save the selection as a stamp, with its floor, roof, objects, items and scripts, and put it down on any map, also after a new start. Each stamp is a small `.map` file; remove one from the list with its ×. (6.7)
@@ -201,6 +213,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 ### World map editor
 - **Maps of Fallout 1**: the first game keeps the places of its world map inside the program, so they cannot be changed. The editor lists all its maps by number, and opens the one you click. (7.0)
 - **Places on the world map**: see all Fallout 2 locations on the real world map, drag them to a new place, change their name, size and entrances, decide which ones the player knows from the start, and add new ones.
+- **Labels for the town list**: type the name of a place and get the small picture that the game shows beside the world map, with every letter and digit. (next)
 - **Random encounters**: see on the world map whom the player can meet on each square and how often. Change the encounters: which groups, how many, how far away, whether they fight each other, and from which level or quest stage on. Build groups of your own from any critters, with what they hold and carry, and paint a table onto other squares by dragging. (6.6)
 
 ### Text files
@@ -278,6 +291,10 @@ The file uses the original `{id}{sound}{text}` format with CRLF line ends. Comme
 
 The first test keeps the original `ddraw.ini` as `ddraw.ini.ofeditor.bak`, and keeps a backup of any game map or `.edg` file it replaces. To undo the test, click **Restore game files (undo Test in Game)** in the Check tab. This puts back the original `StartingMap` line (later `ddraw.ini` changes stay), puts back replaced map files and deletes added ones. For Fallout 2 this test needs sfall (a `ddraw.ini` file with `[Misc]`) and a Fallout 2 map (version 20). With Fallout 1 the map takes the place of the first map, `V13ENT.MAP`, and **Restore game files** puts the old one back.
 
+## Credits
+
+The spray, the eraser, the black edge, the town list labels, in front or behind, and the sprite sheets of critters follow ideas of [M.U.C.K.](https://github.com/HogLord69/MUCK), the HogLord's creation kit, which is built on Jan Simek's [gecko](https://github.com/JanSimek/gecko). The brushes there follow Lucek's brushes for the FOnline mapper. The code here is written anew for this editor.
+
 ## Validation and tests
 
 The **Check** tab validates the map before saving. It checks the header, map name, entering point, tile blocks, objects, prototype data, inventory, scripts, Sfall choices and Hi-Res Patch edges.
@@ -296,6 +313,7 @@ The runtime code is in `Assets/OFFalloutEditor/Runtime/` (assembly `OFFalloutEdi
 
 ## Current test status
 
+- **Not yet tried in Unity:** the labels of the town list, the object brushes, black edge, in front or behind, the map picture and the sprite sheets. Outside Unity their self tests pass, also with the archives of Fallout 2 and of the Restoration Project: 208 moves of four critters come back from their sheets the same, and about 140 objects of three maps change their order without moving their picture or opening a way. How the game itself draws objects that were brought to the front was not looked at.
 - **Not yet tried in Unity or with a real game folder:** script areas, map scripts, texts in other languages, the night view, endings and holodisks, and the town generator. Their self tests pass outside Unity, in plain .NET, on small made-up games. Their scripts were compiled with sfall's `sslc` and played by the self test. Run the batch self test with both game folders before the next release.
 - Editor C# code compiles against the installed Unity 6000.6.12f1 editor libraries.
 - Undo and redo (toolbar buttons, Ctrl+Z, Ctrl+Y) work in the editor. It keeps a copy of an unsaved map when Play mode stops and opens it again next time.

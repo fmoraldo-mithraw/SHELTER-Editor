@@ -189,6 +189,7 @@ namespace OFFalloutEditor
             DrawModuleFrame(canvasRect);
             DrawRuinGhost(canvasRect);
             DrawBlockerMarks(canvasRect);
+            DrawBrushMarks(canvasRect);
             DrawAreas(canvasRect);
             DrawDayMarks(canvasRect);
             DrawGroup(canvasRect);

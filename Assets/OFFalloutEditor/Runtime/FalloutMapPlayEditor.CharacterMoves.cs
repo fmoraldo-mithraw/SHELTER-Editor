@@ -143,7 +143,8 @@ namespace OFFalloutEditor
             {
                 try
                 {
-                    CharacterSource.AddSheet(chr, code, File.ReadAllBytes(path), Path.GetFileName(path), Cutter);
+                    string beside = CritterSheets.NumbersBeside(path), numbers = File.Exists(beside) ? File.ReadAllText(beside) : null;
+                    CharacterSource.AddSheet(chr, code, File.ReadAllBytes(path), Path.GetFileName(path), Cutter, numbers);
                     PlayerPrefs.SetString(PrefLastDir, Path.GetDirectoryName(path) ?? "");
                     ShowMove(code);
                 }

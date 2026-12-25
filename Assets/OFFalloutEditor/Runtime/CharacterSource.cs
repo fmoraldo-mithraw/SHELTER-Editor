@@ -32,8 +32,11 @@ namespace OFFalloutEditor
             return n;
         }
 
-        /// <summary>Adds a sheet for a move. It starts with the settings of a sheet that is already there when its cells fit this picture too.</summary>
-        public static CharacterSheet AddSheet(CharacterProject p, string code, byte[] png, string source, SpriteSheet cutter)
+        /// <summary>
+        /// Adds a sheet for a move. It starts with the settings of a sheet that is already there when its cells fit this picture too.
+        /// "numbers" is the file that CritterSheets writes beside a picture: it knows every setting.
+        /// </summary>
+        public static CharacterSheet AddSheet(CharacterProject p, string code, byte[] png, string source, SpriteSheet cutter, string numbers = null)
         {
             SheetPicture pic = SheetPicture.Decode(png);
             CharacterSheet like = p.Sheet(code) ?? p.Sheet("aa") ?? p.Sheets.LastOrDefault(), s;
@@ -59,7 +62,7 @@ namespace OFFalloutEditor
             s.Picture = p.Keep(png);
             if (CritterCodes.IsRun(code)) { s.Step = 128; s.Fps = 20; s.Step = Math.Min(s.Step, s.Frames * 32); }
             else if (CritterCodes.IsWalk(code)) s.Step = Math.Min(40, s.Frames * 32);
-            if (!fits) cutter.GuessFoot(s, pic);
+            if (!CritterSheets.Read(numbers, s, pic.Width, pic.Height) && !fits) cutter.GuessFoot(s, pic);
             p.Sheets.RemoveAll(o => o.Code == code);
             p.Sheets.Add(s);
             return s;

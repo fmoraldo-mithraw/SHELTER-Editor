@@ -171,6 +171,19 @@ namespace OFFalloutEditor
                         "If the panel shows a button that begins with Learn ruins, click it and wait a few seconds.",
                         "Click a picture in the panel on the left.",
                         "Click the map beside the street."),
+                    new TutorialStep("Scatter grass and stones", "Bare ground looks empty. The spray puts small things down by chance, never two on one place.", "tool:Spray", "edit:Spray", StepRule.Up).Do(
+                        "Click *Show me*. It picks *Spray* under *More tools*.",
+                        "In the pictures below the map, click *Scenery* and pick some grass, a bush or a stone.",
+                        "More than one kind? Click *Add picked object to the mix*, pick the next one and add it too.",
+                        "Hold the left button and drag over the ground. *Spread (hexes)* makes the circle wider."),
+                    new TutorialStep("Rub some of it out", "The eraser deletes whole objects. It takes only what you can see.", "tool:Eraser", "edit:Eraser", StepRule.Up).Do(
+                        "Click *Show me*. It picks *Eraser* under *More tools*.",
+                        "To keep your walls safe, click *Walls* in the line *Hide:* above the map.",
+                        "Hold the left button and drag over the grass. Click *Walls* again to see them."),
+                    new TutorialStep("Hide the ragged edge", "A floor ends in a zigzag. Black pieces make a straight edge of it. This needs the Restoration Project.", "tool:BlackEdge").Do(
+                        "Click *Show me*. It picks *Black edge* under *More tools*. If the panel says the pieces are missing, click Next.",
+                        "Hold the left button at one corner of what the player may see, and drag to the corner across. Let go.",
+                        "*Undo* takes all four sides back. Then click *Next*."),
                     new TutorialStep("See what the player cannot walk through", "Houses and wide things get invisible blockers by themselves.", "map").Do(
                         "Click *Show me* to see the map. Look at the line above it.",
                         "Click *Wall blockers* after *Show:* in that line. Every blocked hex is marked now.",

@@ -110,6 +110,7 @@ namespace OFFalloutEditor
                 Mini("40 is the night of the game's outdoor maps, 100 is day. This only changes the view. The script of the map sets the light in the game: What happens on this map...");
             }
             SetIdle(ViewCheck(canvas.ShowIdle, " Show idle animation", false));
+            DrawMapPictureButton();
 
             if ((compat & CompatibilityOptions.HiResPatch) != 0)
             {

@@ -26,6 +26,7 @@ namespace OFFalloutEditor
             if (newRotation != selectedObject.Rotation) ChangeWithBlockers(selectedObject, () => selectedObject.Rotation = newRotation);
             int newFrame = IntField("Frame", selectedObject.Frame);
             if (newFrame != selectedObject.Frame) { selectedObject.Frame = newFrame; MarkDirtyAs("Object setting"); }
+            DrawDepthButtons(selectedObject);
 
             DrawTypedField(TypedFlags, "Flags (hex)", "Flags (hex)", "0x" + ((uint)selectedObject.Flags).ToString("X8"));
             DrawTypedField(TypedArt, "Art FID (hex)", "Art FID (hex)", "0x" + ((uint)selectedObject.Fid).ToString("X8"));
@@ -78,6 +79,7 @@ namespace OFFalloutEditor
             if (selectedObject.ObjectType == ObjectType.Critter) DrawCritterHead(selectedObject);
             DrawUsesButton(selectedObject);
             DrawDayButton(selectedObject);
+            DrawCritterSheetsButton(selectedObject);
 
             GUILayout.Space(6);
             bool holder = InventorySorter.CanHold(selectedObject, protos);

@@ -76,6 +76,7 @@ namespace OFFalloutEditor
             if (selLocation < worldLocations.OriginalCount) Mini("Scripts find locations by number, so game locations cannot be removed. Untick \"Known\" to hide one.");
             else if (GUILayout.Button(Tip("Remove this location"))) { worldLocations.Locations.RemoveAt(selLocation); selLocation = -1; worldDirty = true; fieldLabelWidth = oldLabel; GUIUtility.ExitGUI(); }
 
+            DrawTownLabel(l);
             GUILayout.Space(8);
             Bold("Entrances");
             if (worldMapNames == null || worldMapNames.Length != worldLocations.Maps.Count) worldMapNames = worldLocations.Maps.Select(m => m.LookupName + "  (" + m.File + ")").ToArray();

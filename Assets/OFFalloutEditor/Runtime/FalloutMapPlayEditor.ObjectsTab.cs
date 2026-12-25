@@ -91,7 +91,7 @@ namespace OFFalloutEditor
             if (clickedProto != null)
             {
                 selectedProto = clickedProto;
-                tool = ToolMode.Object;
+                tool = ToolForPicked(selectedProto);
             }
             if (selectedProto != null)
             {
