@@ -87,6 +87,7 @@ namespace OFFalloutEditor
             if (picked != at && picked >= 0) { tool = tools[picked]; canvasDirty = true; GUIUtility.ExitGUI(); }
             // After New the ground panel is open: then it stands in front, not under More tools.
             if (groundOpen ? title == BuildGroup : title == GroundGroup) DrawGroundPanel();
+            if (title == BuildGroup) DrawTownPanel();
             GUI.enabled = moduleEdit == null;
             if (title == HelpersGroup && GUILayout.Button(Tip("Tilesets..."))) { OpenTilesets(); GUIUtility.ExitGUI(); }
             if (title == BuildGroup && GUILayout.Button(Tip("Cave planner..."))) { OpenCavePlanner(); GUIUtility.ExitGUI(); }

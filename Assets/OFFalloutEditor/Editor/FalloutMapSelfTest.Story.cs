@@ -28,7 +28,8 @@ namespace OFFalloutEditor
                 {
                     StoryBook b = StoryBook.Load(fs);
                     bool slides = b.Slides.Count == 2 && b.Slides[0].Words == "The village lives.\nIt grows." && b.Slides[1].Direction == -1 && b.Slides[1].Voice == "nar_11";
-                    Check(slides && b.Deaths.Count == 1 && b.Deaths[0].NotKnown == 4 && b.Disks.Count == 2 && b.Disks[0].Name == "Old disk" && b.Disks[0].Words == "LOG ONE\n\nThe water is bad.", "Story: endings, deaths and holodisks are read with their texts");
+                    slides &= b.Deaths.Count == 1 && b.Deaths[0].NotKnown == 4;
+                    Check(slides && b.Disks.Count == 2 && b.Disks[0].Name == "Old disk" && b.Disks[0].Words == "LOG ONE\n\nThe water is bad.", "Story: endings, deaths and holodisks are read with their texts");
                     Check(b.Files(fs).Count == 0, "Story: nothing is written when nothing changed (" + string.Join(", ", b.Files(fs).Keys) + ")");
                     TestStoryChanges(fs, b);
                 }

@@ -172,6 +172,7 @@ The saved-game flag of a loaded file is cleared when the map is saved.
 - **Floor** and **Roof** brushes: **Tile art ID (0-4095)**, **Tile flags (0-15)**, **Keep existing flags**, quick buttons **ID - 1**, **ID + 1** and **No tile (1)**. Tile art ID 1 means no tile.
 - Click or drag on the canvas to paint the floor or roof.
 - **Fill the ground...** — lay a whole floor from a template: desert, grass, vault floor, the ground of a game map or your own. See section 18.
+- **Town generator...** — put streets, houses and ruins on the map in one go. See section 18.
 - **Fill floor**, **Fill roof** — fill the whole active elevation with the brush. The editor asks first. Use **Undo** to take a fill back.
 - **Clear tiles** — reset floor and roof squares on the active elevation. It does nothing on an elevation that is not present.
 - **Clear objects** — delete all objects on the active elevation.
@@ -793,6 +794,21 @@ Rules the editor follows:
 - **Save this ground as a template**: keeps the floor of the active elevation under the **Template name**, for any map. Tiles are kept by name. The files (`.ground`) are in the `Grounds` folder of the editor's data folder. **Rename template** and **Delete template** show when one of yours is picked.
 
 Roofs, walls, objects and critters are never changed. All 10,000 squares get a floor; the game's own maps leave some empty at the outer corners. The patches are learned from the maps in the game's archives (`.dat`), the first time you fill with desert or rough ground. Maps in `data\maps` are not used, because they can be your own.
+
+### Town generator
+
+**Town generator...** in the **Build** tab puts a village or a town on the active elevation: streets that cross, houses with doors and windows that look at them, and ruins between. Fill the ground first.
+
+- The first time, click **Read the game's houses and streets**. The editor learns them from the game's maps and keeps them.
+- The first list is the size: **Village** (one street), **Small town** (a main street and two side streets) or **Town** (two streets each way). The second says where the middle is: in the middle of the map, around the player's start, or where you look now.
+- **Most houses** and **Some other houses** are the styles; about one house in three has the second one. Styles without a door are left out. A tent is a style too.
+- **Main street** and **Side streets** are the kinds of street, your own roads included. **No street** leaves an open way between the houses.
+- **Built on, %** says how much of the room beside the streets is used, and **Ruins, %** how much of that is a ruin from the game's city maps.
+- **Build the town** builds it. **Another town** takes a new **Town seed**. The same seed and settings always give the same town.
+- The map itself is the preview: as long as the town is your last edit, another setting puts another town in its place. All of it is one **Undo** step.
+- Nothing is built where something stands, at the player's start, or on a square without ground when the rest of the map has some. The streets do go on under things that stand there.
+- The door is in the wall that looks at the street. When the style has no door for that wall, it goes to another side. The line below the map says when a house got none.
+- The houses are empty, and nobody lives there. Place furniture, people, lamps and exits yourself.
 
 ### Select area
 

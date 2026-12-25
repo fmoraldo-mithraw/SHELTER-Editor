@@ -260,6 +260,20 @@ Draws a whole street like New Reno's: curbs on both sides, road with lane marks 
 - An end in the desert gets a broken edge. On grass and other floors the edge is hard.
 - A street covers what lies under it, also the floor of a house. Walls and objects stay.
 
+## Town generator {town}
+Puts a whole town on the map: streets that cross, houses with doors and windows that look at them, and ruins between. The houses, streets and ruins are the game's own.
+1. Fill the ground first, for example with desert.
+2. In the **Build** tab, click **Town generator...** The first time, click **Read the game's houses and streets**.
+3. Choose the size, the houses and the streets, and click **Build the town**.
+4. **Another town** gives you a different one at once. Changing a setting changes the town too, until you edit something else.
+
+- **Village** has one street, **Small town** a main street and two side streets, **Town** two streets each way.
+- **Most houses** and **Some other houses** pick the styles. **Ruins, %** says how many are broken. **Built on, %** leaves gaps.
+- **No street** leaves open ground between the houses, for a village of tents or huts.
+- Nothing is built where something stands, at the player's start, or where the map has no ground.
+- One **Undo** takes the whole town back.
+- After that it is a map like any other. The houses are empty and nobody lives there: place furniture, people and lamps yourself.
+
 # Place things
 
 ## The sprite strip {strip}

@@ -65,6 +65,7 @@ namespace OFFalloutEditor
                 case "areasgiven": return map == null ? 0 : ScriptAreas.On(map, activeElevation).Count(z => z.Index >= 0);
                 case "arearules": return OneIf(usesOpen && uses != null && uses.Home == ScriptHome.Area);
                 case "maprules": return OneIf(usesOpen && uses != null && uses.Home == ScriptHome.Map);
+                case "townbuilt": return townsBuilt;
                 case "night": return OneIf(canvas.ShowNight);
                 case "ladders": return CountObjects(IsWayObject);
                 case "carried": return map == null ? 0 : map.Objects[activeElevation].Sum(o => o.Inventory.Sum(i => i.Quantity));
@@ -172,6 +173,7 @@ namespace OFFalloutEditor
                 case "folder": OpenOptions(); break;
                 case "opengame": showGameMapPicker = false; OpenGameMaps(); break;
                 case "new": CreateMap(FalloutGame.Fallout2); OfferGround(); break;
+                case "towngen": LessonTool(ToolMode.Select); townOpen = true; break;
                 case "ground": OfferGround(); tool = ToolMode.Select; statusMessage = "Click Fill in the panel on the left."; break;
                 case "people": LessonList(ObjectType.Critter, ""); LessonPictures(StripCategory.Critters, ""); break;
                 case "items": LessonList(ObjectType.Item, ""); break;

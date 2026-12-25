@@ -21,6 +21,23 @@ namespace OFFalloutEditor
             ["Save this ground as a template"] = "Keep the floor of this elevation, to use in any map. Roofs and objects are not kept.",
             ["Rename template"] = "Give this template the name in the box.",
             ["Delete template"] = "Delete this template. Maps filled with it stay as they are.",
+            ["Town generator..."] = "Put streets, houses and ruins on this map in one go. The panel opens here.",
+            ["Read the game's houses and streets"] = "Learn the houses, streets and ruins from the maps of the game. It is kept, so it happens only once.",
+            ["Pick:townsize"] = "How big the town is, and how many streets it has.",
+            ["Pick:townmiddle"] = "Where the middle of the town is.",
+            ["Most houses"] = "The style of most houses. Styles without a door are not in the list.",
+            ["Pick:townhouse"] = "The style of most houses. Styles without a door are not in the list.",
+            ["Some other houses"] = "A second style for about one house in three.",
+            ["Pick:townother"] = "A second style for about one house in three.",
+            ["Main street"] = "The kind of street that runs from left to right.",
+            ["Pick:townmain"] = "The kind of street that runs from left to right.",
+            ["Side streets"] = "The kind of street that crosses the main street.",
+            ["Pick:townside"] = "The kind of street that crosses the main street.",
+            ["Built on, %"] = "How much of the room beside the streets gets a house or a ruin. Less leaves more gaps.",
+            ["Ruins, %"] = "How many of the houses are ruins from the game's city maps.",
+            ["Town seed"] = "The same seed and settings always give the same town.",
+            ["Another town"] = "Build a town with a new seed. It takes the place of the one you just made.",
+            ["Build the town"] = "Put the town on the active elevation. One Undo takes it back.",
             ["Pick:floorpattern"] = "Lay one tile, a floor of the game that repeats, or a pattern of your own from Tilesets."
         };
     }

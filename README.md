@@ -19,6 +19,7 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 **New**
 - **Script areas**: draw an area on the map and say what happens when somebody walks in: a trap with a roll, an ambush, a voice, a door that opens. The editor writes the script.
 - **What happens on this map...**: the same for the whole map: when the player arrives, a while later, every minute, or on the way out. It also lets the map get dark at night.
+- **Town generator**: streets, houses with doors and windows, and ruins, in one click.
 - **Endings and holodisks**: change the pictures and words at the end of the game, the narrator's lines at a death, and the texts of the Pip-Boy, or add your own.
 - **See the map at night**: a switch draws the map as dark as in the game at night, with the glow of every lamp and fire and the shadow of the walls.
 - **Games in other languages**: names, dialogues, quests and all other texts are read and written in the language your game is set to, also with Polish, Czech or Russian letters.
@@ -119,6 +120,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 ### Streets and ruins
 - **Draw street**: drag a line and get a city street with curbs, 3, 5 or 7 squares wide, with or without a yellow line, new or half covered by sand. Streets join where they meet, also with the streets of the game's own maps, and the curbs turn round the corner.
 - **Print ruin**: click the map to put down a piece of a bombed-out building, like the ones in the game's random encounters in ruined cities. Each piece is copied whole from those maps: broken walls, rubble, weeds, and the sidewalk and floor around it. Pick one from a list of pictures, see it under the mouse before you click, or get a random one each time. Put several along a street to make a ruined town.
+- **Town generator**: put a village or a town on a map with one click: streets that cross, houses of the game with doors and windows, and ruins between them. Choose the size, the styles and the streets, and try one town after the other. (next)
 
 ### Caves
 - **Cave planner**: paint the plan of your cave on a grid seen from above, add its entrances, choose a style and click **Generate cave**. The editor turns the elevation into rock with your cave cut into it: cliffs all round, boulders, floor, blockers, the player start and exit grids. Every part you painted can be reached, and nobody can walk into the rock.
@@ -215,7 +217,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Backups**: when the editor replaces a file of the game, it keeps the old one. The very first stays as `.bak` for ever, and the four newest after it as `.bak.2` to `.bak.5`. (7.0)
 
 ### Not ready yet
-- A map generator for towns and villages. For random encounters there is the **Encounter planner**.
+- The **Town generator** builds empty houses. It does not place furniture or people yet.
 
 See **[USER_MANUAL.md](USER_MANUAL.md)** for the full user manual. Open it from the editor with the **User manual** button in the Check tab, or read the in-tool **Help (F1)**. The manual must be updated with every new feature: see section 17 of the manual and `AGENTS.md`.
 
@@ -294,6 +296,7 @@ The runtime code is in `Assets/OFFalloutEditor/Runtime/` (assembly `OFFalloutEdi
 
 ## Current test status
 
+- **Not yet tried in Unity or with a real game folder:** script areas, map scripts, texts in other languages, the night view, endings and holodisks, and the town generator. Their self tests pass outside Unity, in plain .NET, on small made-up games. Their scripts were compiled with sfall's `sslc` and played by the self test. Run the batch self test with both game folders before the next release.
 - Editor C# code compiles against the installed Unity 6000.6.12f1 editor libraries.
 - Undo and redo (toolbar buttons, Ctrl+Z, Ctrl+Y) work in the editor. It keeps a copy of an unsaved map when Play mode stops and opens it again next time.
 - The self test checks undo and redo, script cleanup when objects, inventory items or elevations are removed, split stacks with their own script record, scripts kept by collected items, Fallout 1 stairs data order, misc prototypes without scripts (exit grids), `.edg` version 2 files, dialogue comments, zero-filled script padding, and Test in Game backups and restore on a temporary game folder (replaced maps come back, added maps are deleted, later `ddraw.ini` changes and non-English text stay).

@@ -86,6 +86,7 @@ namespace OFFalloutEditor
             if (questEditorOpen) return "quests";
             if (storyOpen) return "endings";
             if (contentsOpen) return "containers";
+            if (townOpen && tab == SideTab.Build && tool == ToolMode.Select) return "town";
             if (groundOpen && tab == SideTab.Build && tool == ToolMode.Select) return "groundfill";
             switch (tool)
             {
