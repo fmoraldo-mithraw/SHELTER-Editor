@@ -151,7 +151,8 @@ namespace OFFalloutEditor
                 else if (!backup) Unsure(f, "There is no source for it in scripts_src, so the dialogue designer did not make it.");
             }
             else if (f.Kind == ModKind.Proto && GameList.MustBeReadOnly(f.Rel) && (File.GetAttributes(f.Path) & FileAttributes.ReadOnly) == 0) Unsure(f, "It is not read-only, so this editor did not write it.");
-            else if (f.Kind == ModKind.Text && !f.Rel.StartsWith("text/english/", StringComparison.Ordinal)) Unsure(f, "The editor writes only English texts.");
+            else if (f.Kind == ModKind.Text && !f.Rel.StartsWith("text/" + fs.Language + "/", StringComparison.Ordinal))
+                Unsure(f, "The editor writes texts in " + fs.Language + ".");
             else if (f.Kind == ModKind.Other) Unsure(f, "The editor does not write files like this.");
             else if (f.Kind == ModKind.Source) Doubt(f, "The game does not need it. Tick it to let others change your work.");
             if (testFiles.Contains(Path.GetFullPath(f.Path)) && !SavedBeforeTest(f, data)) Doubt(f, "Left by Test in Game. Save the map in the game to make it yours.");

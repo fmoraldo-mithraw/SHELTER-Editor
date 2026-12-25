@@ -126,7 +126,7 @@ namespace OFFalloutEditor
         {
             if (cache.TryGetValue(pid, out string s)) return s;
             s = null;
-            if (db.TryGet(pid, out ProtoInfo p) && PidUtil.TypeOf(pid) == (int)ObjectType.Wall && !(p.Name ?? "").Contains("s.t."))
+            if (db.TryGet(pid, out ProtoInfo p) && PidUtil.TypeOf(pid) == (int)ObjectType.Wall && !p.KindName.Contains("s.t."))
             {
                 s = BuildingGeometry.StylePrefix(art.ResolveObjectArt(p.Fid));
                 if (s == "block") s = null;

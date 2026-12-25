@@ -16,7 +16,7 @@ namespace OFFalloutEditor
         {
             (BasicsGroup, new[] { ToolMode.Select, ToolMode.Area, ToolMode.Object, ToolMode.Delete }),
             (BuildGroup, new[] { ToolMode.Floor, ToolMode.Building, ToolMode.WallLine, ToolMode.Door, ToolMode.Window, ToolMode.Cave }),
-            (StartGroup, new[] { ToolMode.Entrance, ToolMode.ExitGrid })
+            (StartGroup, new[] { ToolMode.Entrance, ToolMode.ExitGrid, ToolMode.Zone })
         };
 
         private static readonly (string, ToolMode[])[] MoreToolGroups =
@@ -87,6 +87,7 @@ namespace OFFalloutEditor
             if (picked != at && picked >= 0) { tool = tools[picked]; canvasDirty = true; GUIUtility.ExitGUI(); }
             // After New the ground panel is open: then it stands in front, not under More tools.
             if (groundOpen ? title == BuildGroup : title == GroundGroup) DrawGroundPanel();
+            if (title == BuildGroup) DrawTownPanel();
             GUI.enabled = moduleEdit == null;
             if (title == HelpersGroup && GUILayout.Button(Tip("Tilesets..."))) { OpenTilesets(); GUIUtility.ExitGUI(); }
             if (title == BuildGroup && GUILayout.Button(Tip("Cave planner..."))) { OpenCavePlanner(); GUIUtility.ExitGUI(); }

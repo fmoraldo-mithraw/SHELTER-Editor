@@ -18,6 +18,8 @@ namespace OFFalloutEditor
         public int Sid = -1;
         public int? Subtype;
         public string Name = "", Description = "";
+        /// <summary>The name in the English texts, when the game is read in another language and has them. Empty otherwise.</summary>
+        public string EnglishName = "";
         public string FileName = "";
         public string TypeName = "";
         public string SubtypeName = "";
@@ -40,6 +42,11 @@ namespace OFFalloutEditor
         public int OpenFlags;
         public int DestBuiltTile;
         public int DestMap;
+        /// <summary>The second set of flags. For a wall it says which way it runs, and so which side of it a lamp can light.</summary>
+        public int Extended;
+
+        /// <summary>The name to find out what a piece is, such as a door or a window: those words are English.</summary>
+        public string KindName { get { return string.IsNullOrEmpty(EnglishName) ? Name ?? "" : EnglishName; } }
 
         public string DisplayLabel
         {
@@ -92,6 +99,7 @@ namespace OFFalloutEditor
                 if (listBytes == null) continue;
                 string[] relNames = SplitLines(listBytes);
                 Dictionary<int, string> messages = MsgFile.Read(vfs.ReadFile(def.Msg));
+                Dictionary<int, string> english = vfs.Language == GameFileSystem.English ? null : MsgFile.Read(vfs.ReadEnglish(def.Msg));
                 for (int line = 0; line < relNames.Length; line++)
                 {
                     string file = relNames[line];
@@ -110,6 +118,7 @@ namespace OFFalloutEditor
                         info.Pid = PidUtil.TypeOf(info.Pid) << 24 | (line + 1);
                         if (messages.TryGetValue(info.MessageId, out string name)) info.Name = name;
                         if (messages.TryGetValue(info.MessageId + 1, out string about)) info.Description = about;
+                        if (english != null && english.TryGetValue(info.MessageId, out string plain)) info.EnglishName = plain;
                         if (string.IsNullOrEmpty(info.Name)) info.Name = System.IO.Path.GetFileNameWithoutExtension(file);
                         db.ByPid[info.Pid] = info;
                         db.Catalog.Add(info);
@@ -209,6 +218,7 @@ namespace OFFalloutEditor
             p.LightDistance = ReadI32(raw, 0x0C);
             p.LightIntensity = ReadI32(raw, 0x10);
             p.Flags = ReadI32(raw, 0x14);
+            p.Extended = ReadI32(raw, 0x18);
             p.TypeName = typeName;
             p.FileName = fileName;
             int type = PidUtil.TypeOf(p.Pid);

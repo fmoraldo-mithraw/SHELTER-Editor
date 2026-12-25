@@ -187,7 +187,9 @@ namespace OFFalloutEditor
                     int type = PidUtil.ScriptTypeOfSid(rec.Sid);
                     if (type != listIndex) add(IssueSeverity.Error, "Scripts", "Script 0x" + ((uint)rec.Sid).ToString("X8") + " is in the wrong list. Its type must be " + listIndex + ".");
                     if (!seenSids.Add(rec.Sid)) add(IssueSeverity.Error, "Scripts", "Duplicate script id 0x" + ((uint)rec.Sid).ToString("X8") + ".");
-                    if (rec.Index < 0) add(IssueSeverity.Error, "Scripts", "Script 0x" + ((uint)rec.Sid).ToString("X8") + " has a negative scripts.lst index.");
+                    if (rec.Index < 0 && listIndex == (int)ScriptType.Spatial)
+                        add(IssueSeverity.Error, "Scripts", "The script area at hex " + ScriptAreas.HexOf(rec) + ", elevation " + ScriptAreas.LevelOf(rec) + ", has no script. Pick it with the tool Script area and say what happens in it, or delete it.");
+                    else if (rec.Index < 0) add(IssueSeverity.Error, "Scripts", "Script 0x" + ((uint)rec.Sid).ToString("X8") + " has a negative scripts.lst index.");
                     else if (protos != null && protos.ScriptNames.Length > 0 && rec.Index >= protos.ScriptNames.Length)
                         add(IssueSeverity.Error, "Scripts", "Script 0x" + ((uint)rec.Sid).ToString("X8") + " uses scripts.lst line " + rec.Index + ", but the list has only " + protos.ScriptNames.Length + " lines.");
                 }

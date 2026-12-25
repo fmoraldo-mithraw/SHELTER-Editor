@@ -53,7 +53,7 @@ namespace OFFalloutEditor
             linkCanvas.ShowRoofs = LinkToggle(!linkCanvas.ShowRoofs, "Hide roofs", linkCanvas) == false;
             linkCanvas.ShowWallBlockers = GUILayout.Toggle(linkCanvas.ShowWallBlockers, Tip("Show blocked hexes"));
             GUILayout.FlexibleSpace();
-            GUILayout.Label("Where does " + (linkFrom == null ? "the next exit grid" : ObjectName(linkFrom) + " at hex " + linkFrom.Tile) + " lead?", accentStyle);
+            GUILayout.Label(hexTaken != null ? hexFor : "Where does " + (linkFrom == null ? "the next exit grid" : ObjectName(linkFrom) + " at hex " + linkFrom.Tile) + " lead?", accentStyle);
             GUILayout.EndHorizontal();
             KeepTip(); GUILayout.EndArea();
 
@@ -75,6 +75,14 @@ namespace OFFalloutEditor
 
         private void DrawLinkPanel(string missing)
         {
+            if (hexTaken != null)
+            {
+                Section("Hex on this map");
+                DrawLinkLevels();
+                Wrap(linkPicked.Hex < 0 ? "Hex: not picked yet." : "Hex " + linkPicked.Hex + ", elevation " + linkPicked.Level + ". Click Done to use it.");
+                foreach (string warning in LinkWarnings()) Box(warning);
+                return;
+            }
             Section("Map");
             if (GUILayout.Button(Tip("This map", "Link:This map"), !linkToWorld && linkFile == null ? accentStyleButton : GUI.skin.button)) { ShowLinkMap(null); GUIUtility.ExitGUI(); }
             if (linkPicked.IsExit && GUILayout.Button(Tip("World map", "Link:World map"), linkToWorld ? accentStyleButton : GUI.skin.button)) { linkToWorld = true; linkNote = ""; GUIUtility.ExitGUI(); }
@@ -86,10 +94,7 @@ namespace OFFalloutEditor
             if (!linkToWorld)
             {
                 Section("Arrival on " + (linkFile ?? "this map"));
-                GUILayout.BeginHorizontal();
-                foreach (int level in linkMap.PresentElevations())
-                    if (GUILayout.Button(Tip("Elevation " + level, "Link:Elevation"), level == linkPicked.Level ? accentStyleButton : GUI.skin.button)) { SetLinkLevel(level); GUIUtility.ExitGUI(); }
-                GUILayout.EndHorizontal();
+                DrawLinkLevels();
                 Wrap(linkPicked.Hex < 0 ? "Hex: not picked yet." : "Hex " + linkPicked.Hex + ", facing " + TurnName(linkPicked.Turn) + ".");
                 DrawTurnControl();
             }
@@ -102,6 +107,17 @@ namespace OFFalloutEditor
             if (LinkCanGoBack) linkBack = GUILayout.Toggle(linkBack, Tip(" Make the way back"));
             else if (linkToWorld) Mini("The world map needs no way back.");
             else if (linkFile != null) Wrap("The way back is set in " + linkFile + ". This editor does not change that map from here: click Done, save, then click Open that map there in the Objects tab.");
+        }
+
+        private void DrawLinkLevels()
+        {
+            GUILayout.BeginHorizontal();
+            foreach (int level in linkMap.PresentElevations())
+            {
+                GUIStyle style = level == linkPicked.Level ? accentStyleButton : GUI.skin.button;
+                if (GUILayout.Button(Tip("Elevation " + level, "Link:Elevation"), style)) { SetLinkLevel(level); GUIUtility.ExitGUI(); }
+            }
+            GUILayout.EndHorizontal();
         }
 
         private static string TurnName(int turn) { return MapConstants.RotationNames[Mathf.Clamp(turn, 0, 5)]; }
@@ -180,9 +196,9 @@ namespace OFFalloutEditor
             {
                 linkCanvas.DrawHexMarks(view, new[] { linkPicked.Hex }, ArriveMark);
                 Vector2 way = (Vector2)LinkBack.Turns[Mathf.Clamp(linkPicked.Turn, 0, 5)] / 16f * Mathf.Max(half.x, 14f);
-                if (view.Contains(at + way)) DrawArrow(at, at + way, ArriveMark, 3f);
+                if (hexTaken == null && view.Contains(at + way)) DrawArrow(at, at + way, ArriveMark, 3f);
             }
-            MapLine(view, view.y + 7f, "Click the hex where the player arrives. R turns the player. Right drag moves the view, the wheel zooms.", overlayStyle);
+            MapLine(view, view.y + 7f, hexTaken != null ? "Click the hex. Right drag moves the view, the wheel zooms." : "Click the hex where the player arrives. R turns the player. Right drag moves the view, the wheel zooms.", overlayStyle);
             MapLine(view, view.yMax - 31f, linkHover >= 0 ? "Hex " + linkHover : "", overlaySmallStyle);
         }
 

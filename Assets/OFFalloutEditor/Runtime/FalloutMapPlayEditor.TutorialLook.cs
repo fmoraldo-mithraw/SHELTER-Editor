@@ -61,6 +61,12 @@ namespace OFFalloutEditor
                 case "people": return CountObjects(o => o.ObjectType == ObjectType.Critter);
                 case "doors": return protos == null ? 0 : CountObjects(o => BuildingTemplate.IsDoor(protos, o.Pid));
                 case "exits": return CountObjects(o => PidUtil.IsExitGrid(o.Pid));
+                case "areas": return map == null ? 0 : ScriptAreas.On(map, activeElevation).Count();
+                case "areasgiven": return map == null ? 0 : ScriptAreas.On(map, activeElevation).Count(z => z.Index >= 0);
+                case "arearules": return OneIf(usesOpen && uses != null && uses.Home == ScriptHome.Area);
+                case "maprules": return OneIf(usesOpen && uses != null && uses.Home == ScriptHome.Map);
+                case "townbuilt": return townsBuilt;
+                case "night": return OneIf(canvas.ShowNight);
                 case "ladders": return CountObjects(IsWayObject);
                 case "carried": return map == null ? 0 : map.Objects[activeElevation].Sum(o => o.Inventory.Sum(i => i.Quantity));
                 case "contents": return contentsSeen;
@@ -107,6 +113,11 @@ namespace OFFalloutEditor
                 case "goods": return graph == null ? TutorialRun.Unknown : graph.Shop == null ? 0 : graph.Shop.Goods.Count;
                 case "follower": return OneIf(designerOpen && graph != null && graph.UsesFollower);
                 case "quests": return questBook == null ? TutorialRun.Unknown : questBook.Quests.Count;
+                case "endings": return OneIf(storyOpen);
+                case "disks": return story == null ? TutorialRun.Unknown : story.Disks.Count;
+                case "slides": return story == null ? TutorialRun.Unknown : story.Slides.Count;
+                case "storywords": return story == null ? TutorialRun.Unknown : story.AllWords.GetHashCode() & 0x7FFFFFFF;
+                case "storysaved": return OneIf(story != null && !storyDirty);
                 case "day": return OneIf(dayOpen);
                 case "dayhexes": return dayOpen && uses != null && uses.Day != null && uses.Day.Parts.Count > 0 ? uses.Day.Parts.Max(p => p.Hexes.Count) : 0;
                 case "uses": return OneIf(usesOpen);
@@ -146,7 +157,7 @@ namespace OFFalloutEditor
             if (modExportOpen) LeaveModExport();
             if (linkPickOpen) CloseLinkPick();
             findOpen = contentsOpen = false;
-            cacheOpen = f1WorldOpen = chrCheckOpen = historyOpen = optionsOpen = whatsNewOpen = false;
+            cacheOpen = f1WorldOpen = chrCheckOpen = historyOpen = optionsOpen = whatsNewOpen = storyOpen = false;
         }
 
         private void ShowLessonStep(string what)
@@ -162,6 +173,7 @@ namespace OFFalloutEditor
                 case "folder": OpenOptions(); break;
                 case "opengame": showGameMapPicker = false; OpenGameMaps(); break;
                 case "new": CreateMap(FalloutGame.Fallout2); OfferGround(); break;
+                case "towngen": LessonTool(ToolMode.Select); townOpen = true; break;
                 case "ground": OfferGround(); tool = ToolMode.Select; statusMessage = "Click Fill in the panel on the left."; break;
                 case "people": LessonList(ObjectType.Critter, ""); LessonPictures(StripCategory.Critters, ""); break;
                 case "items": LessonList(ObjectType.Item, ""); break;
@@ -188,6 +200,8 @@ namespace OFFalloutEditor
                     if (lesson != null && lesson.Step != null && lesson.Step.Rule != StepRule.Read) sim = null;
                     break;
                 case "quests": OpenQuestEditor(); break;
+                case "endings": storySide = 0; selStory = -1; OpenStory(); break;
+                case "holodisks": storySide = 2; selStory = -1; OpenStory(); break;
                 case "world": encountersOpen = false; OpenWorldMapEditor(); break;
                 case "encounters": OpenWorldMapEditor(); if (worldMapOpen) { if (encounters == null) LoadEncounters(); encountersOpen = encounters != null; } break;
                 case "tilesets": OpenTilesets(); break;

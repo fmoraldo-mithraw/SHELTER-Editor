@@ -96,7 +96,8 @@ namespace OFFalloutEditor
         {
             string problem = MeetProblem(m);
             if (problem != null) { ShowMessage("Not yet", problem); return; }
-            ShowConfirm("Add this encounter to the game?", "On " + map.Name + " the player meets " + m.Line.Min + " to " + m.Line.Max + " of " + EncounterMeet.Plain(m.Line.Group) + ", in " + m.Areas.Count + " areas of the world map. The other encounters there stay.\n\nThis changes data\\maps.txt, data\\worldmap.txt and text\\english\\game\\worldmap.msg; copies are kept." + (encounterDirty ? " Your other changes under Encounters in the World Map are saved with it." : ""), () => WriteMeet(m));
+            ShowConfirm("Add this encounter to the game?", "On " + map.Name + " the player meets " + m.Line.Min + " to " + m.Line.Max + " of " + EncounterMeet.Plain(m.Line.Group) + ", in " + m.Areas.Count + " areas of the world map. The other encounters there stay."
+                + "\n\nThis changes data\\maps.txt, data\\worldmap.txt and text\\" + gameFs.Language + "\\game\\worldmap.msg; copies are kept." + (encounterDirty ? " Your other changes under Encounters in the World Map are saved with it." : ""), () => WriteMeet(m));
         }
 
         private bool WriteMeet(EncounterMeet m)

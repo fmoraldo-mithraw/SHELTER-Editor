@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace OFFalloutEditor
@@ -41,7 +42,7 @@ namespace OFFalloutEditor
         public static DialogueDocument Read(string name, byte[] data)
         {
             var doc = new DialogueDocument { Name = NormalizeName(name) };
-            string s = Encoding.GetEncoding(28591).GetString(data ?? new byte[0]);
+            string s = GameText.Read(data);
             int pos = 0, leadStart = 0;
             while (pos < s.Length)
             {
@@ -98,7 +99,17 @@ namespace OFFalloutEditor
             return text[text.Length - 1] == '\r' || text[text.Length - 1] == '\n' ? joined.TrimEnd() : joined;
         }
 
-        public byte[] WriteBytes()
+        /// <summary>The file for the game. Letters the game does not have become plain ones; a text with one that has no plain form is refused.</summary>
+        public byte[] WriteBytes() { return GameText.Bytes(WriteText(true)); }
+
+        /// <summary>For a copy of unsaved work: every letter stays, also one the game cannot show.</summary>
+        public byte[] CopyBytes()
+        {
+            string text = WriteText(false);
+            return GameText.CanWrite(text) ? GameText.Bytes(text) : new UTF8Encoding(false).GetBytes(text);
+        }
+
+        private string WriteText(bool plain)
         {
             var sb = new StringBuilder();
             foreach (DialogueEntry entry in Entries)
@@ -110,13 +121,14 @@ namespace OFFalloutEditor
                     sb.Append(entry.Raw);
                     continue;
                 }
-                string body = NoBraces((entry.Text ?? "").Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' '));
+                string text = plain ? GameText.Plain(entry.Text, "message " + entry.Id) : entry.Text ?? "";
+                string body = NoBraces(text.Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' '));
                 string sound = NoBraces(OneLine(entry.Sound));
                 sb.Append('{').Append(entry.Id).Append("}{").Append(sound).Append("}{").Append(body).Append('}');
             }
             if (trailing != null) sb.Append(trailing);
             else if (sb.Length > 0) sb.Append("\r\n");
-            return Encoding.GetEncoding(28591).GetBytes(sb.ToString());
+            return sb.ToString();
         }
 
         public List<string> Validate()
@@ -127,12 +139,15 @@ namespace OFFalloutEditor
             var seen = new HashSet<int>();
             foreach (DialogueEntry entry in Entries)
             {
+                if (!entry.IsUnchanged && GameText.Missing(entry.Text) is string no && no.Length > 0) problems.Add(GameText.NoLetter(no, "message " + entry.Id));
                 if (entry.Id < 0) problems.Add("Message ID " + entry.Id + " cannot be negative.");
                 else if (!seen.Add(entry.Id)) problems.Add("Message ID " + entry.Id + " is used more than once.");
                 if (string.IsNullOrEmpty(OneLine(entry.Text))) problems.Add("Message " + entry.Id + " has no text.");
                 if (HasBraces(entry.Text) || HasBraces(entry.Sound))
                     problems.Add("Message " + entry.Id + " uses { or }. The game cannot read them, so they are saved as ( and ).");
             }
+            string plain = GameText.Changes(Entries.Where(e => !e.IsUnchanged).Select(e => e.Text));
+            if (plain.Length > 0) problems.Add("Saved with plain letters, because the game's font does not have the others: " + plain + ".");
             return problems;
         }
 

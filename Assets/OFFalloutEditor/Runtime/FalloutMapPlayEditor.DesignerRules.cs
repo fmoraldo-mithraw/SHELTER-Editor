@@ -155,6 +155,8 @@ namespace OFFalloutEditor
             else if (kind == ActionKind.DebugNote) a.Script = "\"Hello\"";
             else if (kind == ActionKind.FadeIn || kind == ActionKind.FadeOut) a.Value = 600;
             else if (kind == ActionKind.PassTime) a.Value = 60;
+            else if (kind == ActionKind.HurtPlayer) a.Value = 5;
+            else if (kind == ActionKind.Explosion) a.Ref = 20;
             else if (kind == ActionKind.BecomeFollower || kind == ActionKind.FollowDistance) a.Value = DialogueGraph.Middle;
             if (DialogueTerms.Actions.TryGetValue(kind, out DialogueTerm t) && t.Extra == "Flag") a.Extra = 1;
             return a;

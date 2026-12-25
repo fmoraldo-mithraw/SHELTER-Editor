@@ -49,7 +49,7 @@ namespace OFFalloutEditor
             string[] preferred = { "locker", "footlocker", "trunk", "chest", "cabinet", "filing", "box", "crate", "desk" };
             foreach (string word in preferred)
             {
-                ProtoInfo found = containers.FirstOrDefault(p => (p.Name ?? "").IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0);
+                ProtoInfo found = containers.FirstOrDefault(p => p.KindName.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0);
                 if (found != null) return found;
             }
             return containers[0];

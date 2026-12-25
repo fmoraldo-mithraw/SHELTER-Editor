@@ -50,12 +50,15 @@ namespace OFFalloutEditor
         public static bool IsWallDecor(ProtoDatabase db, int pid)
         {
             if (PidUtil.TypeOf(pid) != (int)ObjectType.Scenery || !db.TryGet(pid, out ProtoInfo p)) return false;
-            string n = (p.Name ?? "").ToLowerInvariant();
+            string n = p.KindName.ToLowerInvariant();
             if (BuildingGlass.IsPane(db, pid)) return true;
             return n.Contains("window") || n.Contains("wall lamp") || n.Contains("picture");
         }
 
-        public static bool IsWindowDecor(ProtoDatabase db, int pid) { return IsWallDecor(db, pid) && db.TryGet(pid, out ProtoInfo p) && (p.Name ?? "").ToLowerInvariant().Contains("window"); }
+        public static bool IsWindowDecor(ProtoDatabase db, int pid)
+        {
+            return IsWallDecor(db, pid) && db.TryGet(pid, out ProtoInfo p) && p.KindName.ToLowerInvariant().Contains("window");
+        }
 
         private const int BlockerFid = 0x02000015;
         private static readonly int[] BlockerPids = { 0x02000043, 0x02000080, 0x02000158 };
@@ -65,7 +68,7 @@ namespace OFFalloutEditor
         {
             if (PidUtil.TypeOf(pid) != (int)ObjectType.Scenery || !db.TryGet(pid, out ProtoInfo p)) return false;
             if (p.Fid == BlockerFid && Array.IndexOf(BlockerPids, pid) >= 0) return true;
-            string n = (p.Name ?? "").ToLowerInvariant();
+            string n = p.KindName.ToLowerInvariant();
             return n.Contains("block") && n.Contains("hex");
         }
 

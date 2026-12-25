@@ -13,17 +13,7 @@ namespace OFFalloutEditor
         /// <summary>What would be lost: only the map is kept by itself when the program closes.</summary>
         private List<string> UnsavedWork()
         {
-            var list = new List<string>();
-            if (graphDirty) list.Add("the dialogue");
-            if (questsDirty) list.Add("the quests");
-            if (worldDirty) list.Add("the world map");
-            if (encounterDirty) list.Add("the random encounters");
-            if (chrDirty) list.Add("the character");
-            if (tilesetDirty) list.Add("the tileset");
-            if (ProtoDirty) list.Add("the item or scenery");
-            if (fixDirty) list.Add("the Fix-Boy recipes");
-            if (usesDirty) list.Add(uses.Day.On ? "the day of " + uses.Title : "what items do on " + uses.Title);
-            if (TextLinesUnsaved()) list.Add("the text lines");
+            List<string> list = OpenWork.Names(OtherWork);
             if (cavePlan.Entrances.Count + cavePlan.Count(CavePlan.Floor) > 0 && !cavePlan.SameAs(generatedPlan)) list.Add("the cave plan (not generated yet)");
             string unusable = moduleEdit != null && (dirty || pendingCommit) ? ModuleProblem() : null;
             if (unusable != null) list.Add("the cave module (not usable yet: " + unusable.TrimEnd('.') + ")");

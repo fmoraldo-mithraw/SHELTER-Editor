@@ -20,7 +20,7 @@ namespace OFFalloutEditor
         /// <summary>Set when this is not a talk but the script of an object that items are used on.</summary>
         [System.NonSerialized] public SceneryScript Uses;
         /// <summary>The local variable where such a script remembers what has happened.</summary>
-        public int DoneVar { get { return LocalVarCount() - 1; } }
+        public int DoneVar { get { return LocalVarCount() - (Uses == null ? 1 : Uses.LocalSlots); } }
 
         private IEnumerable<DialogueReply> AllReplies { get { return Nodes.SelectMany(n => n.Replies); } }
 

@@ -13,7 +13,7 @@ namespace OFFalloutEditor
     public static class ProtoCache
     {
         /// <summary>Change when ProtoInfo or the prototype reader changes.</summary>
-        private const int Format = 2;
+        private const int Format = 4;
         private const int Most = 40000, EndMark = 0x5E11, KeepFiles = 6;
 
         private static string Dir { get { return Path.Combine(Application.persistentDataPath, "Cache"); } }
@@ -109,11 +109,12 @@ namespace OFFalloutEditor
             w.Write(p.Pid); w.Write(p.FilePid); w.Write(p.MessageId); w.Write(p.Fid); w.Write(p.Flags); w.Write(p.Sid);
             w.Write(p.Subtype.HasValue);
             if (p.Subtype.HasValue) w.Write(p.Subtype.Value);
-            w.Write(p.Name ?? ""); w.Write(p.Description ?? ""); w.Write(p.FileName ?? ""); w.Write(p.TypeName ?? ""); w.Write(p.SubtypeName ?? "");
+            w.Write(p.Name ?? ""); w.Write(p.EnglishName ?? "");
+            w.Write(p.Description ?? ""); w.Write(p.FileName ?? ""); w.Write(p.TypeName ?? ""); w.Write(p.SubtypeName ?? "");
             w.Write(p.LightDistance); w.Write(p.LightIntensity); w.Write(p.MaxHp); w.Write(p.MaxAp); w.Write(p.AiPacket); w.Write(p.Team);
             w.Write(p.AmmoTypePid); w.Write(p.AmmoCapacity); w.Write(p.Quantity); w.Write(p.Charges);
             w.Write(p.Weight); w.Write(p.Cost); w.Write(p.Size); w.Write(p.Capacity);
-            w.Write(p.WeaponLook); w.Write(p.KeyCode); w.Write(p.OpenFlags); w.Write(p.DestBuiltTile); w.Write(p.DestMap);
+            w.Write(p.WeaponLook); w.Write(p.KeyCode); w.Write(p.OpenFlags); w.Write(p.DestBuiltTile); w.Write(p.DestMap); w.Write(p.Extended);
         }
 
         private static ProtoInfo Read(BinaryReader r)
@@ -121,11 +122,13 @@ namespace OFFalloutEditor
             var p = new ProtoInfo();
             p.Pid = r.ReadInt32(); p.FilePid = r.ReadInt32(); p.MessageId = r.ReadInt32(); p.Fid = r.ReadInt32(); p.Flags = r.ReadInt32(); p.Sid = r.ReadInt32();
             if (r.ReadBoolean()) p.Subtype = r.ReadInt32();
-            p.Name = r.ReadString(); p.Description = r.ReadString(); p.FileName = r.ReadString(); p.TypeName = r.ReadString(); p.SubtypeName = r.ReadString();
+            p.Name = r.ReadString(); p.EnglishName = r.ReadString();
+            p.Description = r.ReadString(); p.FileName = r.ReadString(); p.TypeName = r.ReadString(); p.SubtypeName = r.ReadString();
             p.LightDistance = r.ReadInt32(); p.LightIntensity = r.ReadInt32(); p.MaxHp = r.ReadInt32(); p.MaxAp = r.ReadInt32(); p.AiPacket = r.ReadInt32(); p.Team = r.ReadInt32();
             p.AmmoTypePid = r.ReadInt32(); p.AmmoCapacity = r.ReadInt32(); p.Quantity = r.ReadInt32(); p.Charges = r.ReadInt32();
             p.Weight = r.ReadInt32(); p.Cost = r.ReadInt32(); p.Size = r.ReadInt32(); p.Capacity = r.ReadInt32();
             p.WeaponLook = r.ReadInt32(); p.KeyCode = r.ReadInt32(); p.OpenFlags = r.ReadInt32(); p.DestBuiltTile = r.ReadInt32(); p.DestMap = r.ReadInt32();
+            p.Extended = r.ReadInt32();
             return p;
         }
     }

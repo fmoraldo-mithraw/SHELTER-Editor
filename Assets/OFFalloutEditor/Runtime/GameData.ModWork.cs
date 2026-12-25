@@ -29,6 +29,7 @@ namespace OFFalloutEditor
         /// <summary>The path of the copy the game reads instead of the one in the write folder; null when that one counts.</summary>
         public string HiddenBy(string relative)
         {
+            relative = Localized(relative);
             foreach (IFileSource source in sources)
             {
                 var loose = source as LooseSource;

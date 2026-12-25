@@ -32,6 +32,8 @@ namespace OFFalloutEditor
         public int Width, Height;
         public float Zoom = 1f, ViewCenterX, ViewCenterY;
         public uint[] Palette;
+        /// <summary>The light to draw it in; null draws everything in full light.</summary>
+        public MapLighting Light;
 
         /// <summary>The screen pixels a sprite can touch, clipped to the view. False when it touches none.</summary>
         public bool ScreenBox(FrmFrame frame, float left, float top, out int x0, out int y0, out int x1, out int y1)
@@ -48,7 +50,11 @@ namespace OFFalloutEditor
         /// <summary>Draws the box of the last picture that starts at x, y. The pixels are the same as in the full picture.</summary>
         public void DrawBox(uint[] buffer, int x, int y, int width, int height, Dictionary<MapObject, ScenePose> poses)
         {
-            var part = new MapScenePainter.Part { Buffer = buffer, X = x, Y = y, Width = width, Height = height, Zoom = Zoom, ViewCenterX = ViewCenterX, ViewCenterY = ViewCenterY, Palette = Palette };
+            var part = new MapScenePainter.Part
+            {
+                Buffer = buffer, X = x, Y = y, Width = width, Height = height, Zoom = Zoom, ViewCenterX = ViewCenterX, ViewCenterY = ViewCenterY,
+                Palette = Palette, Light = Light
+            };
             MapScenePainter.Paint(part, Sprites, poses);
         }
     }

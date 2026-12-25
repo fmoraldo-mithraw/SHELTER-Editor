@@ -94,7 +94,13 @@ namespace OFFalloutEditor
                 ShowMessage("Save your dialogue first", "A dialogue you changed is not saved yet. Save it, then click Preview replace again. Otherwise one change would undo the other.");
                 return;
             }
-            string list = string.Join("\n", findReplacePlan.Take(12).Select(p => "- text/english/" + p.folder + "/" + p.name + " (" + p.count + ")").ToArray());
+            if (storyDirty && findReplacePlan.Any(p => p.name.Equals("pipboy.msg", StringComparison.OrdinalIgnoreCase)))
+            {
+                ShowMessage("Save the holodisks first", "Endings and holodisks has changes that are not saved. Save them there, then click Preview replace again. Otherwise one change would undo the other.");
+                return;
+            }
+            string list = string.Join("\n", findReplacePlan.Take(12)
+                .Select(p => "- text/" + gameFs.Language + "/" + p.folder + "/" + p.name + " (" + p.count + ")").ToArray());
             if (findReplacePlan.Count > 12) list += "\n...";
             ShowConfirm("Replace in " + findReplacePlan.Count + " file(s)?", "Writes " + findReplaceHits + " change(s) to " + WriteFolder + ":\n" + list + "\n\nThe old files are kept as .bak, .bak.2 and so on (up to 5 copies). Close the game first.", ApplyReplace);
         }
@@ -116,14 +122,14 @@ namespace OFFalloutEditor
                     if (doc == null) continue;
                     int n = doc.Entries.Sum(e => CountMatches(e.Text, term));
                     foreach (DialogueEntry e in doc.Entries) e.Text = ReplaceIgnoreCase(e.Text, term, findReplace);
-                    string path = Path.Combine(WriteFolder, TextPath(folder, name).Replace('/', Path.DirectorySeparatorChar));
+                    string path = GameList.PathOf(gameFs, TextPath(folder, name));
                     Directory.CreateDirectory(Path.GetDirectoryName(path));
                     SafeFile.Write(path, doc.WriteBytes(), true);
                     files++; changes += n;
                     if (folder != "dialog") continue;
                     // What is open would bring the old words back when it is saved.
                     if (dialogueDoc != null && name.Equals(dialogueDoc.Name, StringComparison.OrdinalIgnoreCase)) OpenDialogue(dialogueDoc.Name);
-                    if (graph != null && name.Equals(graph.ScriptName.Trim() + ".msg", StringComparison.OrdinalIgnoreCase)) graph = null;
+                    if (graph != null && name.Equals(graph.ScriptName.Trim() + ".msg", StringComparison.OrdinalIgnoreCase)) CloseGraph();
                 }
             }
             catch (Exception ex) { ShowMessage("Could not replace everything", ex.Message + (files > 0 ? "\n\n" + files + " file(s) were already changed." : "")); }

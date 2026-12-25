@@ -96,7 +96,7 @@ namespace OFFalloutEditor
             foreach (DialogueAction a in Nodes.SelectMany(n => n.AllActions())) if (a.Kind == ActionKind.SetLocal || a.Kind == ActionKind.AddLocal || a.Kind == ActionKind.LocalFlagOn || a.Kind == ActionKind.LocalFlagOff) max = Math.Max(max, a.Ref); else if (a.Script.Length > 0) max = Math.Max(max, DialogueScript.HighestLocal(a.Script));
             foreach (var p in DialogueScript.All(this)) max = Math.Max(max, DialogueScript.HighestLocal(p.Value.Text));
             // The mark that the NPC stopped talking takes the first free one, then come the two of a follower.
-            return max + 1 + (UsesQuiet ? 1 : 0) + (UsesFollower ? 2 : 0) + (Uses != null ? 1 : 0) + (UsesShop ? 1 : 0);
+            return max + 1 + (UsesQuiet ? 1 : 0) + (UsesFollower ? 2 : 0) + (Uses != null ? Uses.LocalSlots : 0) + (UsesShop ? 1 : 0);
         }
 
         [NonSerialized] private string restRead;

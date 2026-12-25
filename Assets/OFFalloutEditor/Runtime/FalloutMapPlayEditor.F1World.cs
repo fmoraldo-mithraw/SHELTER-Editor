@@ -31,7 +31,7 @@ namespace OFFalloutEditor
             KeepTip(); GUILayout.EndArea();
             float top = TopBarHeight - 24f;
             GUILayout.BeginArea(new Rect(0, top, UiWidth, UiHeight - top), panelStyle);
-            Wrap("Fallout 1 keeps its world map places inside the program, so entrances and positions cannot be edited here. This list comes from text/english/game/map.msg: the map names by number. Click Open map to look at a map and plan where its entrances should go. The map is a normal copy; the game's file does not change until you save it.");
+            Wrap("Fallout 1 keeps its world map places inside the program, so entrances and positions cannot be edited here. This list comes from the text file game/map.msg: the map names by number. Click Open map to look at a map and plan where its entrances should go. The map is a normal copy; the game's file does not change until you save it.");
             f1WorldScroll = GUILayout.BeginScrollView(f1WorldScroll);
             foreach (F1World.Place p in f1Places)
             {
@@ -47,7 +47,7 @@ namespace OFFalloutEditor
                 }
                 GUILayout.EndHorizontal();
             }
-            if (f1Places.Count == 0) Mini("This folder has no readable text/english/game/map.msg list.");
+            if (f1Places.Count == 0) Mini("This folder has no readable text file game/map.msg.");
             GUILayout.EndScrollView();
             KeepTip(); GUILayout.EndArea();
         }

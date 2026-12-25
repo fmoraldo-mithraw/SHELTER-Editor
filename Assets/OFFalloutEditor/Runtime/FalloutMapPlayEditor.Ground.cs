@@ -44,6 +44,7 @@ namespace OFFalloutEditor
             groundPatterns = null;
             groundSource = null;
             groundSourceName = "";
+            townBefore = null;
         }
 
         /// <summary>After New: the Build tab with this panel, and a hint. Nothing is filled or read yet.</summary>

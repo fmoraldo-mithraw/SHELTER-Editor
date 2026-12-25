@@ -22,6 +22,8 @@ namespace OFFalloutEditor
         public string WroteScript = "", WroteWords = "";
         /// <summary>The files stood in the write folder before; if not, they come from the game or another mod.</summary>
         public bool HadScript, HadWords;
+        /// <summary>The language of the text that was changed. Patches from before it was kept are English.</summary>
+        public string Language = GameFileSystem.English;
 
         /// <summary>The script and its text without the user's changes, and the patch that belongs to them.</summary>
         public sealed class Base
@@ -40,6 +42,14 @@ namespace OFFalloutEditor
 
         private static string MarkOf(byte[] data) { using (SHA256 h = SHA256.Create()) return Convert.ToBase64String(h.ComputeHash(data)); }
 
+        /// <summary>Where the text the patch wrote stands. It stays there when the editor goes on in another language.</summary>
+        private static string WordsPath(GameFileSystem fs, DialoguePatch p, string name)
+        {
+            string file = WordsOf(name);
+            if (p == null || p.WroteWords.Length == 0) return GameList.PathOf(fs, file);
+            return Path.Combine(fs.WriteFolder, "text", p.Language, file.Substring(GameFileSystem.EnglishRoot.Length).Replace('/', Path.DirectorySeparatorChar));
+        }
+
         public static DialoguePatch Load(GameFileSystem fs, string name)
         {
             string path = PathOf(fs, name);
@@ -53,6 +63,9 @@ namespace OFFalloutEditor
         public static Base Find(GameFileSystem fs, string name)
         {
             var b = new Base { Patch = Load(fs, name) };
+            if (b.Patch != null && b.Patch.Language != fs.Language)
+                throw new InvalidDataException("You changed this dialogue in the language " + b.Patch.Language + ", and the editor now uses " + fs.Language + ".\n\n"
+                    + "Choose " + b.Patch.Language + " under Options..., Language of the game's texts, to go on with it or to take your changes out.");
             b.Script = Under(fs, ScriptOf(name), b.Patch?.WroteScript, b.Patch?.OldScript, b.Patch != null && b.Patch.HadScript, out b.HadScript);
             b.Words = Under(fs, WordsOf(name), b.Patch?.WroteWords, b.Patch?.OldWords, b.Patch != null && b.Patch.HadWords, out b.HadWords);
             if (b.Script == null) throw new FileNotFoundException("The game has no compiled script " + name + ".int.");
@@ -107,7 +120,7 @@ namespace OFFalloutEditor
             var patch = new DialoguePatch
             {
                 Graph = g, OldScript = Convert.ToBase64String(b.Script), OldWords = Convert.ToBase64String(b.Words), HadScript = b.HadScript, HadWords = b.HadWords,
-                WroteScript = MarkOf(script), WroteWords = MarkOf(words)
+                WroteScript = MarkOf(script), WroteWords = MarkOf(words), Language = fs.Language
             };
             // First the way back, then the game's files.
             SafeFile.Write(PathOf(fs, g.ScriptName), new UTF8Encoding(false).GetBytes(JsonUtility.ToJson(patch)), false);
@@ -132,7 +145,7 @@ namespace OFFalloutEditor
             DialoguePatch p = Load(fs, name);
             if (p == null) return;
             Restore(GameList.PathOf(fs, ScriptOf(name)), p.WroteScript, p.OldScript, p.HadScript);
-            Restore(GameList.PathOf(fs, WordsOf(name)), p.WroteWords, p.OldWords, p.HadWords);
+            Restore(WordsPath(fs, p, name), p.WroteWords, p.OldWords, p.HadWords);
             SetAside(fs, name);
         }
 

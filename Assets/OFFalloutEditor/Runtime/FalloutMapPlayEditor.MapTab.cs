@@ -40,6 +40,7 @@ namespace OFFalloutEditor
             if (scriptIndex != map.ScriptIndex) { map.ScriptIndex = scriptIndex; MarkDirtyAs("Map setting"); }
             if (protos != null && map.ScriptIndex > 0 && protos.ScriptName(map.ScriptIndex - 1) != null)
                 Mini("Map script: " + protos.ScriptName(map.ScriptIndex - 1) + ".int");
+            DrawMapScriptButton();
             int mapIndex = IntField("Map index (maps.txt)", map.MapIndex);
             if (mapIndex != map.MapIndex) { map.MapIndex = mapIndex; MarkDirtyAs("Map setting"); }
             int darkness = IntField("Darkness", map.Darkness);
@@ -101,6 +102,13 @@ namespace OFFalloutEditor
             canvas.ShowWallBlockers = ViewCheck(canvas.ShowWallBlockers, " Show wall blockers", false);
             canvas.ShowExitGrids = ViewCheck(canvas.ShowExitGrids, " Show exit grids", false);
             canvas.ShowLights = ViewCheck(canvas.ShowLights, " Show lights", false);
+            canvas.ShowNight = ViewCheck(canvas.ShowNight, " Show the map at night", true);
+            if (canvas.ShowNight)
+            {
+                int light = IntSlider("Light, percent", canvas.NightLevel, 0, 100);
+                if (light != canvas.NightLevel) { canvas.NightLevel = light; canvasDirty = true; }
+                Mini("40 is the night of the game's outdoor maps, 100 is day. This only changes the view. The script of the map sets the light in the game: What happens on this map...");
+            }
             SetIdle(ViewCheck(canvas.ShowIdle, " Show idle animation", false));
 
             if ((compat & CompatibilityOptions.HiResPatch) != 0)

@@ -43,7 +43,8 @@ namespace OFFalloutEditor
         };
 
         // The lists the editor writes, or that a map maker changes by hand.
-        private static readonly string[] Lists = { "data/maps.txt", "data/city.txt", "data/worldmap.txt", "data/quests.txt", "data/vault13.gam", "scripts/scripts.lst", FixboyBook.File };
+        private static readonly string[] Lists = { "data/maps.txt", "data/city.txt", "data/worldmap.txt", "data/quests.txt",
+            StoryBook.SlideList, StoryBook.DeathList, StoryBook.DiskList, "data/vault13.gam", "scripts/scripts.lst", FixboyBook.File };
         private static readonly string[] ArtEndings = { ".frm", ".fr0", ".fr1", ".fr2", ".fr3", ".fr4", ".fr5", ".rix", ".pal", ".msk", ".mve" };
         private static readonly string[] NeverEndings = { ".db", ".tmp", ".sav", ".dat", ".cfg", ".ini", ".exe", ".dll", ".log", ".lnk", ".zip", ".7z", ".rar" };
 
@@ -63,7 +64,7 @@ namespace OFFalloutEditor
             if (rel.StartsWith("maps/", StringComparison.Ordinal) && depth == 1 && (ext == ".map" || ext == ".edg" || ext == ".gam")) return ModKind.Map;
             if (Lists.Contains(rel) || (ext == ".lst" && depth == 2 && (rel.StartsWith("art/", StringComparison.Ordinal) || rel.StartsWith("proto/", StringComparison.Ordinal)))) return ModKind.List;
             if (rel.StartsWith("scripts/", StringComparison.Ordinal) && ext == ".int") return ModKind.Script;
-            if (rel.StartsWith("text/", StringComparison.Ordinal) && ext == ".msg") return ModKind.Text;
+            if (rel.StartsWith("text/", StringComparison.Ordinal) && (ext == ".msg" || ext == ".txt" && rel.Contains("/cuts/"))) return ModKind.Text;
             if (rel.StartsWith("proto/", StringComparison.Ordinal) && ext == ".pro") return ModKind.Proto;
             if (rel.StartsWith("art/", StringComparison.Ordinal) && ArtEndings.Contains(ext)) return ModKind.Art;
             if (rel.StartsWith("sound/music/", StringComparison.Ordinal) && ext == ".acm") return ModKind.Music;

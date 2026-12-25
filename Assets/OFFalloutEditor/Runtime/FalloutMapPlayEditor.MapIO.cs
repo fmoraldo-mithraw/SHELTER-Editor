@@ -51,11 +51,16 @@ namespace OFFalloutEditor
 
         private void TryLoadMapFile(string path)
         {
+            // A map from another game install (a mod such as FOC) loads with that install's game data.
+            string root = GameFileSystem.FindGameRootOf(path);
+            if (root == null || GameFileSystem.SameFolder(root, gameFolder)) { ReadMapFile(path); return; }
+            WhenGameEditsMayGo(() => { TryLoadGameFolder(root, false); ReadMapFile(path); });
+        }
+
+        private void ReadMapFile(string path)
+        {
             try
             {
-                // A map from another game install (a mod such as FOC) loads with that install's game data.
-                string root = GameFileSystem.FindGameRootOf(path);
-                if (root != null && !GameFileSystem.SameFolder(root, gameFolder)) TryLoadGameFolder(root, false);
                 byte[] data = File.ReadAllBytes(path);
                 if (GameFileSystem.IsGzip(data)) data = GameFileSystem.DecompressGzip(data);
                 LoadMapData(data, path);
@@ -136,6 +141,7 @@ namespace OFFalloutEditor
             questBook = null;
             selQuest = -1;
             questsDirty = false;
+            ForgetStory();
             fixBook = null;
             fixDirty = false;
             ForgetQuestPaths();
@@ -147,10 +153,12 @@ namespace OFFalloutEditor
         private void TryLoadGameFolder(string folder, bool showResult)
         {
             GameFileSystem vfs = null;
+            (LetterSet letters, string texts) = (GameText.Letters, GameText.Folder);
             try
             {
                 vfs = GameFileSystem.Open(folder);
                 vfs.UseMod(PlayerPrefs.GetString(OpenModKey(vfs.GameRoot), ""));
+                UseTextsOf(vfs);
                 var db = ProtoDatabase.Load(vfs);
                 if (db.LoadedFileCount == 0 && !vfs.HasArchives)
                     throw new InvalidDataException("No Fallout game data was found. Choose the game folder that contains master.dat and critter.dat (Fallout 1 or Fallout 2).");
@@ -163,6 +171,7 @@ namespace OFFalloutEditor
                 mapIndexLookup = null;
                 mapNumbers = null;
                 if (!keepGameEdits) ForgetGameEdits();
+                else if (story != null) UseEndingPictures();
                 vfs = null;
                 protos = db;
                 thumbs.Clear();
@@ -189,7 +198,7 @@ namespace OFFalloutEditor
             }
             catch (Exception ex)
             {
-                if (vfs != null) vfs.Dispose();
+                if (vfs != null) { vfs.Dispose(); GameText.Use(letters, texts); }
                 gameDataLoadFailed = true;
                 gameStatus = "Game data failed: " + ex.Message;
                 if (showResult) ShowMessage("Could not load game data", ex.Message);

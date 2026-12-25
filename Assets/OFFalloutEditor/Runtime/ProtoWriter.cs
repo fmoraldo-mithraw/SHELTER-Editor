@@ -36,7 +36,30 @@ namespace OFFalloutEditor
         public static ProtoRecord Load(GameFileSystem fs, ProtoInfo p) { return Make(p.Pid, fs.ReadFile(FileOf(p)), fs.ReadFile(TextsOf(p.Pid)), fs.IsFallout1); }
 
         /// <summary>The prototype as the game and its mods brought it, or null for one the user made.</summary>
-        public static ProtoRecord Original(GameFileSystem fs, ProtoInfo p) { return Make(p.Pid, fs.ReadUnderData(FileOf(p)), fs.ReadUnderData(TextsOf(p.Pid)), fs.IsFallout1); }
+        public static ProtoRecord Original(GameFileSystem fs, ProtoInfo p)
+        {
+            return Make(p.Pid, fs.ReadUnderData(FileOf(p)), OriginalTexts(fs, p.Pid), fs.IsFallout1);
+        }
+
+        /// <summary>
+        /// The names as they were before the user changed one. A translation often stands loose in the data folder. Then the oldest copy the editor
+        /// kept is the original, or the file itself when the editor never wrote it, and not the English texts below it.
+        /// </summary>
+        private static byte[] OriginalTexts(GameFileSystem fs, int pid)
+        {
+            string file = TextsOf(pid), path = GameList.PathOf(fs, file);
+            byte[] under = fs.ReadUnderData(file);
+            if (!fs.OnlyInDataFolder(file)) return under;
+            byte[] mine = File.ReadAllBytes(File.Exists(path + ".bak") ? path + ".bak" : path);
+            return under != null && MostlySame(under, mine) ? under : mine;
+        }
+
+        /// <summary>True for a file the editor made from the other one: only the names the user changed differ.</summary>
+        private static bool MostlySame(byte[] a, byte[] b)
+        {
+            Dictionary<int, string> one = MsgFile.Read(a), two = MsgFile.Read(b);
+            return two.Count(t => one.TryGetValue(t.Key, out string text) && text == t.Value) * 2 > two.Count;
+        }
 
         /// <summary>Other list lines that use the same file: they are one thing with several numbers, and change together.</summary>
         public static List<ProtoInfo> SameFile(ProtoDatabase db, ProtoInfo p)

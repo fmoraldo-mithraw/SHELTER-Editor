@@ -14,6 +14,21 @@ Every button, tool, tab and switch has a **tooltip**: hold the mouse over it to 
 
 Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github.com/AlfPacinos/SHELTER-Editor/releases), unzip it anywhere and run `SHELTER.exe`. Unity is not needed. The program is not signed, so Windows may show a warning the first time. To work on the source, see **Start** below.
 
+## Coming in the next version
+
+**New**
+- **Script areas**: draw an area on the map and say what happens when somebody walks in: a trap with a roll, an ambush, a voice, a door that opens. The editor writes the script.
+- **What happens on this map...**: the same for the whole map: when the player arrives, a while later, every minute, or on the way out. It also lets the map get dark at night.
+- **Town generator**: streets, houses with doors and windows, and ruins, in one click.
+- **Endings and holodisks**: change the pictures and words at the end of the game, the narrator's lines at a death, and the texts of the Pip-Boy, or add your own.
+- **See the map at night**: a switch draws the map as dark as in the game at night, with the glow of every lamp and fire and the shadow of the walls.
+- **Games in other languages**: names, dialogues, quests and all other texts are read and written in the language your game is set to, also with Polish, Czech or Russian letters.
+
+**Improved and fixed**
+- **Unsaved work is safer**: choosing another game folder, or opening a map of another install, now asks before unsaved quests, world map, encounters, recipes or item edits are lost.
+- **Autosave** also keeps random encounters, text lines and the item you edit.
+- **Letters the game does not have**: curly quotes, long dashes and letters such as œ are saved as plain ones and you are told. A letter with no plain form is refused, not changed without a word.
+
 ## What's new in 0.7
 
 **New**
@@ -45,12 +60,12 @@ Everything the editor does is in the full list under **Features** below.
 
 ## Features
 
-A number at the end of a line, such as (5.2), is the update that added the feature: 5.2 is version 0.5.2, 6.0 is version 0.6, 6.1 is version 0.6.1, 6.2 is version 0.6.2, 6.3 is version 0.6.3, 6.4 is version 0.6.4, 6.6 is version 0.6.6, 6.7 is version 0.6.7, and 7.0 is version 0.7. What was fixed or improved in each update is in the notes of its [release](https://github.com/AlfPacinos/SHELTER-Editor/releases).
+A number at the end of a line, such as (5.2), is the update that added the feature: 5.2 is version 0.5.2, 6.0 is version 0.6, 6.1 is version 0.6.1, 6.2 is version 0.6.2, 6.3 is version 0.6.3, 6.4 is version 0.6.4, 6.6 is version 0.6.6, 6.7 is version 0.6.7, and 7.0 is version 0.7. (next) is not released yet. What was fixed or improved in each update is in the notes of its [release](https://github.com/AlfPacinos/SHELTER-Editor/releases).
 
 ### The program
 - **Windows program or Unity project**: run `SHELTER.exe`, or open the project in Unity 6 and press **Play** in any scene. Both give the same full-screen editor.
 - **Start screen**: continue your last map, make a new one, open a file or one of the game's maps, or choose the game folder. You can turn it off. (5.2)
-- **Tutorial**: learn the editor in 16 short lessons: your first map, changing what is on it, streets and ruins, caves, exits and ladders, three lessons about dialogue (writing one, moods and memory, and putting it in the game), quests and trade, daily plans and companions, the world map, your own items and looks, your own mod, and handy tools such as undo history, move checks and text replace. You work with the real editor. A strip at the bottom of every screen says what a step is for and lists every click of it in order, with the names of the buttons in colour. **Show me** opens the right tool or screen, and the next step comes by itself when the last one is done. A checklist at the top right shows all steps of the lesson and ticks them off; click a step to go to it. Finished lessons are remembered. (6.7)
+- **Tutorial**: learn the editor in 18 short lessons: your first map, changing what is on it, streets and ruins, caves, exits and ladders, three lessons about dialogue (writing one, moods and memory, and putting it in the game), quests and trade, daily plans and companions, traps and events, endings and holodisks, the world map, your own items and looks, your own mod, and handy tools such as undo history, move checks and text replace. You work with the real editor. A strip at the bottom of every screen says what a step is for and lists every click of it in order, with the names of the buttons in colour. **Show me** opens the right tool or screen, and the next step comes by itself when the last one is done. A checklist at the top right shows all steps of the lesson and ticks them off; click a step to go to it. Finished lessons are remembered. (6.7)
 - **UI size**: make all text, buttons and panels up to 160% bigger. The map itself stays sharp. (5.1)
 - **Flexible layout**: drag the edge of the side panel to make it wider or narrower, and show one or two rows of sprites under the map.
 - **Go on where you stopped**: the saved maps that were open come back as tabs after a new start, each with its zoom, place and elevation, and the start screen lists your last map files. (7.0)
@@ -64,6 +79,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Reads the game directly**: open your Fallout 1 or Fallout 2 folder and the editor reads the game's own archives. Nothing needs to be unpacked. Maps are drawn with the original art and colours. After the first read the prototypes and what the editor learns from the maps (streets, road edges, ruins, caves, house styles, ground and encounter pieces) are kept in a cache file, so the next start has them ready. (6.7)
 - **Loads your mods as the game does**: mods from `mods_order.txt`, patch files, sfall files and loose files in the data folder are loaded in the game's own order, so you see the same walls, items, texts and maps as in your modded game.
 - **Fix-Boy recipes...**: for games with the EcCo mod, whose Fix-Boy lets the player craft things. See all its recipes by category, with the picture of what each one makes. Choose the item, how many, the components and tools (also "this one or that one"), the skills, the time it takes and what unlocks it. Make new recipes or copy one, and let an NPC teach a recipe in a dialogue. The button shows only when your game has the Fix-Boy. (6.4)
+- **Other languages**: the editor reads and writes the texts in the folder of the language your game uses, such as `text\french`, and knows Western, Central European and Cyrillic letters. You can choose another one in the options. (next)
 - **Several installs**: the editor finds the game folder by itself, and switches to the right install when you open a map that belongs to another one.
 
 ### Open, save and share
@@ -83,6 +99,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Hex grid and tile grid**: see the hexes that people walk on and the squares that hold the floor, each with its own opacity.
 - **Map tabs**: several maps open at once, as tabs under the Hide row. Click a tab to switch; drag a tab left or right to move it. With many tabs, use < and >, or All for the full list. Each tab keeps its view, elevation and undo steps. The x on the tab or the middle mouse button closes it. The editor always asks first, also when the map is saved. Reopen opens the last closed tab again (Ctrl+Shift+T); Save all saves every changed map after one question (Ctrl+Shift+S); Close all closes every map after one question. (6.7)
 - **Hide and show**: hide walls, roofs, objects or critters to work on what is under them. Show the things the game never draws: scroll blockers, wall blockers, exit grids and lights.
+- **Night view**: see the map in the dark, with the light of its lamps, as the game works it out. Set how dark it is. (next)
 - **Living critters**: people and animals on the map play their idle animation every few seconds, as in the game. (6.0)
 - **Follow the exits**: double click an exit grid, a ladder or stairs to open the map it leads to, at the place where the player arrives.
 
@@ -103,6 +120,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 ### Streets and ruins
 - **Draw street**: drag a line and get a city street with curbs, 3, 5 or 7 squares wide, with or without a yellow line, new or half covered by sand. Streets join where they meet, also with the streets of the game's own maps, and the curbs turn round the corner.
 - **Print ruin**: click the map to put down a piece of a bombed-out building, like the ones in the game's random encounters in ruined cities. Each piece is copied whole from those maps: broken walls, rubble, weeds, and the sidewalk and floor around it. Pick one from a list of pictures, see it under the mouse before you click, or get a random one each time. Put several along a street to make a ruined town.
+- **Town generator**: put a village or a town on a map with one click: streets that cross, houses of the game with doors and windows, and ruins between them. Choose the size, the styles and the streets, and try one town after the other. (next)
 
 ### Caves
 - **Cave planner**: paint the plan of your cave on a grid seen from above, add its entrances, choose a style and click **Generate cave**. The editor turns the elevation into rock with your cave cut into it: cliffs all round, boulders, floor, blockers, the player start and exit grids. Every part you painted can be reached, and nobody can walk into the rock.
@@ -137,6 +155,8 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Player start and exits**: choose where the player arrives, and draw exit grids that lead to another map or to the world map.
 - **Use items on scenery**: select an object on the map and click **Use an item on it...**. Pick the item, or bare hands, and say what happens: the player reads a message, the item is used up, the object shows another picture, opens, is unlocked or is gone, the player climbs to another place or map, and any reward or quest step you like. Add conditions or a skill roll, let it work only once, or only after something else was done, such as climbing down a well once a rope is tied to it. The editor writes the script, compiles it and gives it to the object, and you can open it again to change it. (6.6)
 - **Skills on scenery**: the player can also use a skill on an object, such as Repair on a generator or Lockpick on a gate, with the same choice of what happens. An object that has a script already can keep it, with your uses added in front. (6.6)
+- **Script areas**: drag an area on the map, and something happens when the player or anyone walks in. Choose what: a message, an explosion, an enemy that appears and attacks, a door that opens, damage, experience and all the other results. Add conditions, a roll with another outcome when it fails, or a pause before it can happen again. The editor writes, compiles and places the script. (next)
+- **What happens on a map**: rules for the moment the player arrives, some time later, every minute, and when they leave. The map can follow the time of day, so that nights are dark. A map that has a script keeps it. (next)
 - **Connect by clicking**: select a ladder, stairs or an exit grid and click **Pick on the map...**. Choose the map, click the hex where the player arrives and turn the arrow. On the same map the editor can also make the way back: it puts the matching ladder, stairs or exit grids at the other end and links them. (6.2)
 - **Map music**: choose the music of the map from a list. The editor also adds a new map to the game's list of maps, which it needs for this (Fallout 2). (6.1)
 - **Map settings**: the map's script, its variables, how dark it is, and where the view stops with the Hi-Res Patch.
@@ -173,6 +193,11 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Pip-Boy quests**: add and edit the quests in the player's Pip-Boy: the place, the text, and the stages that show the quest and mark it as done. New quests get their own variable in the game's files.
 - **Find who uses it**: see which scripts of the game start a quest, move it on and finish it, and get a warning when a stage can never be reached. (6.6)
 
+### Endings and holodisks
+- **Endings**: change the pictures and words at the end of the game, their order, and which variable shows each one. Add endings of your own, with one of the game's pictures or a picture you made. (next)
+- **Holodisks**: write texts that the player reads in the Pip-Boy, and see their pages as the game shows them. (next)
+- **Deaths**: change what the narrator says when the player dies, and when each line fits. (next)
+
 ### World map editor
 - **Maps of Fallout 1**: the first game keeps the places of its world map inside the program, so they cannot be changed. The editor lists all its maps by number, and opens the one you click. (7.0)
 - **Places on the world map**: see all Fallout 2 locations on the real world map, drag them to a new place, change their name, size and entrances, decide which ones the player knows from the start, and add new ones.
@@ -192,7 +217,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Backups**: when the editor replaces a file of the game, it keeps the old one. The very first stays as `.bak` for ever, and the four newest after it as `.bak.2` to `.bak.5`. (7.0)
 
 ### Not ready yet
-- A map generator for towns and villages. For random encounters there is the **Encounter planner**.
+- The **Town generator** builds empty houses. It does not place furniture or people yet.
 
 See **[USER_MANUAL.md](USER_MANUAL.md)** for the full user manual. Open it from the editor with the **User manual** button in the Check tab, or read the in-tool **Help (F1)**. The manual must be updated with every new feature: see section 17 of the manual and `AGENTS.md`.
 
@@ -251,7 +276,7 @@ The file uses the original `{id}{sound}{text}` format with CRLF line ends. Comme
 2. Click **Test in Game**. The editor writes the map to `<game>\data\maps\<NAME>.MAP` (and `.edg` with Hi-Res Patch), sets `StartingMap` in `[Misc]` of `<game>\ddraw.ini` (and the start map in `data\config\game#patch.cfg` when the engine has that file), and starts the program you chose in the **Check** tab.
 3. In the game main menu, choose **New Game**. sfall loads the test map instead of the first map.
 
-The first test keeps the original `ddraw.ini` as `ddraw.ini.ofeditor.bak`, and keeps a backup of any game map or `.edg` file it replaces. To undo the test, click **Restore game files (undo Test in Game)** in the Check tab. This puts back the original `StartingMap` line (later `ddraw.ini` changes stay), puts back replaced map files and deletes added ones. This test needs sfall (a `ddraw.ini` file with `[Misc]`) and a Fallout 2 map (version 20). It does not work with the Fallout 1 engine; the editor shows a message instead of starting the game.
+The first test keeps the original `ddraw.ini` as `ddraw.ini.ofeditor.bak`, and keeps a backup of any game map or `.edg` file it replaces. To undo the test, click **Restore game files (undo Test in Game)** in the Check tab. This puts back the original `StartingMap` line (later `ddraw.ini` changes stay), puts back replaced map files and deletes added ones. For Fallout 2 this test needs sfall (a `ddraw.ini` file with `[Misc]`) and a Fallout 2 map (version 20). With Fallout 1 the map takes the place of the first map, `V13ENT.MAP`, and **Restore game files** puts the old one back.
 
 ## Validation and tests
 
@@ -271,6 +296,7 @@ The runtime code is in `Assets/OFFalloutEditor/Runtime/` (assembly `OFFalloutEdi
 
 ## Current test status
 
+- **Not yet tried in Unity or with a real game folder:** script areas, map scripts, texts in other languages, the night view, endings and holodisks, and the town generator. Their self tests pass outside Unity, in plain .NET, on small made-up games. Their scripts were compiled with sfall's `sslc` and played by the self test. Run the batch self test with both game folders before the next release.
 - Editor C# code compiles against the installed Unity 6000.6.12f1 editor libraries.
 - Undo and redo (toolbar buttons, Ctrl+Z, Ctrl+Y) work in the editor. It keeps a copy of an unsaved map when Play mode stops and opens it again next time.
 - The self test checks undo and redo, script cleanup when objects, inventory items or elevations are removed, split stacks with their own script record, scripts kept by collected items, Fallout 1 stairs data order, misc prototypes without scripts (exit grids), `.edg` version 2 files, dialogue comments, zero-filled script padding, and Test in Game backups and restore on a temporary game folder (replaced maps come back, added maps are deleted, later `ddraw.ini` changes and non-English text stay).

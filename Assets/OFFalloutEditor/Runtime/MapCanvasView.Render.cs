@@ -45,6 +45,7 @@ namespace OFFalloutEditor
 
             RedrawsDone++;
             int tileSprites, objectSprites;
+            scene.Light = ShowNight && map != null && map.HasElevation(elevation) ? new MapLighting(map, elevation, NightLevel, Protos) : null;
             MapScenePainter.Render(sceneBuffer, texW, texH, map, elevation, Art, Zoom, viewCenterX, viewCenterY, out tileSprites, out objectSprites, ShowRoofs, ShowWalls, ShowObjects, ShowCritters, scene);
             LastSpriteCount = tileSprites + objectSprites;
             idleSceneNew = true;

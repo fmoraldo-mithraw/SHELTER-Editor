@@ -29,6 +29,16 @@ namespace OFFalloutEditor
         public readonly List<InventoryEntry> Inventory = new List<InventoryEntry>();
         public int[] Data = new int[0];
 
+        /// <summary>The flag of an object that gives light. Without it, its light distance and intensity do nothing.</summary>
+        public const int Shines = 0x20;
+
+        /// <summary>Changes how strong its light is, and switches it on or off with it.</summary>
+        public void SetLight(int intensity)
+        {
+            LightIntensity = intensity;
+            Flags = intensity > 0 ? Flags | Shines : Flags & ~Shines;
+        }
+
         public ObjectType ObjectType
         {
             get { return (ObjectType)PidUtil.TypeOf(Pid); }

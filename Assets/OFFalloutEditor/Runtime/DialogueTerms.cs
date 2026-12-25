@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace OFFalloutEditor
 {
     /// <summary>What the number of a condition or result stands for.</summary>
-    public enum TermRef { None, Number, Global, Item, Critter, Area, Skill, Local, Map, Perk }
+    public enum TermRef { None, Number, Global, Item, Critter, Area, Skill, Local, Map, Perk, Damage, Placed }
 
     /// <summary>
     /// One thing the game's scripts ask or do, with its script. {0} is what it is about, {1} a second number, {v} the value,
@@ -149,8 +149,27 @@ namespace OFFalloutEditor
             [ActionKind.NpcTeam] = Do("Change the NPC's team", "critter_add_trait(self_obj, 1, 6, {v});", "The NPC joins team {v}", "Team"),
             [ActionKind.NpcFights] = Do("Change how the NPC fights", "critter_add_trait(self_obj, 1, 5, {v});", "The NPC fights like AI packet {v}", "AI packet"),
             [ActionKind.CurePoison] = Do("Cure poison", "poison(dude_obj, (-get_poison(dude_obj)));", "The poison is gone"),
+            [ActionKind.HurtPlayer] = Do("Hurt the player", "critter_dmg(dude_obj, {v}, {0});", "The player loses up to {v} hit points ({0}, less with armor)", "Points", TermRef.Damage),
+            [ActionKind.Explosion] = Do("Explosion", "explosion({v}, {1}, {0});", "Explosion at hex {v}, level {1}, up to {0} points", HexValue, TermRef.Number, HexLevel),
+            [ActionKind.CritterAppears] = Do("A critter appears", "create_object_sid({0}, {v}, {1}, (-1));", "{0} appears at hex {v}, level {1}", HexValue, TermRef.Critter, HexLevel),
+            [ActionKind.EnemyAppears] = Do("An enemy appears and attacks", "attack_setup(create_object_sid({0}, {v}, {1}, (-1)), dude_obj);",
+                "{0} appears at hex {v}, level {1}, and attacks", HexValue, TermRef.Critter, HexLevel),
+            // The game takes the same command for things as for people: the number tells them apart when a script is read back.
+            [ActionKind.ItemAppears] = Do("An item appears", "create_object_sid({0}, {v}, {1}, (-1));", "{0} appears at hex {v}, level {1}", HexValue, TermRef.Item, HexLevel),
+            [ActionKind.ObjectOpens] = Do("Open an object", "obj_open(" + At + ");", "{0} at hex {v}, level {1}, opens", HexValue, TermRef.Placed, HexLevel),
+            [ActionKind.ObjectUnlocks] = Do("Unlock an object", "obj_unlock(" + At + ");", "{0} at hex {v}, level {1}, is unlocked", HexValue, TermRef.Placed, HexLevel),
+            [ActionKind.ObjectLocks] = Do("Lock an object", "obj_lock(" + At + ");", "{0} at hex {v}, level {1}, is locked", HexValue, TermRef.Placed, HexLevel),
+            [ActionKind.ObjectGone] = Do("Remove an object", "destroy_object(" + At + ");", "{0} at hex {v}, level {1}, is gone", HexValue, TermRef.Placed, HexLevel),
+            [ActionKind.ShowEndings] = Do("The game ends", "endgame_slideshow;", "The endings are shown and the game is won"),
             [ActionKind.SharedValue] = Do("Set a shared value (sfall)", "set_sfall_global({s}, {v});", "Shared value {s} becomes {v}", "Value"),
         };
+
+        /// <summary>The names of the two numbers that are a place on the map. The editor offers to pick them there.</summary>
+        public const string HexValue = "Hex", HexLevel = "Level";
+        private const string At = "tile_contains_pid_obj({v}, {1}, {0})";
+
+        /// <summary>Kinds of damage as the game counts them.</summary>
+        public static readonly string[] Damages = { "a blow", "laser", "fire", "plasma", "electricity", "EMP", "explosion" };
 
         /// <summary>Slots as the game counts them.</summary>
         public static readonly string[] Slots = { "worn as armor", "in the right hand", "in the left hand" };

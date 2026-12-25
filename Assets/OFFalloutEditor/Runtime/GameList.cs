@@ -12,7 +12,10 @@ namespace OFFalloutEditor
     /// </summary>
     public static class GameList
     {
-        public static string PathOf(GameFileSystem fs, string relative) { return Path.Combine(fs.WriteFolder, relative.Replace('/', Path.DirectorySeparatorChar)); }
+        public static string PathOf(GameFileSystem fs, string relative)
+        {
+            return Path.Combine(fs.WriteFolder, fs.Localized(relative).Replace('/', Path.DirectorySeparatorChar));
+        }
 
         /// <summary>Adds lines at the end of a list. A last line without a line end gets one first.</summary>
         public static void Append(GameFileSystem fs, string relative, IList<string> lines)
@@ -64,7 +67,6 @@ namespace OFFalloutEditor
             DialogueDocument doc = DialogueDocument.Read(Path.GetFileName(relative), before);
             foreach (var t in texts)
             {
-                if (t.Value.Any(c => c > 255)) throw new InvalidOperationException("The game cannot show some letters of \"" + t.Value + "\".");
                 List<DialogueEntry> old = doc.Entries.Where(e => e.Id == t.Key).ToList();
                 foreach (DialogueEntry e in old) e.Text = t.Value;
                 if (old.Count == 0) doc.Entries.Add(new DialogueEntry { Id = t.Key, Text = t.Value });

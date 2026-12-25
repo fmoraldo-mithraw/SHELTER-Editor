@@ -19,18 +19,31 @@ namespace OFFalloutEditor
         public static void UseFont(byte[] aaf)
         {
             widths = null;
+            GameText.UseFont(null);
             if (aaf == null || aaf.Length < 12 + 256 * 8 || aaf[0] != 'A' || aaf[1] != 'A' || aaf[2] != 'F') return;
             int Short(int at) { return (short)(aaf[at] << 8 | aaf[at + 1]); }
             int letter = Short(6), word = Short(8);
             var w = new int[256];
-            for (int i = 0; i < 256; i++) w[i] = (i == ' ' ? word : Short(12 + i * 8)) + letter;
+            var drawn = new bool[256];
+            for (int i = 0; i < 256; i++)
+            {
+                w[i] = (i == ' ' ? word : Short(12 + i * 8)) + letter;
+                drawn[i] = i == ' ' || Short(12 + i * 8) > 0 && Short(14 + i * 8) > 0;
+            }
             widths = w;
+            GameText.UseFont(drawn);
         }
 
-        public static int Width(string text) { return text.Sum(c => widths != null && c < 256 && widths[c] > 0 ? widths[c] : c == ' ' ? 5 : 7); }
+        public static int Width(string text) { return text.Sum(c => WidthOf(c)); }
+
+        private static int WidthOf(char c)
+        {
+            int b = GameText.ByteOf(c);
+            return widths != null && b >= 0 && widths[b] > 0 ? widths[b] : c == ' ' ? 5 : 7;
+        }
 
         /// <summary>Lines the engine sets aside for a reply: its whole width, with the bullet, shared over the box.</summary>
-        public static int Lines(string text) { return Math.Max(1, (Width("\x95 " + (text ?? "")) + AreaWidth - 1) / AreaWidth); }
+        public static int Lines(string text) { return Math.Max(1, (Width("\u2022 " + (text ?? "")) + AreaWidth - 1) / AreaWidth); }
 
         /// <summary>How many of these replies get no button when all of them show.</summary>
         public static int Hidden(IEnumerable<string> replies)

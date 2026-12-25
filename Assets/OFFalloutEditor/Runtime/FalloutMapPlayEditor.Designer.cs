@@ -35,6 +35,19 @@ namespace OFFalloutEditor
             compilerPath = PlayerPrefs.GetString(PrefCompiler, "");
         }
 
+        /// <summary>No dialogue is open any more. Its file name goes too, or the next dialogue would be saved over it.</summary>
+        private void CloseGraph()
+        {
+            graph = null;
+            gameDialogues = null;
+            graphPath = "";
+            graphDirty = false;
+            selNode = selReply = -1;
+            sim = null;
+            graphZoom = 1f;
+            graphPan = new Vector2(20, 20);
+        }
+
         private void DrawDesigner()
         {
             HandleDesignerKeys();
@@ -43,7 +56,7 @@ namespace OFFalloutEditor
             GUILayout.BeginHorizontal();
             if (GUILayout.Button(Tip("< Back to map"))) designerOpen = false;
             Divider();
-            if (GUILayout.Button(Tip("New"))) ConfirmLose(graphDirty, "dialogue has", () => { graph = DialogueGraph.CreateNew("NEWNPC"); gameDialogues = null; graphZoom = 1f; graphPan = new Vector2(20, 20); graphPath = ""; graphDirty = false; selNode = selReply = -1; sim = null; });
+            if (GUILayout.Button(Tip("New"))) ConfirmLose(graphDirty, "dialogue has", () => { CloseGraph(); graph = DialogueGraph.CreateNew("NEWNPC"); });
             if (GUILayout.Button(Tip("Open..."))) ConfirmLose(graphDirty, "dialogue has", () => { pickerExt = ".JSON"; StartPicker(PickerMode.OpenFile, "Open dialogue (.json)", DesignerDir(), "", LoadGraph); });
             if (GUILayout.Button(Tip("From game..."))) OpenGameDialogues();
             if (GUILayout.Button(Tip("Save"))) SaveGraph(graphPath);

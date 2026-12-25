@@ -11,6 +11,7 @@ namespace OFFalloutEditor
         /// <summary>Changing one node of a game script: only that part differs, it can be put on a newer script, and taken out again.</summary>
         private static void TestPatch(string root)
         {
+            if (!HasGame(root, "Changing single nodes")) return;
             var bad = new List<string>();
             int joined = 0;
             using (GameFileSystem fs = GameFileSystem.Open(root))

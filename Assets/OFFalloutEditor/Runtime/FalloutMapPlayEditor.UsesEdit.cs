@@ -123,7 +123,7 @@ namespace OFFalloutEditor
             else if (r.Change == ObjectChange.Vanishes) Mini("Invisible blockers that you placed around it stay.");
             GUILayout.Label("The player");
             r.Goes = (PlayerGoes)Pick(k + "goes", (int)r.Goes, GoesNames, 0);
-            if (r.Goes == PlayerGoes.Hex) { r.Hex = IntField("Hex", r.Hex); r.Level = Mathf.Clamp(IntField("Elevation (0-2)", r.Level), 0, 2); Mini("The hex number shows at the bottom of the map when the mouse is over it."); }
+            if (r.Goes == PlayerGoes.Hex) DrawGoesHex(r);
             else if (r.Goes == PlayerGoes.Map) DrawUseMap(r);
             GUILayout.Label("Also");
             DrawActions(r.Results, k + "r");

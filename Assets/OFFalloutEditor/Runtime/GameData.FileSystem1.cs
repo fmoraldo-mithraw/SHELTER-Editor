@@ -146,6 +146,7 @@ namespace OFFalloutEditor
             // Loose files in the game root stay available (old behavior), below every archive.
             vfs.AddLooseDir(root);
 
+            vfs.FindLanguage(cfg);
             string summary = vfs.baseArchiveNames.Count == 0 ? "no DAT archives" : string.Join(", ", vfs.baseArchiveNames.ToArray());
             if (vfs.ModNames.Count > 0) summary += " + " + vfs.ModNames.Count + " mod(s) from " + ModOrder.FileName(root);
             vfs.ArchiveSummary = summary;
@@ -157,19 +158,33 @@ namespace OFFalloutEditor
         /// <summary>True when any source has the file. Does not read or unpack it.</summary>
         public bool FileExists(string relativePath)
         {
-            string rel = (relativePath ?? "").Replace('\\', '/').TrimStart('/');
+            string rel = Localized(relativePath), english = PlainPath(relativePath);
             if (rel.Length == 0) return false;
-            foreach (var source in sources)
-            {
-                if (source.Has(rel)) return true;
-            }
-            return false;
+            return sources.Any(s => s.Has(rel)) || rel != english && sources.Any(s => s.Has(english));
         }
 
         public byte[] ReadFile(string relativePath)
         {
-            string rel = (relativePath ?? "").Replace('\\', '/').TrimStart('/');
+            string rel = Localized(relativePath), english = PlainPath(relativePath);
             if (rel.Length == 0) return null;
+            // A text that is not translated is read in English, as Fallout 2 CE does.
+            return FirstCopy(rel) ?? (rel == english ? null : FirstCopy(english));
+        }
+
+        /// <summary>The English copy of a text, whatever the language is.</summary>
+        public byte[] ReadEnglish(string relativePath) { return FirstCopy(PlainPath(relativePath)); }
+
+        /// <summary>The place a file is really read from: the one of the language, or the English one when only that is there.</summary>
+        public string PlaceOf(string relativePath)
+        {
+            string rel = Localized(relativePath), english = PlainPath(relativePath);
+            return rel != english && !sources.Any(s => s.Has(rel)) && sources.Any(s => s.Has(english)) ? english : rel;
+        }
+
+        private static string PlainPath(string relative) { return (relative ?? "").Replace('\\', '/').TrimStart('/'); }
+
+        private byte[] FirstCopy(string rel)
+        {
             foreach (var source in sources)
             {
                 byte[] data = source.Read(rel);

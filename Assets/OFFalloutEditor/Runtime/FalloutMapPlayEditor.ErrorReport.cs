@@ -46,6 +46,7 @@ namespace OFFalloutEditor
             if (findOpen) return "Find text";
             if (designerOpen) return "Dialogue designer";
             if (questEditorOpen) return "Quest editor";
+            if (storyOpen) return "Endings and holodisks";
             if (worldMapOpen) return "World map";
             if (tilesetsOpen) return "Tilesets";
             if (protoEditorOpen) return "Items and scenery";

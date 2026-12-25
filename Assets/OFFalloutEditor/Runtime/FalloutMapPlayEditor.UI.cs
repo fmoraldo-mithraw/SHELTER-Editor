@@ -45,8 +45,10 @@ namespace OFFalloutEditor
             if (optionsOpen) { DrawOptions(); return; }
             if (whatsNewOpen) { DrawWhatsNew(); return; }
             if (f1WorldOpen) { DrawF1World(); return; }
+            if (linkPickOpen && hexTaken != null && map != null) { DrawLinkPick(); return; }
             if (designerOpen) { DrawDesigner(); return; }
             if (questEditorOpen) { DrawQuestEditor(); return; }
+            if (storyOpen) { DrawStory(); return; }
             if (worldMapOpen) { DrawWorldMapEditor(); return; }
             if (tilesetsOpen) { DrawTilesets(); return; }
             if (protoEditorOpen) { DrawProtoEditor(); return; }
@@ -124,11 +126,11 @@ namespace OFFalloutEditor
 
         private void OpenFolderDialog()
         {
-            StartPicker(PickerMode.GameFolder, "Choose Fallout game folder (contains master.dat)", gameFolder, "", folder =>
+            StartPicker(PickerMode.GameFolder, "Choose Fallout game folder (contains master.dat)", gameFolder, "", folder => WhenGameEditsMayGo(() =>
             {
                 TryLoadGameFolder(folder, true);
                 if (recoveryFailed && !dirty && moduleEdit == null) RecoverUnsavedMap(RecoveryDir);
-            });
+            }));
         }
 
         private void OpenGameMaps()

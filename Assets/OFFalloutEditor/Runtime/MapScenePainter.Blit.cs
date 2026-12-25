@@ -13,6 +13,7 @@ namespace OFFalloutEditor
             public int X, Y, Width, Height;
             public float Zoom, ViewCenterX, ViewCenterY;
             public uint[] Palette;
+            public MapLighting Light;
         }
 
         private const uint Background = 0xFF16181Cu;
@@ -21,21 +22,25 @@ namespace OFFalloutEditor
         {
             int size = part.Width * part.Height;
             for (int i = 0; i < size; i++) part.Buffer[i] = Background;
-            bool posed = poses != null && poses.Count > 0;
+            bool posed = poses != null && poses.Count > 0, floor = part.Light != null;
             for (int i = 0; i < sprites.Count; i++)
             {
                 MapScene.Sprite s = sprites[i];
+                if (floor && (s.Object != null || s.Roof)) { part.Light.DarkenFloor(part); floor = false; }
+                // The floor is darkened as a whole. An object has the light of its hex, and a roof that of the map.
+                int light = part.Light == null || floor ? MapLighting.Full : s.Object != null ? part.Light.On(s.Object.Tile) : part.Light.Ambient;
                 if (posed && s.Stands && poses.TryGetValue(s.Object, out ScenePose pose))
                 {
-                    if (pose.Frame != null) BlitFrame(part, pose.Frame, pose.Left, pose.Top);
+                    if (pose.Frame != null) BlitFrame(part, pose.Frame, pose.Left, pose.Top, light);
                 }
-                else if (s.Frame != null) BlitFrame(part, s.Frame, s.Left, s.Top);
-                else if (s.Object != null) DrawFallbackObject(part, s.Left, s.Top, s.Object);
-                else DrawFallbackTile(part, s.Left, s.Top, s.TileId, s.Roof);
+                else if (s.Frame != null) BlitFrame(part, s.Frame, s.Left, s.Top, light);
+                else if (s.Object != null) DrawFallbackObject(part, s.Left, s.Top, s.Object, light);
+                else DrawFallbackTile(part, s.Left, s.Top, s.TileId, s.Roof, light);
             }
+            if (floor) part.Light.DarkenFloor(part);
         }
 
-        private static void BlitFrame(Part part, FrmFrame frame, float worldLeft, float worldTop)
+        private static void BlitFrame(Part part, FrmFrame frame, float worldLeft, float worldTop, int light)
         {
             float zoom = part.Zoom;
             float screenLeft = part.ViewCenterX + (worldLeft - WorldCenterX) * zoom;
@@ -63,12 +68,13 @@ namespace OFFalloutEditor
                     if (index == 0) continue;
                     uint color = (palette != null && index < palette.Length) ? palette[index] : 0;
                     if (color == 0) continue;
-                    buffer[dstRow + screenX] = color;
+                    // Colours that glow, such as fire, slime and screens, are as bright in the dark.
+                    buffer[dstRow + screenX] = light < MapLighting.Full && index < MapLighting.FirstGlowing ? MapLighting.Shade(color, light) : color;
                 }
             }
         }
 
-        private static void DrawFallbackTile(Part part, float worldX, float worldY, int id, bool roof)
+        private static void DrawFallbackTile(Part part, float worldX, float worldY, int id, bool roof, int light)
         {
             // A simple parallelogram keeps the old synthetic look when art is missing.
             float[] px = new float[] { 46f, 1f, 33f, 78f };
@@ -84,7 +90,7 @@ namespace OFFalloutEditor
             uint color = roof ? 0xFF404854u : 0xFF505868u;
             // Vary color by id so different tiles remain distinguishable.
             int hue = (id * 37) % 360;
-            color = HsvToArgb(hue, roof ? 0.25f : 0.30f, roof ? 0.42f : 0.52f);
+            color = MapLighting.Shade(HsvToArgb(hue, roof ? 0.25f : 0.30f, roof ? 0.42f : 0.52f), light);
             for (int y = y0; y <= y1; y++)
             {
                 for (int x = x0; x <= x1; x++)
@@ -96,7 +102,7 @@ namespace OFFalloutEditor
             }
         }
 
-        private static void DrawFallbackObject(Part part, float worldX, float worldY, MapObject obj)
+        private static void DrawFallbackObject(Part part, float worldX, float worldY, MapObject obj, int light)
         {
             int screenX = (int)Math.Round(part.ViewCenterX + (worldX - WorldCenterX) * part.Zoom);
             int screenY = (int)Math.Round(part.ViewCenterY + (worldY - WorldCenterY) * part.Zoom);
@@ -110,6 +116,7 @@ namespace OFFalloutEditor
                 case ObjectType.Misc: color = 0xFFE674E1u; break;
                 default: color = 0xFFF08C46u; break;
             }
+            color = MapLighting.Shade(color, light);
             int radius = Math.Max(2, (int)Math.Round(4f * Math.Max(0.75f, Math.Min(1.8f, part.Zoom))));
             int r2 = radius * radius;
             for (int dy = -radius; dy <= radius; dy++)

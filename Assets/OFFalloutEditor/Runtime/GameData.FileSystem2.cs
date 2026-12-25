@@ -13,23 +13,7 @@ namespace OFFalloutEditor
         /// <summary>Dialogue .MSG names found in the loose text folder and in the archives.</summary>
         public List<string> ListDialogueNames()
         {
-            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string dir in looseDirs)
-            {
-                string dialogDir = System.IO.Path.Combine(dir, "text", "english", "dialog");
-                if (!Directory.Exists(dialogDir)) continue;
-                foreach (string file in Directory.GetFiles(dialogDir, "*.msg")) set.Add(System.IO.Path.GetFileName(file).ToUpperInvariant());
-            }
-            foreach (var archive in archives)
-            {
-                foreach (string key in archive.Keys)
-                {
-                    if (!key.StartsWith("text/english/dialog/")) continue;
-                    string rest = key.Substring("text/english/dialog/".Length);
-                    if (rest.Contains('/')) continue;
-                    if (rest.EndsWith(".msg")) set.Add(System.IO.Path.GetFileName(rest).ToUpperInvariant());
-                }
-            }
+            var set = NamesIn(DialogueDocument.Folder).Where(n => n.EndsWith(".msg", StringComparison.Ordinal)).Select(n => n.ToUpperInvariant());
             return set.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
         }
 

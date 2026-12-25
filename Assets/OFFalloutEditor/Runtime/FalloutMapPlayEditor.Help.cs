@@ -64,7 +64,7 @@ namespace OFFalloutEditor
             if (introOpen) return "start";
             if (modsOpen) return "mods";
             if (fixboyOpen) return "fixboy";
-            if (usesOpen && map != null) return "useitem";
+            if (usesOpen && map != null) return uses.Home == ScriptHome.Object ? "useitem" : uses.Home == ScriptHome.Map ? "mapscript" : "scriptareas";
             if (dayOpen) return "critterday";
             if (modExportOpen) return modMoveTo != null ? "modmove" : "modexport";
             if (modCheckOpen) return "modcheck";
@@ -84,7 +84,9 @@ namespace OFFalloutEditor
             if (linkPickOpen) return "connect";
             if (designerOpen) return "dialogue";
             if (questEditorOpen) return "quests";
+            if (storyOpen) return "endings";
             if (contentsOpen) return "containers";
+            if (townOpen && tab == SideTab.Build && tool == ToolMode.Select) return "town";
             if (groundOpen && tab == SideTab.Build && tool == ToolMode.Select) return "groundfill";
             switch (tool)
             {
@@ -100,6 +102,7 @@ namespace OFFalloutEditor
                 case ToolMode.Road: return "road";
                 case ToolMode.Blocker: return "blockers";
                 case ToolMode.ExitGrid: return "exits";
+                case ToolMode.Zone: return "scriptareas";
                 case ToolMode.Street: return "street";
                 case ToolMode.Ruin: return "ruin";
                 case ToolMode.Cave: return "cavebrush";
@@ -145,7 +148,7 @@ namespace OFFalloutEditor
             GUI.enabled = !introOpen && moduleEdit == null && !cavePlannerOpen && !encounterOpen && !designerOpen && !questEditorOpen
                 && !worldMapOpen && !tilesetsOpen && !protoEditorOpen && !charactersOpen && !linkPickOpen;
             if (modExportOpen || modCheckOpen || modsOpen || fixboyOpen || findOpen || cacheOpen || f1WorldOpen || chrCheckOpen || optionsOpen
-                || whatsNewOpen) GUI.enabled = false;
+                || whatsNewOpen || storyOpen) GUI.enabled = false;
             if (GUILayout.Button(Tip("Start screen"))) OpenIntro();
             if (GUILayout.Button(Tip("Tutorial"))) OpenTutorial();
             GUI.enabled = true;

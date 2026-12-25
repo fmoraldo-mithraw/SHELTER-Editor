@@ -32,7 +32,7 @@ namespace OFFalloutEditor
             int newLightDist = IntField("Light distance", selectedObject.LightDistance);
             if (newLightDist != selectedObject.LightDistance) { selectedObject.LightDistance = Mathf.Clamp(newLightDist, 0, 8); MarkDirtyAs("Object setting"); }
             int newLightInt = IntField("Light intensity", selectedObject.LightIntensity);
-            if (newLightInt != selectedObject.LightIntensity) { selectedObject.LightIntensity = newLightInt; MarkDirtyAs("Object setting"); }
+            if (newLightInt != selectedObject.LightIntensity) { selectedObject.SetLight(newLightInt); MarkDirtyAs("Object setting"); }
 
             GUILayout.Space(6);
             Section("Type data");

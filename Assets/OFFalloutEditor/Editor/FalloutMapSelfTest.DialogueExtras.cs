@@ -167,8 +167,8 @@ namespace OFFalloutEditor
         /// <summary>Replies are coloured as with the Empathy perk, from the game's own colour table.</summary>
         private static void TestReplyColors(string root)
         {
-            byte[] pal;
-            using (GameFileSystem fs = GameFileSystem.Open(root)) pal = fs.ReadFile("color.pal");
+            byte[] pal = null;
+            if (HasGame(root, "Empathy colours of the game")) using (GameFileSystem fs = GameFileSystem.Open(root)) pal = fs.ReadFile("color.pal");
             foreach (byte[] source in new[] { pal, null })
             {
                 int[][] c = Enumerable.Range(0, 6).Select(i => EmpathyColors.Of((Reaction)(i % 3), i >= 3, source)).Select(v => new[] { v >> 16, v >> 8 & 255, v & 255 }).ToArray();

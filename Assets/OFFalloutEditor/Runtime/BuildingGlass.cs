@@ -25,7 +25,8 @@ namespace OFFalloutEditor
 
         public static bool IsPane(ProtoDatabase db, int pid)
         {
-            return PidUtil.TypeOf(pid) == (int)ObjectType.Scenery && db.TryGet(pid, out ProtoInfo p) && (p.Name ?? "").IndexOf("bullet proof glass", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (PidUtil.TypeOf(pid) != (int)ObjectType.Scenery || !db.TryGet(pid, out ProtoInfo p)) return false;
+            return p.KindName.IndexOf("bullet proof glass", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         /// <summary>The pieces of a window hex with the pane that belongs to them.</summary>

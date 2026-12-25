@@ -8,7 +8,7 @@ namespace OFFalloutEditor
     /// </summary>
     public static partial class TutorialLessons
     {
-        public static readonly TutorialLesson[] All = Maps().Concat(Talks()).Concat(Stories()).Concat(Extras()).ToArray();
+        public static readonly TutorialLesson[] All = Maps().Concat(Talks()).Concat(Stories()).Concat(Events()).Concat(Extras()).ToArray();
 
         private static TutorialStep Folder()
         {
@@ -174,7 +174,11 @@ namespace OFFalloutEditor
                     new TutorialStep("See what the player cannot walk through", "Houses and wide things get invisible blockers by themselves.", "map").Do(
                         "Click *Show me* to see the map. Look at the line above it.",
                         "Click *Wall blockers* after *Show:* in that line. Every blocked hex is marked now.",
-                        "To change them by hand, open *More tools* in the *Build* tab and click *Blocker*.")),
+                        "To change them by hand, open *More tools* in the *Build* tab and click *Blocker*."),
+                    new TutorialStep("Let the editor build a town", "All of this at once: streets, houses and ruins.", "towngen", "townbuilt", StepRule.Up).Do(
+                        "Click *Show me*. It opens *Town generator...* in the *Build* tab.",
+                        "The first time, click *Read the game's houses and streets* and wait.",
+                        "Click *Build the town*. *Another town* gives you a different one, and *Undo* takes it back.")),
 
                 new TutorialLesson("cave", "Make a cave", "Plan it from above, let the editor build it, then paint one by hand.", "caveplanner",
                     Folder(), Empty(),

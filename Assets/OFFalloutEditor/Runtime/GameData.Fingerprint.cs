@@ -16,6 +16,8 @@ namespace OFFalloutEditor
         {
             var sb = new StringBuilder();
             sb.Append(GameRoot).Append('|').Append(IsFallout1);
+            // The names of prototypes are kept too, and those are in one language.
+            if (Language != English || GameText.Letters != LetterSet.Western) sb.Append("|T:").Append(Language).Append(GameText.Letters);
             foreach (var source in sources)
             {
                 if (source is LooseSource loose) { Walk(loose.Dir, sb); continue; }

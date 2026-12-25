@@ -34,14 +34,14 @@ The editor opens with a start screen. It shows the version and the usual first s
 Turn off **Show this screen at start** to go straight to the editor. To see it again, press **F1** and click **Start screen**.
 
 ## Tutorial {tutorial}
-Learn the editor in 16 short lessons. You work with the real editor, so what you make is yours to keep.
+Learn the editor in 18 short lessons. You work with the real editor, so what you make is yours to keep.
 1. Click **Tutorial** on the start screen, or press **F1** and click **Tutorial**.
 2. Click **Start** beside a lesson. The next one for you is lit up.
 3. A strip at the bottom says what the step is for and lists every click in order. The names of buttons, tabs and fields are in colour. **Show me** opens the tool or screen for it; you do the step yourself.
 4. When a step is done, the next one comes by itself. Steps that only explain something have **Next**.
 5. The **checklist** at the top right shows all steps of the lesson and ticks them off. Click a step to go to it. Drag its title to move the list, and click **-** to fold it.
 
-**The lessons:** your first map; change what is on the map; streets, walls and ruins; caves; exits, ladders and levels; three about dialogue (write one, moods and memory, put it in the game); quests and trade; bring the map to life; the world map; your own items and looks; your own mod; handy tools, such as history, move checks, replace, cache and error reports.
+**The lessons:** your first map; change what is on the map; streets, walls and ruins; caves; exits, ladders and levels; three about dialogue (write one, moods and memory, put it in the game); quests and trade; bring the map to life; traps and events; endings and holodisks; the world map; your own items and looks; your own mod; handy tools, such as history, move checks, replace, cache and error reports.
 
 - A house, door, person, exit or ladder that you make before its step comes counts too.
 - On screens that are full of lists the checklist is hidden; the strip stays.
@@ -93,7 +93,7 @@ The buttons have short names. The full name of the tool, what it does and its se
 - The **cave planner** and the **world map editor** have their own undo, with the same keys. A cave module you are editing has its own steps too; your map's steps come back when you close it.
 - The top bar says **unsaved** when the map has changes.
 - If Unity stops or closes with unsaved changes, the editor keeps a copy and opens it again next time. If that copy cannot be opened, for example because the game folder moved, it stays on disk and the editor says where. Choose the game folder again and the editor retries.
-- **New**, **Open** and **Reload** ask first when a dialogue, the text lines, the quests or the world map have unsaved changes. Save those before you close: only the maps are kept for the next start, and the editor keeps each open tab that has unsaved changes.
+- **New**, **Open** and **Reload** ask first when a dialogue, the text lines, the quests or the world map have unsaved changes. Another game folder, or a map of another install, asks first too. Save those before you close: only the maps are kept for the next start, and the editor keeps each open tab that has unsaved changes.
 
 ## Map tabs {maptabs}
 Several maps can be open at once. They show as tabs in the row under **Hide** and **Show**, on the map bar.
@@ -259,6 +259,20 @@ Draws a whole street like New Reno's: curbs on both sides, road with lane marks 
 - For a bend, start the second street on the end of the first one.
 - An end in the desert gets a broken edge. On grass and other floors the edge is hard.
 - A street covers what lies under it, also the floor of a house. Walls and objects stay.
+
+## Town generator {town}
+Puts a whole town on the map: streets that cross, houses with doors and windows that look at them, and ruins between. The houses, streets and ruins are the game's own.
+1. Fill the ground first, for example with desert.
+2. In the **Build** tab, click **Town generator...** The first time, click **Read the game's houses and streets**.
+3. Choose the size, the houses and the streets, and click **Build the town**.
+4. **Another town** gives you a different one at once. Changing a setting changes the town too, until you edit something else.
+
+- **Village** has one street, **Small town** a main street and two side streets, **Town** two streets each way.
+- **Most houses** and **Some other houses** pick the styles. **Ruins, %** says how many are broken. **Built on, %** leaves gaps.
+- **No street** leaves open ground between the houses, for a village of tents or huts.
+- Nothing is built where something stands, in or right beside a house you made, at the player's start, or where the map has no ground. A street ends at such a house and where the ground ends. It does go on under other things.
+- One **Undo** takes the whole town back.
+- After that it is a map like any other. The houses are empty and nobody lives there: place furniture, people and lamps yourself.
 
 # Place things
 
@@ -643,6 +657,53 @@ The game keeps this in its own list of maps, the file `data\maps.txt`, and not i
 
 For music of your own, put an `.acm` file in the game's `sound\music` folder, with a name of 8 letters or less. **(no file)** beside a name means the game cannot find that music.
 
+## Script areas {scriptareas}
+An area of hexes where something happens when somebody walks in: a trap, a voice, an ambush, a door that opens. Nobody sees it in the game.
+1. Pick **Script area** in the **Build** tab.
+2. Drag from the middle outwards. A click makes an area of 3 hexes to every side.
+3. Click **What happens here...** and write the rules: when, on what conditions, and what happens.
+4. Click **Put it in the game**, then go back and save the map. The first time, choose sfall's **sslc.exe** on the left.
+
+**A trap the player can see in time**
+1. Under **Roll** choose **Needs a skill roll** and Traps.
+2. "You see a wire and step over it." is what the player reads when it works. Add some experience under **Also**.
+3. "Click." is what they read when it fails. Under it, **Add result**: **Explosion**. **Pick the hex on the map...** sets the place.
+
+- Every rule that passes happens, from the top down. **Only after** makes one wait for another.
+- **Only the first time** is on at first. Without it, say how many minutes must pass; with 0 it happens at every step inside.
+- **Anyone walks in** also counts people and animals of the map.
+- **An enemy appears and attacks** and **A critter appears** make a new critter. **Open an object** and the like need the object: select it on the map first, then click **Take ...**.
+- The game does only one **Explosion** at a time: give a rule one, not two.
+- **Hurt the player** takes up to that many points. Armor makes it less.
+- Click an area to pick it, drag its middle to move it. **Show: Script areas** shows them with every tool.
+- An area without a script is an error in the **Check** tab.
+- An area of the game keeps what its script does: yours is added after it.
+- Fallout 1: draw the area and type the line of a script the game has.
+
+## What happens on a map {mapscript}
+A map has a script of its own. It can greet the player, start something after a while, and make the night dark.
+1. In the **Map** tab click **What happens on this map...**.
+2. **When**: **The player arrives**, **A while after the player arrives**, **About every minute** or **The player leaves**.
+3. Under **Light** choose **Follows the time of day** for a map outdoors, or **Always the same** for a cellar.
+4. Click **Put it in the game**, then save the map.
+
+- Without a script that sets the light, a map is always bright, also at midnight.
+- To send the player to another map, use **A while after the player arrives**: while a map is still opening, the game cannot leave it.
+- **About every minute** starts a moment after the map has opened.
+- Loading a saved game does not count as arriving. A wait that was running goes on.
+- When the player leaves, nobody can attack, nothing can explode and nobody is hurt any more: the map is already closing.
+- The script remembers what has happened in variables at the end of the map's list (**Variables** tab).
+- A map that has a script keeps it: tick **Keep what its script does**. The old one comes first, then your rules.
+
+## See the map at night {night}
+Draw the map as dark as it is in the game at night, with the light of its lamps.
+1. On the map bar, at **Show**, click **Night**. Click it again for day.
+2. In the **Map** tab, under **View**, set **Light, percent**: 40 is the night of the game's outdoor maps, 100 is day.
+
+- A lamp is any object with a **Light distance** and a **Light intensity** (65536 is full). Select it to change them in the **Objects** tab. An intensity of 0 switches the light off. Eight hexes is the most.
+- Walls keep the light back, and the outside of a wall stays dark.
+- **Night** only changes the view. In the game the script of the map sets the light: see **What happens on a map**. Without one the map is always bright.
+
 ## Scripts and variables {scripts}
 - **Map script index** (Map tab) is the map's own script, by its line in `scripts.lst`. 0 means none.
 - Select an object to give it a script (**Objects** tab, **Script**).
@@ -799,6 +860,35 @@ In dialogues, use **Quest stage** (condition) and **Set quest stage** (result) t
 
 **Find who uses it** looks through every script of the game for the ones that move the quest to each stage or wait for it. It warns when nothing starts the quest or nothing can finish it.
 
+## Endings and holodisks {endings}
+Change how the game ends, what the narrator says when the player dies, and the texts that the player reads in the Pip-Boy. For Fallout 2 only: Fallout 1 keeps them inside the program.
+1. **Dialogue** tab, **Endings and holodisks...**
+2. Above the list on the left, choose **Endings**, **Deaths** or **Holodisks**.
+3. Click one to change it, or click **New ending**, **New death** or **New holodisk** at the top.
+4. **Save to game folder**. Start a new game when you added variables.
+
+**A holodisk** is there from the moment its variable is not 0. Write the text as you like: long lines are broken as in the Pip-Boy, and you see its pages below.
+
+**An ending** is a picture with words. At the end of the game, the list is shown from top to bottom, and each ending whose variable has exactly the number in **Shown when it is**.
+- **Choose picture...** lists the game's pictures of the right size. **Add my own picture...** takes a PNG picture of 640 x 480.
+- Without a voice, the words are only seen with subtitles on. The game's voices are sound files: a changed text does not change the voice.
+
+**To make it happen**, use **Set global** in a dialogue, a script area or a map script. The result **The game ends** shows the endings.
+
+**Narrator file** is the name of the text file and of the voice. To change it, type a name and click **Use this name**. When that file has a text already, the editor shows it and asks before it takes it over.
+
+**A death** is picked by chance from the lines that fit. The game counts only those that fit, but then takes that place in the whole list, so a line far down is rarely heard.
+
+## Other languages {language}
+The editor reads and writes the texts of the game in the language that the game is set to.
+1. Click **Options...** in the top bar.
+2. Under **Language of the game's texts** choose a folder, such as french. **As the game is set** takes the one from the game's settings.
+3. Do names or dialogues show wrong letters? Choose the letters below it: Western, Central European or Cyrillic. Some translations keep their texts in the English folder.
+
+- A text that is missing in your language is read in English. When you save it, it goes into the folder of your language.
+- Save your dialogue and quests first: the texts are read again.
+- The choice is kept for each game folder.
+
 ## Text lines (.MSG files) {msg}
 The **Dialogue** tab also edits message files line by line: each line has a number, an optional sound and the text. **Save to game folder** writes it where the game looks first.
 
@@ -945,7 +1035,7 @@ The editor adds a readme that tells how to install and remove the mod. It reads 
 - **Objects**: find and place objects, the selected object, containers and inventories.
 - **Variables**: the map's variables and script lists.
 - **Check**: problems in the map, and undoing **Test in Game**.
-- **Dialogue**: dialogue designer, quest editor, text lines.
+- **Dialogue**: dialogue designer, quest editor, endings and holodisks, text lines.
 
 ## Words used here {glossary}
 - **Hex**: one cell of the map grid where objects stand and critters walk. A map is 200 x 200 hexes.

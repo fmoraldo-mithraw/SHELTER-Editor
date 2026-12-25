@@ -104,6 +104,7 @@ namespace OFFalloutEditor
         /// <summary>Why Done cannot be clicked now; null when it can.</summary>
         private string LinkMissing()
         {
+            if (hexTaken != null) return linkPicked.Hex < 0 ? "Click the hex on the map." : null;
             if (linkToWorld) return null;
             if (linkFile == null && linkPicked.IsExit && OwnNumber() < 1) return "Exit grids go by the number of a map. " + Numbers().WhyNot(map.Name);
             if (linkPicked.Hex < 0) return "Click the map to set where the player arrives.";
@@ -142,6 +143,7 @@ namespace OFFalloutEditor
         private void ApplyLinkPick()
         {
             if (LinkMissing() != null) return;
+            if (hexTaken != null) { TakeHex(); return; }
             MapLink to = LinkResult();
             string file = linkFile;
             bool goBack = LinkCanGoBack && linkBack;
@@ -166,6 +168,7 @@ namespace OFFalloutEditor
         private void CloseLinkPick()
         {
             linkPickOpen = false;
+            hexTaken = null;
             linkMap = null;
             linkFrom = null;
             linkWarned = null;

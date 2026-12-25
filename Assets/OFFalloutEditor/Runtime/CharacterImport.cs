@@ -84,7 +84,7 @@ namespace OFFalloutEditor
             Standing standing = Find(fs, p);
             if (p.Name.Trim().Length == 0) list.Add("Give the character a name.");
             if (Plain(p.Name).Length > ProtoWriter.LongestName) list.Add("The name is too long: the game has room for " + ProtoWriter.LongestName + " letters.");
-            if ((p.Name + p.Description).Any(c => c > 255)) list.Add("The game cannot show some letters of the name or the description.");
+            if (GameText.Missing(p.Name + p.Description) is string no && no.Length > 0) list.Add(GameText.NoLetter(no, "name or description"));
             if (p.ArtName.Length != 6 || !p.ArtName.StartsWith(CharacterProject.Prefixes[p.Sort]) || CharacterProject.CleanTail(p.ArtName) != p.ArtName) list.Add("The file name needs exactly 6 small letters or digits, and must start with " + CharacterProject.Prefixes[p.Sort] + ".");
             else if (standing == Standing.New && Array.FindIndex(Lines(fs, ArtList), l => Same(First(l), p.ArtName)) is int at && at >= 0 && !IsOurs(fs, p, at)) list.Add("The game already has a critter with the file name " + p.ArtName + ". Choose another one.");
             if (!db.TryGet(p.Like, out ProtoInfo like) || PidUtil.TypeOf(p.Like) != (int)ObjectType.Critter || fs.ReadFile("proto/critters/" + like.FileName) == null) list.Add("Choose the critter it fights and behaves like.");

@@ -15,6 +15,7 @@ namespace OFFalloutEditor
             Box("Design a conversation with an NPC: what the NPC says, the player's replies, what each reply needs (skills, stats, items, perks, variables, quests) and what it does. Test it with a test character, then export the script to the game.");
             if (GUILayout.Button(Tip("Open dialogue designer"), accentStyleButton, GUILayout.Height(30))) OpenDesigner();
             if (GUILayout.Button(Tip("Open quest editor"), GUILayout.Height(26))) OpenQuestEditor();
+            if (GUILayout.Button(Tip("Endings and holodisks..."), GUILayout.Height(26))) OpenStory();
             if (GUILayout.Button(Tip("Export as a mod..."), GUILayout.Height(26))) { OpenModExport(); GUIUtility.ExitGUI(); }
             GUILayout.Space(10);
             Section("Text lines (.MSG files)");
@@ -99,6 +100,9 @@ namespace OFFalloutEditor
 
         private bool TextLinesUnsaved() { return dialogueDoc != null && TextLines() != textLinesSaved; }
 
+        /// <summary>Where dialogue texts are written, in the language the editor works in.</summary>
+        private string DialogFolder { get { return Path.Combine(WriteFolder, "text", GameText.Folder, "dialog"); } }
+
         private void OpenDialogue(string name)
         {
             if (gameFs == null) return;
@@ -133,7 +137,7 @@ namespace OFFalloutEditor
             string error;
             if (!DialogueDocument.IsValidName(dialogueDoc.Name, out error)) { dialogueStatus = error; return false; }
             if (string.IsNullOrEmpty(gameFolder) || !Directory.Exists(gameFolder)) { dialogueStatus = "Load the game folder first."; return false; }
-            string dir = Path.Combine(WriteFolder, "text", "english", "dialog");
+            string dir = DialogFolder;
             dialogueDoc.Name = DialogueDocument.NormalizeName(dialogueDoc.Name);
             try
             {
@@ -151,7 +155,7 @@ namespace OFFalloutEditor
         private void SaveDialogueAs()
         {
             if (dialogueDoc == null) return;
-            string defaultDir = !string.IsNullOrEmpty(gameFolder) ? Path.Combine(WriteFolder, "text", "english", "dialog") : DefaultMapDir();
+            string defaultDir = !string.IsNullOrEmpty(gameFolder) ? DialogFolder : DefaultMapDir();
             if (!Directory.Exists(defaultDir)) defaultDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             StartSavePicker(PickerMode.SaveDialogue, "Save Fallout dialogue", defaultDir, DialogueDocument.NormalizeName(dialogueDoc.Name).ToLowerInvariant(), path =>
             {
@@ -164,7 +168,7 @@ namespace OFFalloutEditor
                 textLinesSaved = TextLines();
                 string dir = Path.GetDirectoryName(path) ?? "";
                 PlayerPrefs.SetString(PrefLastDir, dir);
-                string dialogDir = !string.IsNullOrEmpty(gameFolder) ? Path.Combine(WriteFolder, "text", "english", "dialog") : null;
+                string dialogDir = !string.IsNullOrEmpty(gameFolder) ? DialogFolder : null;
                 if (dialogDir != null && string.Equals(Path.GetFullPath(dir), Path.GetFullPath(dialogDir), StringComparison.OrdinalIgnoreCase)) RememberDialogueName(dialogueDoc.Name);
                 dialogueStatus = "Saved " + dialogueDoc.Name + " (" + dialogueDoc.Entries.Count + " line(s)).";
             });

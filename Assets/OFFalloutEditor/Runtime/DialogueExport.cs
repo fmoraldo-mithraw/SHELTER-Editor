@@ -16,7 +16,7 @@ namespace OFFalloutEditor
     {
         public const int RefuseMsg = 100, QuietMsg = 101;
         /// <summary>Names the export uses itself in a script.</summary>
-        public const string OwnNames = @"(item_obj|item_count|fight_after|quiet_now|going_back|back_to|back_\d|line_pick|NAME|NodeEnd|GoBack|RememberNode|FloatQuiet|follow_to|BecomeFollower|FollowerLeaves|FollowPlayer|FillShop|used_item|used_pid|OwnScript\d+)";
+        public const string OwnNames = @"(item_obj|item_count|fight_after|quiet_now|going_back|back_to|back_\d|line_pick|NAME|NodeEnd|GoBack|RememberNode|FloatQuiet|follow_to|BecomeFollower|FollowerLeaves|FollowPlayer|FillShop|used_item|used_pid|rules_now|OwnScript\d+)";
 
         public static int NodeMsg(DialogueGraph g, DialogueNode n) { return 200 + g.Nodes.IndexOf(n) * 20; }
         public static int ReplyMsg(DialogueGraph g, DialogueNode n, int i) { return NodeMsg(g, n) + 1 + i; }
@@ -42,7 +42,10 @@ namespace OFFalloutEditor
         public static DialogueDocument WriteMsg(DialogueGraph g) { return new DialogueTexts(g).Doc; }
 
         private static string SslPath(DialogueGraph g, string root) { return Path.Combine(root, "scripts_src", g.ScriptName.ToLowerInvariant() + ".ssl"); }
-        private static string MsgPath(DialogueGraph g, string root, string data) { return Path.Combine(data ?? Path.Combine(root, "data"), "text", "english", "dialog", g.ScriptName.ToUpperInvariant() + ".MSG"); }
+        private static string MsgPath(DialogueGraph g, string root, string data)
+        {
+            return Path.Combine(data ?? Path.Combine(root, "data"), "text", GameText.Folder, "dialog", g.ScriptName.ToUpperInvariant() + ".MSG");
+        }
         private static string IntPath(DialogueGraph g, string root, string data) { return Path.Combine(data ?? Path.Combine(root, "data"), "scripts", g.ScriptName.ToLowerInvariant() + ".int"); }
 
         // What Export wrote since the editor started. A file that still looks like that holds nobody else's work.
@@ -77,9 +80,11 @@ namespace OFFalloutEditor
             if (g.ScriptIndex < 0) throw new InvalidOperationException("Set the scripts.lst line first: the game finds the dialogue text by it.");
             string name = g.ScriptName.ToLowerInvariant(), intDir = Path.Combine(data ?? Path.Combine(gameRoot, "data"), "scripts");
             string ssl = SslPath(g, gameRoot), msg = MsgPath(g, gameRoot, data);
+            // Refused here when the game has no letter for one of them, before any file changes.
+            byte[] words = WriteMsg(g).WriteBytes();
             WriteOwn(ssl, Encoding.GetEncoding(28591).GetBytes(WriteSsl(g)));
             string report = "Wrote " + ssl;
-            void WriteText() { WriteOwn(msg, WriteMsg(g).WriteBytes()); report += "\nWrote " + msg; }
+            void WriteText() { WriteOwn(msg, words); report += "\nWrote " + msg; }
             // A loose scripts.lst lets us check its "# local_vars=" count; otherwise the warning just says what it must be.
             string lst = Path.Combine(intDir, "scripts.lst");
             foreach (string w in g.Warnings(scriptsLst ?? (File.Exists(lst) ? File.ReadAllText(lst) : null))) report += "\nWarning: " + w;

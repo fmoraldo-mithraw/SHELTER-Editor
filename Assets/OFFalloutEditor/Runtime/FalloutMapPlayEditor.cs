@@ -13,7 +13,11 @@ namespace OFFalloutEditor
     /// </summary>
     public sealed partial class FalloutMapPlayEditor : MonoBehaviour
     {
-        private enum ToolMode { Select, Floor, Roof, Object, Delete, Entrance, Building, WallLine, Door, Window, Fill, FillRect, Erase, Road, Blocker, ExitGrid, Street, Ruin, Cave, Area }
+        private enum ToolMode
+        {
+            Select, Floor, Roof, Object, Delete, Entrance, Building, WallLine, Door, Window, Fill, FillRect, Erase, Road, Blocker, ExitGrid,
+            Street, Ruin, Cave, Area, Zone
+        }
         private enum SideTab { Map, Build, Objects, Variables, Check, Dialogue }
         private enum PickerMode { None, GameFolder, OpenMap, SaveMap, SaveDialogue, OpenFile, SaveFile }
         /// <summary>File type the OpenFile and SaveFile pickers list, such as ".JSON"; empty lists every file.</summary>
@@ -25,7 +29,7 @@ namespace OFFalloutEditor
         private const string PrefLastDir = "OFFalloutEditor.Play.LastDirectory";
         private const int StorageFilter = -2;
 
-        private static readonly string[] ToolNames = { "Select", "Paint floor", "Paint roof", "Place object", "Delete object", "Set entrance", "Draw building", "Draw wall", "Add door", "Add window", "Fill", "Fill selection", "Erase", "Road brush", "Wall blocker", "Exit grids", "Draw street", "Print ruin", "Draw cave", "Select area" };
+        private static readonly string[] ToolNames = { "Select", "Paint floor", "Paint roof", "Place object", "Delete object", "Set entrance", "Draw building", "Draw wall", "Add door", "Add window", "Fill", "Fill selection", "Erase", "Road brush", "Wall blocker", "Exit grids", "Draw street", "Print ruin", "Draw cave", "Select area", "Script area" };
         private static readonly string[] ProtoFilterNames = { "All objects", "Items", "Critters", "Scenery", "Walls", "Misc", "Storage containers" };
         private static readonly int[] ProtoFilterTypes = { -1, (int)ObjectType.Item, (int)ObjectType.Critter, (int)ObjectType.Scenery, (int)ObjectType.Wall, (int)ObjectType.Misc, StorageFilter };
         private static readonly string[] EquipNames = { "Not equipped", "Left hand", "Right hand", "Worn" };

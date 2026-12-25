@@ -13,7 +13,9 @@ namespace OFFalloutEditor
         GlobalFlagOn, GlobalFlagOff, LocalFlagOn, LocalFlagOff, SetMapVar, AddMapVar, Caps, NpcCaps, FadeOut, FadeIn, PassTime, MarkArea, Heal, Poison, RadiationUp, RadiationDown, TrainSkill,
         JoinParty, LeaveParty, NpcHides, NpcShows, NpcDies, MoveNpc, MovePlayer, GoToMap, WorldMap, PlaySound, BarterWith, BarterPrices,
         Message, FloatLine, SetVariable, AddVariable, Remember, RandomVariable, RollVariable, CallPart, DebugNote, SayAndWait, SayLine, GivePerk, NpcTeam, NpcFights, CurePoison, HandOver, SharedValue,
-        BecomeFollower, FollowerLeaves, FollowerWaits, FollowDistance }
+        BecomeFollower, FollowerLeaves, FollowerWaits, FollowDistance,
+        HurtPlayer, Explosion, CritterAppears, EnemyAppears, ItemAppears, ObjectOpens, ObjectUnlocks, ObjectLocks, ObjectGone,
+        ShowEndings }
     public enum CheckKind { None, SkillRoll, StatRoll }
     public enum Reaction { Good, Neutral, Bad }
 
@@ -189,6 +191,7 @@ namespace OFFalloutEditor
                 }
             }
             if (AllConditionLists().SelectMany(l => l).Where(c => c.Kind == CondKind.Script).Select(c => DialogueScript.TestProblem(c.Text)).FirstOrDefault(p => p != null) is string bad) issues.Add("A script condition cannot run: " + bad + ".");
+            CheckLetters(issues);
             CheckActions(issues);
             issues.AddRange(ShopProblems());
             foreach (var p in DialogueScript.All(this))
@@ -212,11 +215,38 @@ namespace OFFalloutEditor
                 if (hidden > 0) warnings.Add(n.Title + ": when all replies show, " + hidden + " do(es) not fit the dialogue window and cannot be picked. It holds nine lines, or eight short replies. Shorten them or split the node.");
                 if (n.Replies.Count > 0 && !DialogueFit.LowIntCanAnswer(n)) warnings.Add(n.Title + ": a player with Intelligence 3 or less has no reply, so the dialogue ends here for them. Add a dumb reply.");
             }
+            string plain = GameText.Changes(AllTexts().Select(t => t.Value));
+            if (plain.Length > 0) warnings.Add("Saved with plain letters, because the game's font does not have the others: " + plain + ".");
             if (DialogueScript.All(this).Any(p => DialogueScript.NamesLocal(p.Value.Text))) warnings.Add("A script names a local variable. Use its number, so the editor can count it and does not use the same one.");
             CheckLocalVars(warnings, scriptsLst);
             return warnings;
         }
 
+
+        /// <summary>Every text the player reads, with where it stands.</summary>
+        private IEnumerable<KeyValuePair<string, string>> AllTexts()
+        {
+            KeyValuePair<string, string> At(string where, string text) { return new KeyValuePair<string, string>(where, text); }
+            yield return At("the line for when the NPC will not talk", RefuseText);
+            yield return At("the line for when the NPC stopped talking", QuietText);
+            foreach (DialogueNode n in Nodes)
+            {
+                yield return At(n.Title, n.NpcText);
+                foreach (DialogueLine l in n.Lines) yield return At(n.Title, l.Text);
+                foreach (DialogueReply r in n.Replies)
+                {
+                    yield return At(n.Title, r.Text);
+                    foreach (DialogueLine o in r.Others) yield return At(n.Title, o.Text);
+                }
+            }
+            foreach (DialogueAction a in AllActions().Where(a => a.HasWords)) yield return At("a result", a.Text);
+        }
+
+        private void CheckLetters(List<string> issues)
+        {
+            foreach (KeyValuePair<string, string> t in AllTexts())
+                if (GameText.Missing(t.Value) is string no && no.Length > 0) issues.Add(GameText.NoLetter(no, t.Key));
+        }
 
         private void CheckLocalVars(List<string> issues, string scriptsLst)
         {

@@ -20,7 +20,7 @@ The editor opens with the **Start screen**: the program's name and version, and 
 
 - **Back to <map> (not saved)** — go on with a map that was not saved when the editor last closed. It shows only when there is one.
 - **Continue <map>** — open the map file you last opened or saved. It shows only when that file still exists.
-- **Tutorial** — 16 lessons about maps, caves, exits, dialogues, quests, critters, the world map, own art, mods and handy tools. A strip at the bottom of every screen says what the step is for and lists every click in order. **Show me** opens the tool or screen, **Step back** and **Skip** (or **Next**) go through the steps, **More about it** opens the help page, **Lessons** the list, **Stop** closes it. A checklist at the top right ticks off the steps; click a step to go to it, drag the title to move the list, **-** folds it. The tutorial looks at the editor itself, so a step counts however you did it. Finished lessons are remembered on this computer. **Help (F1)** has a **Tutorial** button too.
+- **Tutorial** — 18 lessons about maps, caves, exits, dialogues, quests, critters, traps and events, endings and holodisks, the world map, own art, mods and handy tools. A strip at the bottom of every screen says what the step is for and lists every click in order. **Show me** opens the tool or screen, **Step back** and **Skip** (or **Next**) go through the steps, **More about it** opens the help page, **Lessons** the list, **Stop** closes it. A checklist at the top right ticks off the steps; click a step to go to it, drag the title to move the list, **-** folds it. The tutorial looks at the editor itself, so a step counts however you did it. Finished lessons are remembered on this computer. **Help (F1)** has a **Tutorial** button too.
 - **New map**, **Open a map file...**, **Open one of the game's maps...**, **World map** and **How to use the editor** — the same as the toolbar buttons. The game's maps and the world map need a game folder.
 - **Recent files** — the last map files you opened, also after a restart. Click one to open it.
 - **Cache...** — see and clear the cache files. **Report a problem...** saves a small text file with the version and last errors. **Options...** changes the UI size, whether the start screen shows at start, and the game folder (**Choose the folder...** / **Change folder...**). It also lists the **Keybindings**. **What's new...** shows the update history from GitHub.
@@ -48,6 +48,15 @@ For a Fallout 1 folder (for example `C:\Program Files (x86)\Steam\steamapps\comm
 For a Fallout 2 folder, the editor also reads mods: mod archives and folders from `mods\mods_order.txt`, `PatchFileXX` entries in the `[ExtraPatches]` section of `ddraw.ini`, `patchXXX.dat` files, `sfall.dat`, `critter.dat`, the `f2_res_dat` file from `fallout2.cfg`, and `master.dat`. The status line and the "Game data loaded" message show the loaded mods.
 
 Without a game folder you can still open and edit loose `.MAP` files, paint tiles and make dialogue files. You cannot place real prototypes, use container prototypes or run the game.
+
+### Language of the game's texts
+
+The game keeps its texts in one folder for each language, such as `text\english` and `text\french`. The editor uses the language in the game's settings (`fallout2.cfg` or `fallout.cfg`, `[system]`, `language`) when the game has texts in it, and English otherwise. Where this manual says `text\english`, it means the folder of that language.
+
+- **Options...**, **Language of the game's texts** — choose another folder, or go back to **As the game is set**. The choice is kept for each game folder. The game's own settings do not change.
+- A text that is missing in the language is read in English, as Fallout 2 CE does. Saving writes it into the folder of the language.
+- The second list sets the letters: **Western** (Windows 1252), **Central European** (1250) or **Cyrillic** (1251). It follows the language at first. Change it when a translation keeps its texts in the English folder and you see wrong letters.
+- The texts are read again after a change, so the editor asks you to save a dialogue first.
 
 ### Mods and load order
 
@@ -89,7 +98,7 @@ Toolbar buttons:
 - **Undo** and **Redo** — take back the last map edit, or do it again. Keys: **Ctrl+Z** (undo), **Ctrl+Y** or **Ctrl+Shift+Z** (redo). Edits made close together (typing one value, one paint drag) are one step. The editor keeps the last 200 steps. Each open map tab has its own history. For every unsaved map tab the last 50 steps are kept with its recovery copy, so Undo works again after a restart. Undo works for map data and the Hi-Res map edges. Dialogue text is not part of it; the dialogue designer has its own Undo.
 - **Save** — write the current map. Errors block saving. Before it writes, the editor lists the files and what changed since the map was loaded or saved last (header, floor and roof squares, objects added, removed or changed, map edges). Click **OK** to write.
 - **Save As...** — write the map and the `.edg` file (when Hi-Res Patch is on) to a folder you choose, after the same list. If a file with that name is already there, the editor asks first and keeps the old file as `<name>.bak`, `<name>.bak.2` and so on (up to 5 copies). Saves go to a temporary file first, so a failed save never leaves a half-written map.
-- **Options...** — UI size, start screen, keybindings, and the game folder (**Choose the folder...** / **Change folder...**).
+- **Options...** — UI size, start screen, keybindings, the game folder (**Choose the folder...** / **Change folder...**) and the language of the game's texts.
 - **Test in Game** — write the map to the game folder and start the engine on it. See section 12.
 - On the right, the toolbar shows the file name, or "Unsaved changes".
 
@@ -104,14 +113,14 @@ Several maps can be open at once. Each map shows as a tab in the row under **Hid
 - **Reopen** (or **Ctrl+Shift+T**) opens the last closed tab again, at its old place, with its undo steps. The editor remembers the last ten closed tabs.
 - **Save all** (or **Ctrl+Shift+S**) saves every open map that has unsaved changes and asks once. If an open map has errors, that map is shown and nothing is saved. A new map with no file yet is saved first with Save As.
 - **Close all** closes every open map after one question, names the maps with unsaved changes, and starts a new empty map.
-- Drag a tab left or right to move it. It changes places with the tab you pass. The open map stays open.
 - Close a tab with its small **×**, or with the **middle mouse button** on the tab. The editor always asks first, also when the map is saved. Closing the last tab starts a new empty map.
 - A cave module is closed with **< Back** first; the tabs wait while a module is open.
 
 ### Unsaved changes
 
 - The editor keeps a copy of every open map that has unsaved changes (one copy for each tab) when Play mode stops or the program closes, and opens them again on the next start. When that copy cannot be opened, it stays in the folder the message names, and the editor tries again after you choose a game folder in **Options...**.
-- **New**, **Open** and **Reload** in the dialogue designer, the text lines, the quest editor and the world map editor ask before unsaved changes are lost. Only the map is kept for the next start; save the others before you close.
+- **New**, **Open** and **Reload** in the dialogue designer, the text lines, the quest editor and the world map editor ask before unsaved changes are lost. Only the map comes back by itself at the next start; save the others before you close.
+- When you choose another game folder, or open a map that belongs to another install, the game files are read again. Unsaved quests, world map, random encounters, Fix-Boy recipes, item uses and item edits would be lost, so the editor names them and asks first.
 - Changes to object **Flags (hex)** and **Art FID (hex)** also count as unsaved changes.
 
 Side tabs: **Map**, **Build**, **Objects**, **Variables**, **Check**, and on a second row **Dialogue**.
@@ -138,7 +147,7 @@ Canvas controls:
 
 **UI size** (**-** and **+**, right end of the line under the top bar) sets the size of all text, buttons and panels, from 100% to 160% (120% at first). The editor remembers it. A small window uses a smaller size so the bars fit. The map is drawn at the full resolution of the screen.
 
-Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
+Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**, **Script area**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
 
 ## 5. Map tab
 
@@ -146,11 +155,12 @@ Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place o
 - **Game format** — Fallout 1 (version 19) or Fallout 2 (version 20). Changing it converts ladder data words; check the map afterwards.
 - **Entering tile**, **Entering elevation**, **Entering rotation** — the player start point. The green marker on the canvas shows it.
 - **Map script index** — 1-based `scripts.lst` line of the map script. 0 means no map script.
+- **What happens on this map...** — rules for arriving, staying and leaving, and the light at night. The editor writes the script. See section 7, **What happens on a map**.
 - **Map index (maps.txt)** — map index in the game map list.
 - **Map music** (Fallout 2) — the music the game plays on this map. It is the `music=` line of the map's entry in the game's `data\maps.txt`, found by the map's file name. The editor changes only that line, in `data\data\maps.txt` in the game folder, and keeps `maps.txt.bak`, `maps.txt.bak.2` and so on (up to 5 copies). The list shows the `.acm` files in the two music folders of `fallout2.cfg` and the names the game's list uses; **(no file)** marks a name without a file. A map that is not in the list can be added at the end, with **Map index** set to its number.
 - **Darkness** — map darkness value.
 - **Elevations** — **Elevation 0/1/2 present** toggles. Each present elevation holds 10000 floor/roof squares and up to 40000 object hexes. Removing an elevation with objects asks first and deletes those objects.
-- **View** — **Show hex dots at close zoom** and **Show tile grid**. With the grid on, the **Tile grid opacity** slider sets how strongly its lines show (5% to 100%, 10% at start). **Show hex grid** has its own slider, **Hex grid opacity**. Both grids are on at start. **Show idle animation** lets critters move while they stand (see section 18).
+- **View** — **Show hex dots at close zoom** and **Show tile grid**. With the grid on, the **Tile grid opacity** slider sets how strongly its lines show (5% to 100%, 10% at start). **Show hex grid** has its own slider, **Hex grid opacity**. Both grids are on at start. **Show the map at night** draws the map in the dark with the light of its lamps, and **Light, percent** sets how dark: 40 is the night of the game's outdoor maps, 100 is day. It is the same switch as **Night** on the map bar and only changes the view. The light is worked out as the game does it: a lamp loses the same amount with each hex, up to eight hexes, and walls keep it back. Far behind the edge of a wall the shadow can differ a little from the game. **Show idle animation** lets critters move while they stand (see section 18).
 - **Hi-Res Patch map edges (.edg)** — the four edge hex values (West, North, East, South) for each elevation, and **Reset edges to full map**. This section is shown when Hi-Res Patch is on.
 
 The saved-game flag of a loaded file is cleared when the map is saved.
@@ -162,6 +172,7 @@ The saved-game flag of a loaded file is cleared when the map is saved.
 - **Floor** and **Roof** brushes: **Tile art ID (0-4095)**, **Tile flags (0-15)**, **Keep existing flags**, quick buttons **ID - 1**, **ID + 1** and **No tile (1)**. Tile art ID 1 means no tile.
 - Click or drag on the canvas to paint the floor or roof.
 - **Fill the ground...** — lay a whole floor from a template: desert, grass, vault floor, the ground of a game map or your own. See section 18.
+- **Town generator...** — put streets, houses and ruins on the map in one go. See section 18.
 - **Fill floor**, **Fill roof** — fill the whole active elevation with the brush. The editor asks first. Use **Undo** to take a fill back.
 - **Clear tiles** — reset floor and roof squares on the active elevation. It does nothing on an elevation that is not present.
 - **Clear objects** — delete all objects on the active elevation.
@@ -229,6 +240,24 @@ Select a piece of scenery and click **Use an item on it...** in the Objects tab 
 Limits: on another map the player arrives at its start, because a script cannot choose the hex there. Bare hands only work on objects whose prototype has **Can be used** ticked; the screen tells you. When an object is gone, blockers you placed around it stay.
 
 **An object with a script of its own** can keep it: tick **Keep what its script does**. The object gets a copy of that script with your uses in front; what they do not handle goes on to the old code. A **skill** can be used as well as an item, such as Repair on a generator.
+
+### Script areas
+
+An area of hexes with a script (the game calls it a spatial script). The game runs it at every step somebody takes inside.
+
+- **Script area** in the **Build** tab (group **Start and exits**) draws one: drag from the middle outwards. Click one to pick it, drag its middle to move it. The panel under the tools lists the areas of the elevation and has **Middle hex**, **Hexes to every side** (0 to 50), **scripts.lst line** and **Delete area**. **Show: Script areas** on the map bar shows them with every tool. On a narrow window, **Hide** and **Show** take a row each.
+- **What happens here...** (Fallout 2) opens the rules. Each has **When** (**The player walks in** or **Anyone walks in**), **Only the first time** or the minutes until it can happen again, conditions, a roll, and results. Every rule that passes happens, from the top down. There is one try for a roll, and a failed one can have results of its own.
+- New results, also for dialogues and for uses of objects: **Hurt the player**, **Explosion**, **A critter appears**, **An enemy appears and attacks**, **An item appears**, **Open an object**, **Unlock an object**, **Lock an object**, **Remove an object** and **The game ends**. Armor lowers what **Hurt the player** takes. The game does only one explosion at a time, so a rule with two is refused. **Pick the hex on the map...** sets a hex by clicking. For an object, select it on the map first and click **Take ...** in the row.
+- **Put it in the game** compiles the script, adds it to `scripts.lst` and gives it to the area. Then save the map. An area of the game that has a script can keep it (**Keep what its script does**): the old one comes first.
+- An area without a script is an error in the Check tab, because the game cannot run it.
+
+### What happens on a map
+
+**What happens on this map...** in the **Map** tab (Fallout 2) writes the script of the map, with the same rules. **When** is **The player arrives**, **A while after the player arrives** (1 to 3600 seconds), **About every minute** (from a moment after the map has opened) or **The player leaves** (without a fight, an explosion or a wound: the map is already closing). Loading a saved game is no arrival, and a wait that was running goes on.
+
+- **Light**: **Follows the time of day** gives the light of the game's outdoor maps: 100% from 7:00 to 18:00, 40% at night, and an hour of dawn and dusk. **Always the same** sets a percentage. A map without a script that sets the light is always bright.
+- The game gives a map script no local variables. It remembers in new variables at the end of the map's list. When the game has a `maps\<name>.gam` file for the map, they are added there too.
+- A map that has a script can keep it. The old one comes first, then your rules.
 
 ### A critter's day
 
@@ -314,7 +343,7 @@ The checks cover the header, map name, entering point, tile blocks, objects, pro
 
 ## 10. Dialogue tab
 
-The Dialogue tab is about conversations with NPCs. In the Play mode editor it starts with two buttons: **Open dialogue designer** and **Open quest editor**. Below them, **Text lines (.MSG files)** edits the raw numbered text lines of a message file.
+The Dialogue tab is about conversations with NPCs. In the Play mode editor it starts with these buttons: **Open dialogue designer**, **Open quest editor**, **Endings and holodisks...** and **Export as a mod...**. Below them, **Text lines (.MSG files)** edits the raw numbered text lines of a message file.
 
 ### Dialogue designer (Play mode)
 
@@ -377,7 +406,7 @@ Click a node to edit its title, what the NPC says, the results **When the NPC sa
 **From game...** opens a dialogue of the game: a list of every script that talks in the dialogue window, with a **Find dialogue** box. For a critter on the map, the **Objects** tab has **Open its dialogue**.
 
 - The script's own start rules stay, and so does all the script does outside the dialogue. Green boxes can open the dialogue. Blue boxes say nothing and decide where the dialogue goes on. Brown boxes do something the designer has no words for: they are kept as the game has them, and only their texts can be changed. A text with **~** before it comes from the script or another text file.
-- **Export to game** needs sfall's **sslc.exe** to compile the script again. The compiled script and the text are written as loose files; files that were there are kept once as `.bak`.
+- **Export to game** needs sfall's **sslc.exe** to compile the script again. The compiled script and the text are written as loose files; files that were there are kept as `.bak`, `.bak.2` and so on (up to 5 copies).
 - Characters that only float text over their head have no dialogue window and are not opened.
 
 **Change only the nodes I edited** (on at first, under **In the game**) patches the script and does not write it again:
@@ -414,6 +443,19 @@ Each Pip-Boy quest is a global variable that holds its stage. The Pip-Boy lists 
 - In the dialogue designer, use the condition **Quest stage** and the result **Set quest stage** to move a quest on.
 - **Find who uses it** reads every compiled script once and lists who sets each stage and who waits for it. It says when nothing starts the quest or nothing can finish it.
 
+### Endings and holodisks (Play mode, Fallout 2)
+
+**Endings and holodisks...** in the **Dialogue** tab opens three lists of the game: **Endings** (`data\endgame.txt`), **Deaths** (`data\enddeath.txt`) and **Holodisks** (`data\holodisk.txt`, with their texts in `pipboy.msg`). Fallout 1 keeps these inside the program, so they cannot be changed there.
+
+- The buttons above the list on the left switch between the three. **Find** looks in the texts and in the names of the variables. With nothing selected, the right side explains the list and shows its problems.
+- **New ending**, **New death** and **New holodisk** add one. A new ending or holodisk gets a new global variable. **Delete**, **Up** and **Down** work on the selected one.
+- **An ending** is shown at the end of the game when its variable has exactly the number in **Shown when it is**. The list is shown from top to bottom. **Choose picture...** lists the game's pictures of 640 x 480. **Add my own picture...** puts a PNG picture of that size into the game at once, in the game's own colours, with a `.pal` file beside it. Picture 327 is the wide desert picture that moves; you choose which way.
+- **The narrator says** is the text below the picture (`text\<language>\cuts\<name>.txt`). **Narrator file** is the name of the text and of the voice (`sound\speech\narrator\<name>.acm`), up to 8 letters. Type another name and click **Use this name**, or **Keep the old name**. When the new file has a text already, the editor shows it and asks before it takes it over, so no text is lost. Endings with the same file share the text, and the screen says so. The game shows the text only with subtitles on. The editor cannot make voices.
+- **A death** fits while its variable is below a number, and it can ask for a place that is known, a place that is not yet known, and a player level. The game picks one of the lines that fit by their **Weight (0 to 100)**. It counts only the lines that fit, but then takes that place in the whole list, so a line far down is rarely heard. Line 13 is always taken for a special death in Modoc. The text cannot have a colon, and the game has room for about 500 letters; every line needs 4 more than it shows. The editor counts them.
+- **A holodisk** stands in the Pip-Boy under Status as soon as its variable is not 0. Write its text as you like: an empty line stays empty, and long lines are broken so that they fit the Pip-Boy. **As in the Pip-Boy** shows the pages, with **Page back** and **Next page**. A page has 35 lines.
+- **Save to game folder** writes only the files that changed, and keeps lines, notes and texts that you did not change letter for letter. Files that were already there are kept as `.bak`, `.bak.2` and so on (up to 5 copies). New variables go into `data\data\vault13.gam`; start a new game to test them.
+- To give the player a holodisk or to choose an ending, use the result **Set global** in a dialogue, a script area, a map script or on an object. The result **The game ends** starts the endings.
+
 ### World map editor (Play mode, Fallout 2)
 
 Click **World Map** in the top bar to edit the locations of the Fallout 2 world map (`data\city.txt`). Load the game folder first. Fallout 1 keeps its locations inside the game program, so it cannot be edited here.
@@ -447,6 +489,8 @@ Click **World Map** in the top bar to edit the locations of the Fallout 2 world 
 6. **Save As...** writes the file to any folder.
 
 The file uses the `{id}{sound}{text}` format with CRLF line ends. The editor keeps comment lines that start with `#`, empty lines and the original line wrapping: a file you open and save without changes stays the same byte for byte. A message you change is written on one line. Comments above a line you remove are removed with it.
+
+**Letters the game does not have.** The game stores one byte for a letter and draws it with its own font. When you type a letter it does not have, the editor saves a plain one: a curly quote as `'`, a long dash as `-`, `œ` as `oe`. The Dialogue tab and the dialogue designer tell you which ones change. A letter with no plain form, such as a Russian one in an English game, is refused: the text is not saved until you change it.
 
 ## 11. Encounter planner
 
@@ -564,7 +608,7 @@ Music with the name of an original one is not found, because the game keeps its 
 
 ## 13b. Autosave, restore and undo history
 
-- **Autosave** keeps a copy of unsaved maps and other open work (dialogue, character, tileset, item uses, world map, quests, Fix-Boy recipes) in the editor's own folder every 3 minutes. After a crash the maps come back by themselves. Other work goes into a folder with the date, and a message says where; a dialogue, a character and a tileset can be loaded again on their own screens. A copy goes away when its work is saved.
+- **Autosave** keeps a copy of unsaved maps and other open work (dialogue, character, tileset, item uses, world map, random encounters, quests, Fix-Boy recipes, text lines, and the item or scenery you edit) in the editor's own folder every 3 minutes. After a crash the maps come back by themselves. Other work goes into a folder with the date, and a message says where; a dialogue, a character and a tileset can be loaded again on their own screens. A copy goes away when its work is saved.
 - **Session** — saved maps that were open are opened again at the next start, with their zoom, place and elevation. Unsaved maps come back first.
 - **Recent files** on the start screen list the last map files you opened. A map that is open already comes to the front.
 - **History** in the top bar lists the changes of the open map by name, the newest on top. Click a line to go back before it. Steps you took back are under **Undone**; click one to do it again.
@@ -589,7 +633,7 @@ There are no Unity menu commands. Everything is in the editor in Play mode: **Re
 ## 15. Limits and notes
 
 - Tested game data: Fallout 2 (GOG with RPU, EcCo and the other mods) and Fallout 1 (Steam, with the High Resolution Patch). The game data loader reads Fallout 1 DAT1 archives (big-endian directory at the start, LZSS blocks) and Fallout 2 DAT2 archives, plus loose files. With the Fallout 1 folder, 2684 prototypes, 960 scripts and 1621 tile names load with 0 missing prototype files. All 72 Fallout 1 maps open, write back with all their data, and validate with no errors. The written file can differ from the original bytes because the editor writes clean maps (see section 13).
-- **Test in Game** is not available for Fallout 1. Fallout 1 maps use MAP version 19. The self test does not start the Fallout 1 or Fallout 2 engine.
+- **Test in Game** works for Fallout 1 too, but without test equipment and a start hex (see section 12). Fallout 1 maps use MAP version 19. The self test does not start the Fallout 1 or Fallout 2 engine.
 - The editor does not change `map.msg` (Fallout 1). It changes `maps.txt`, `city.txt` and prototype files only when you pick a **Map music**, save the world map or save in **Items and scenery**, and it writes them in the game's loose `data` folder.
 - With the game folder loaded, the canvas draws original FRM art; without it, generated isometric shapes. At **Fit** the whole 100 x 100 tile map and all 200 x 200 hexes are centered in the canvas; clicks, hovers and markers use the same screen positions as the drawing.
 - **Test in Game** changes the game's `StartingMap` setting and writes a map into the game folder. Newer Fallout 2 CE versions keep that setting in `data\config\game#patch.cfg`; the editor changes it there too. Use **Restore game files (undo Test in Game)** in the **Check** tab to undo all of it.
@@ -750,6 +794,21 @@ Rules the editor follows:
 - **Save this ground as a template**: keeps the floor of the active elevation under the **Template name**, for any map. Tiles are kept by name. The files (`.ground`) are in the `Grounds` folder of the editor's data folder. **Rename template** and **Delete template** show when one of yours is picked.
 
 Roofs, walls, objects and critters are never changed. All 10,000 squares get a floor; the game's own maps leave some empty at the outer corners. The patches are learned from the maps in the game's archives (`.dat`), the first time you fill with desert or rough ground. Maps in `data\maps` are not used, because they can be your own.
+
+### Town generator
+
+**Town generator...** in the **Build** tab puts a village or a town on the active elevation: streets that cross, houses with doors and windows that look at them, and ruins between. Fill the ground first.
+
+- The first time, click **Read the game's houses and streets**. The editor learns them from the game's maps and keeps them.
+- The first list is the size: **Village** (one street), **Small town** (a main street and two side streets) or **Town** (two streets each way). The second says where the middle is: in the middle of the map, around the player's start, or where you look now.
+- **Most houses** and **Some other houses** are the styles; about one house in three has the second one. Styles without a door are left out. A tent is a style too.
+- **Main street** and **Side streets** are the kinds of street, your own roads included. **No street** leaves an open way between the houses.
+- **Built on, %** says how much of the room beside the streets is used, and **Ruins, %** how much of that is a ruin from the game's city maps.
+- **Build the town** builds it. **Another town** takes a new **Town seed**. The same seed and settings always give the same town.
+- The map itself is the preview: as long as the town is your last edit, another setting puts another town in its place. All of it is one **Undo** step.
+- Nothing is built where something stands, in or right beside a house that is there already, at the player's start, or on a square without ground when the rest of the map has some. A street ends where the ground ends or a house stands in its way, and is left out when less than 10 squares of it remain. Streets do go on under other things that stand there.
+- The door is in the wall that looks at the street. When the style has no door for that wall, it goes to another side. The line below the map says when a house got none.
+- The houses are empty, and nobody lives there. Place furniture, people, lamps and exits yourself.
 
 ### Select area
 
