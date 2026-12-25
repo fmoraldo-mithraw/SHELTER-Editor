@@ -12,6 +12,9 @@ namespace OFFalloutEditor
         private readonly Dictionary<int, Texture2D> endingShown = new Dictionary<int, Texture2D>();
         private string endingSearch = "";
         private int diskPage;
+        /// <summary>The narrator file name as it is typed, and the row it is for.</summary>
+        private string storyVoice = "";
+        private StoryRow storyVoiceFor;
 
         private void ForgetEndingPictures()
         {
@@ -116,6 +119,40 @@ namespace OFFalloutEditor
             return ids[PickList(key, at, names)];
         }
 
+        /// <summary>The name that is typed counts only after a click: it can be that of a file with a text of its own, which must not get lost.</summary>
+        private void DrawVoiceName(StoryRow r, string voice)
+        {
+            if (!ReferenceEquals(storyVoiceFor, r)) { storyVoiceFor = r; storyVoice = voice; }
+            storyVoice = TextField("Narrator file", storyVoice);
+            if (!StoryVoiceOpen) return;
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button(Tip("Use this name"))) { AskVoice(r, storyVoice.Trim()); GUIUtility.ExitGUI(); }
+            if (GUILayout.Button(Tip("Keep the old name"))) { storyVoiceFor = null; GUIUtility.keyboardControl = 0; GUIUtility.ExitGUI(); }
+            GUILayout.EndHorizontal();
+        }
+
+        /// <summary>Another name was typed for the narrator file of the open row, and not used yet.</summary>
+        private bool StoryVoiceOpen
+        {
+            get { return storyVoiceFor != null && StoryRows.Contains(storyVoiceFor) && storyVoice != StoryBook.VoiceOf(storyVoiceFor); }
+        }
+
+        private void AskVoice(StoryRow r, string name)
+        {
+            if (!DialogueDocument.IsValidName(name + ".MSG", out _)) { ShowMessage("Narrator file", "A name has 1 to 8 letters, numbers, _ or -."); return; }
+            void Use(string words)
+            {
+                if (r is EndingSlide s) s.Voice = name; else ((DeathEnding)r).Voice = name;
+                r.Words = words;
+                storyVoiceFor = null;
+                storyDirty = true;
+            }
+            string there = story.TextAt(name, r, gameFs);
+            if (there == null || there == r.Words) { Use(r.Words); return; }
+            ShowConfirm("Take over the text of " + name + "?", "The file " + name + " has a text already:\n\n" + (there.Length > 200 ? there.Substring(0, 200) + "..." : there)
+                + "\n\nWith this name you get that text here" + (r.Words.Trim().Length > 0 ? " in place of yours" : "") + ". To keep yours, choose a name that is not used.", () => Use(there));
+        }
+
         /// <summary>The text of the narrator and the name of its files.</summary>
         private void DrawNarrator(StoryRow r, int lines)
         {
@@ -123,12 +160,10 @@ namespace OFFalloutEditor
             GUILayout.Label("The narrator says");
             string words = TextBox("storywords", r.Words, 110f);
             if (words != r.Words) { story.SetWords(r, words); storyDirty = true; }
-            string voice = StoryBook.VoiceOf(r), typed = TextField("Narrator file", voice);
-            if (typed != voice)
-            {
-                if (r is EndingSlide s) s.Voice = typed; else ((DeathEnding)r).Voice = typed;
-                storyDirty = true;
-            }
+            string voice = StoryBook.VoiceOf(r);
+            DrawVoiceName(r, voice);
+            int others = story.Slides.Concat<StoryRow>(story.Deaths).Count(o => o != r && StoryBook.Same(StoryBook.VoiceOf(o), voice));
+            if (others > 0) Mini("The same file is used " + others + " more time(s) in these lists. The text changes there too.");
             if (voice.Trim().Length == 0) return;
             bool sound = gameFs.FileExists(StoryBook.SoundOf(voice));
             if (sound) Mini("The game has a voice for it (" + voice.Trim() + ".acm). It plays while the text is shown, so a changed text does not fit the voice any more.");

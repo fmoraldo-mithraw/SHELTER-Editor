@@ -23,23 +23,6 @@ namespace OFFalloutEditor
             styles = plan.Lots.Where(l => l.Style != null && !l.Style.IsTent).Select(l => l.Style).Distinct().ToList();
         }
 
-        /// <summary>
-        /// The cells where no lot may stand: something is there already, the player starts there, or there is no ground while the rest of the map has
-        /// some.
-        /// </summary>
-        public static HashSet<int> Closed(FalloutMap map, int level)
-        {
-            var closed = new HashSet<int>();
-            if (map.EnteringElevation == level && map.EnteringTile >= 0)
-                foreach (int h in HexLattice.Disc(map.EnteringTile, 3)) closed.Add(TownPlan.CellOfHex(h));
-            if (!map.HasElevation(level)) return closed;
-            foreach (MapObject o in map.Objects[level]) if (o.Tile >= 0 && o.Tile < MapConstants.HexCount) closed.Add(TownPlan.CellOfHex(o.Tile));
-            uint[] tiles = map.Tiles[level];
-            if (tiles.All(GroundFill.IsEmpty)) return closed;
-            for (int s = 0; s < tiles.Length; s++) if (GroundFill.IsEmpty(tiles[s])) closed.Add(TownPlan.Mirror(s));
-            return closed;
-        }
-
         /// <summary>AfterRuin is called with each ruin that was placed, how far it moved, and the objects that were there before it.</summary>
         public static TownBuilder Build(FalloutMap map, int level, ProtoDatabase db, TownPlan plan, StreetStyles streets, RuinFragments ruins, int seed,
             Action<RuinFragments.Fragment, (int, int), HashSet<MapObject>> afterRuin = null)

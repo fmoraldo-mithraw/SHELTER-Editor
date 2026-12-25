@@ -149,7 +149,7 @@ namespace OFFalloutEditor
             [ActionKind.NpcTeam] = Do("Change the NPC's team", "critter_add_trait(self_obj, 1, 6, {v});", "The NPC joins team {v}", "Team"),
             [ActionKind.NpcFights] = Do("Change how the NPC fights", "critter_add_trait(self_obj, 1, 5, {v});", "The NPC fights like AI packet {v}", "AI packet"),
             [ActionKind.CurePoison] = Do("Cure poison", "poison(dude_obj, (-get_poison(dude_obj)));", "The poison is gone"),
-            [ActionKind.HurtPlayer] = Do("Hurt the player", "critter_dmg(dude_obj, {v}, {0});", "The player loses {v} hit points ({0})", "Points", TermRef.Damage),
+            [ActionKind.HurtPlayer] = Do("Hurt the player", "critter_dmg(dude_obj, {v}, {0});", "The player loses up to {v} hit points ({0}, less with armor)", "Points", TermRef.Damage),
             [ActionKind.Explosion] = Do("Explosion", "explosion({v}, {1}, {0});", "Explosion at hex {v}, level {1}, up to {0} points", HexValue, TermRef.Number, HexLevel),
             [ActionKind.CritterAppears] = Do("A critter appears", "create_object_sid({0}, {v}, {1}, (-1));", "{0} appears at hex {v}, level {1}", HexValue, TermRef.Critter, HexLevel),
             [ActionKind.EnemyAppears] = Do("An enemy appears and attacks", "attack_setup(create_object_sid({0}, {v}, {1}, (-1)), dude_obj);",

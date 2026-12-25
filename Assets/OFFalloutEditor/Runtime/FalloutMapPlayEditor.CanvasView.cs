@@ -9,6 +9,9 @@ namespace OFFalloutEditor
 {
     public sealed partial class FalloutMapPlayEditor : MonoBehaviour
     {
+        /// <summary>What the switches at Hide and Show need beside each other.</summary>
+        private const float ShowRowWidth = 1010f;
+
         private void DrawCanvasArea()
         {
             GUILayout.BeginVertical(GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
@@ -42,14 +45,15 @@ namespace OFFalloutEditor
                 }
             }
             GUILayout.EndHorizontal();
-            // Second row: layers to hide and markers to show.
+            // Second row: layers to hide and markers to show. On a narrow screen they take a row each, so that nothing runs off the right edge.
+            bool narrow = UiWidth - Mathf.Clamp(sidePanelWidth, MinSideWidth, Mathf.Max(MinSideWidth, UiWidth * 0.6f)) < ShowRowWidth;
             GUILayout.BeginHorizontal(GUILayout.Height(24));
             GUILayout.Label("Hide:", miniStyle, GUILayout.Width(37));
             canvas.ShowWalls = HideToggle(canvas.ShowWalls, "Walls");
             canvas.ShowRoofs = HideToggle(canvas.ShowRoofs, "Roofs");
             canvas.ShowObjects = HideToggle(canvas.ShowObjects, "Objects");
             canvas.ShowCritters = HideToggle(canvas.ShowCritters, "Critters");
-            GUILayout.Space(10);
+            if (narrow) { GUILayout.FlexibleSpace(); GUILayout.EndHorizontal(); GUILayout.BeginHorizontal(GUILayout.Height(24)); } else GUILayout.Space(10);
             GUILayout.Label("Show:", miniStyle, GUILayout.Width(42));
             canvas.ShowHexGrid = ShowToggle(canvas.ShowHexGrid, "Hex grid", true);
             canvas.ShowScrollBlockers = ShowToggle(canvas.ShowScrollBlockers, "Scroll blockers", false);

@@ -45,6 +45,8 @@ namespace OFFalloutEditor
             ["Find picture"] = "Shows only pictures with these letters in their name.",
             ["Pick:storyway"] = "Which way the wide desert picture moves.",
             ["Narrator file"] = "The name of the text file and of the sound of the voice, up to 8 letters. Endings with the same name share their text.",
+            ["Use this name"] = "Take the typed name. When that file has a text already, the editor shows it and asks first.",
+            ["Keep the old name"] = "Forget the typed name.",
             ["Only while a variable is low"] = "Say this line only as long as a global variable is below a number.",
             ["Fits while it is below"] = "The line fits as long as the variable is below this number.",
             ["Place that is known"] = "The line fits only when the player knows this place of the world map.",

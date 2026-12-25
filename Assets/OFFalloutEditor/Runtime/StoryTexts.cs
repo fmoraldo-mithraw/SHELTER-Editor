@@ -44,6 +44,12 @@ namespace OFFalloutEditor
             return GameText.Bytes(GameText.Plain(sb.ToString(), where));
         }
 
+        /// <summary>
+        /// The room the text of a death takes in the game, with the zero at its end. The game has a fixed place for it and does not look whether it
+        /// fits.
+        /// </summary>
+        public static int DeathBytes(string words) { return WriteNarrator(words, "the text of a death").Length + 1; }
+
         /// <summary>The words of a holodisk that starts at a message, or null when it has no end. count is how many messages it takes, with the end.</summary>
         public static string ReadDisk(DialogueDocument texts, int first, out int count)
         {

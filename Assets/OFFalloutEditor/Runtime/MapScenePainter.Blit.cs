@@ -68,7 +68,8 @@ namespace OFFalloutEditor
                     if (index == 0) continue;
                     uint color = (palette != null && index < palette.Length) ? palette[index] : 0;
                     if (color == 0) continue;
-                    buffer[dstRow + screenX] = light < MapLighting.Full ? MapLighting.Shade(color, light) : color;
+                    // Colours that glow, such as fire, slime and screens, are as bright in the dark.
+                    buffer[dstRow + screenX] = light < MapLighting.Full && index < MapLighting.FirstGlowing ? MapLighting.Shade(color, light) : color;
                 }
             }
         }

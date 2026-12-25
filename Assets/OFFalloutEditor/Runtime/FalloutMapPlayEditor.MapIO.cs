@@ -171,6 +171,7 @@ namespace OFFalloutEditor
                 mapIndexLookup = null;
                 mapNumbers = null;
                 if (!keepGameEdits) ForgetGameEdits();
+                else if (story != null) UseEndingPictures();
                 vfs = null;
                 protos = db;
                 thumbs.Clear();

@@ -17,7 +17,7 @@ namespace OFFalloutEditor
         }
 
         /// <summary>Lots overlap neither each other nor a street, look at a street, and stay off what is there.</summary>
-        private static string TownFaults(TownPlan plan, HashSet<int> closed)
+        private static string TownFaults(TownPlan plan, TownGround ground)
         {
             var seen = new HashSet<int>();
             foreach (TownPlan.Lot l in plan.Lots)
@@ -26,7 +26,7 @@ namespace OFFalloutEditor
                 if (cells.Count != l.W * l.H) return "a lot over the edge of the map";
                 if (cells.Any(c => !seen.Add(c))) return "two lots on one place";
                 if (cells.Any(plan.Paved.Contains)) return "a lot on a street";
-                if (cells.Any(closed.Contains)) return "a lot where something stands";
+                if (cells.Any(c => ground.Closed.Contains(c) || ground.Houses.Contains(c) || ground.Bare.Contains(c))) return "a lot where something stands";
                 (int x, int y) = new[] { (0, -1), (0, 1), (-1, 0), (1, 0) }[l.Street];
                 int cx = l.X + l.W / 2, cy = l.Y + l.H / 2, ahead = (x == 0 ? l.H : l.W) / 2 + 4;
                 if (!Enumerable.Range(0, ahead + 1).Any(n => plan.Paved.Contains(TownPlan.Cell(cx + x * n, cy + y * n)))) return "a lot that looks away from its street";
@@ -37,7 +37,7 @@ namespace OFFalloutEditor
         private static void TestTownPlan()
         {
             var style = new BuildingTemplate { Kit = new BuildingKit { Key = "own:x" } };
-            var none = new HashSet<int>();
+            var none = new TownGround();
             List<int> NoStreet(string kind, int from, int to) { return new List<int>(); }
             string faults = "";
             var houses = new List<int>();
@@ -55,7 +55,8 @@ namespace OFFalloutEditor
             string Told(TownPlan p) { return string.Join(";", p.Lots.Select(l => l.X + "," + l.Y + "," + l.W + "," + l.H)); }
             string first = Told(TownPlanner.Make(asked, NoStreet, none)), again = Told(TownPlanner.Make(asked, NoStreet, none));
             asked.Seed = 8;
-            var closed = new HashSet<int>(Enumerable.Range(0, 100 * 100).Where(c => c % 100 < 50));
+            var closed = new TownGround();
+            closed.Closed.UnionWith(Enumerable.Range(0, 100 * 100).Where(c => c % 100 < 50));
             TownPlan half = TownPlanner.Make(asked, NoStreet, closed);
             asked.Styles.Clear();
             int nothing = TownPlanner.Make(asked, NoStreet, none).Lots.Count;
@@ -76,7 +77,7 @@ namespace OFFalloutEditor
             List<string> kinds = streets.Kinds();
             var wish = new TownWish { Seed = 3, Size = 1, Ruined = 30, Main = kinds[0], Side = kinds[2], Styles = { style }, Ruins = ruins.Fragments };
             FalloutMap map = FalloutMap.CreateNew("TOWN.MAP", FalloutGame.Fallout2);
-            HashSet<int> closed = TownBuilder.Closed(map, 0);
+            TownGround closed = TownGround.Of(map, 0, db);
             TownPlan plan = TownPlanner.Make(wish, streets.Squares, closed);
             TownBuilder built = TownBuilder.Build(map, 0, db, plan, streets, ruins, wish.Seed);
             int doors = map.Objects[0].Count(o => BuildingTemplate.IsDoor(db, o.Pid));
@@ -95,6 +96,7 @@ namespace OFFalloutEditor
             string cut = LockedDoors(map, db, plan);
             Check(cut.Length == 0, "Town: the player can walk from the street to every door" + cut);
             TestTownPanel(fs, db, art, style, ruins);
+            TestTownStays(db, style, streets);
             FalloutMap back = FalloutMapIO.ReadBytes(FalloutMapIO.WriteBytes(map, db.SubtypeOf), db.SubtypeOf);
             Check(back.Objects[0].Count == map.Objects[0].Count && back.Objects[0].Select(o => o.Id).Distinct().Count() == back.Objects[0].Count, "Town: the map can be saved, and every object has its own number");
         }
@@ -118,9 +120,13 @@ namespace OFFalloutEditor
                 wish.Size = 2;
                 hand.Call("BuildTown");
                 int second = hand.Map.Objects[0].Count, still = Steps();
+                // Save As in between: the name of the map is not part of an Undo step.
+                hand.Map.Name = "MYTOWN.MAP";
+                hand.Call("BuildTown");
+                bool named = hand.Map.Name == "MYTOWN.MAP" && Steps() == still;
                 hand.Undo();
                 bool back = hand.Map.Objects[0].Count == empty && hand.Map.Tiles[0].All(GroundFill.IsEmpty);
-                Check(first > empty && second > first && steps == start + 1 && still == steps && back,
+                Check(first > empty && second > first && steps == start + 1 && still == steps && back && named,
                     "Town: in the editor, other settings put another town in its place, and one Undo takes it back (" + said + " " + first + ", " + second + ")");
             }
         }

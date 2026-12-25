@@ -12,7 +12,9 @@ namespace OFFalloutEditor
     public sealed class MapLighting
     {
         public const int Full = 65536, Least = Full / 4, Unlit = 655, MostReach = 8;
-        private const int LightThru = 0x20000000, Hidden = 0x01, Flat = 0x08, Shines = 0x20;
+        /// <summary>The colours of the palette from here on glow: the game never makes them darker.</summary>
+        public const int FirstGlowing = 229;
+        private const int LightThru = 0x20000000, Hidden = 0x01, Flat = 0x08, Shines = MapObject.Shines;
 
         /// <summary>The light of the map itself, on every hex and on the roofs.</summary>
         public readonly int Ambient;

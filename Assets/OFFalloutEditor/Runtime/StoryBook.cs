@@ -13,6 +13,8 @@ namespace OFFalloutEditor
         public int Gvar;
         /// <summary>What the player reads, one line for each line on the screen, and how it was read.</summary>
         public string Words = "", WordsWas = "";
+        /// <summary>The narrator file it was read from; empty for a new one and for a holodisk.</summary>
+        public string VoiceWas = "";
     }
 
     /// <summary>One picture of the endings at the close of the game. It is shown when the variable is exactly this number.</summary>
@@ -52,8 +54,8 @@ namespace OFFalloutEditor
     public sealed partial class StoryBook
     {
         public const string SlideList = "data/endgame.txt", DeathList = "data/enddeath.txt", DiskList = "data/holodisk.txt", DiskTexts = "text/english/game/pipboy.msg";
-        /// <summary>The most lines the game takes for one ending, letters of a death, and lines of a holodisk.</summary>
-        public const int MostSlideLines = 50, MostDeathLetters = 500, MostDiskLines = 498;
+        /// <summary>The most lines the game takes for one ending, bytes of the text of a death, and lines of a holodisk.</summary>
+        public const int MostSlideLines = 50, MostDeathBytes = 512, MostDiskLines = 498;
 
         public List<EndingSlide> Slides = new List<EndingSlide>();
         public List<DeathEnding> Deaths = new List<DeathEnding>();
@@ -79,57 +81,31 @@ namespace OFFalloutEditor
         {
             row.Words = words;
             if (row is Holodisk) return;
-            foreach (EndingSlide s in Slides.Where(s => Same(s.Voice, VoiceOf(row)))) s.Words = words;
-            foreach (DeathEnding d in Deaths.Where(d => Same(d.Voice, VoiceOf(row)))) d.Words = words;
+            foreach (StoryRow r in Slides.Concat<StoryRow>(Deaths).Where(r => Same(VoiceOf(r), VoiceOf(row)))) r.Words = words;
         }
 
         public static string VoiceOf(StoryRow row) { return row is EndingSlide s ? s.Voice : row is DeathEnding d ? d.Voice : ""; }
-        private static bool Same(string a, string b) { return string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase); }
+        internal static bool Same(string a, string b) { return string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase); }
 
-        /// <summary>What is wrong, each with the name of what it is about. Globals is the number of the game's variables; 0 when it is not known.</summary>
-        public List<string> Problems(int globals, EndingPictures pictures)
+        /// <summary>The text a narrator file has now: that of another row with the same file, or the one in the game. Null when there is none.</summary>
+        public string TextAt(string voice, StoryRow except, GameFileSystem fs)
         {
-            var list = new List<string>();
-            void Add(string at, string wrong) { list.Add(at + ": " + wrong); }
-            void Common(string at, StoryRow r)
-            {
-                if (globals > 0 && (r.Gvar < 0 || r.Gvar >= globals)) Add(at, "variable " + r.Gvar + " does not exist.");
-                if (GameText.Missing(r.Words) is string no && no.Length > 0) list.Add(GameText.NoLetter(no, at));
-            }
-            for (int i = 0; i < Slides.Count; i++)
-            {
-                EndingSlide s = Slides[i];
-                string at = "Ending " + (i + 1);
-                Common(at, s);
-                if (!DialogueDocument.IsValidName(s.Voice + ".MSG", out _)) Add(at, "the narrator file needs a name of 1 to 8 letters, numbers, _ or -.");
-                if (pictures?.Problem(s.Art) is string bad) Add(at, bad);
-                if (StoryTexts.SlideLines(s.Words).Count > MostSlideLines) Add(at, "the text is too long. The game shows " + MostSlideLines + " lines, one after the other.");
-            }
-            for (int i = 0; i < Deaths.Count; i++)
-            {
-                DeathEnding d = Deaths[i];
-                string at = "Death " + (i + 1);
-                if (d.Gvar != -1) Common(at, d);
-                else if (GameText.Missing(d.Words) is string no && no.Length > 0) list.Add(GameText.NoLetter(no, at));
-                if (!DialogueDocument.IsValidName(d.Voice + ".MSG", out _)) Add(at, "the narrator file needs a name of 1 to 8 letters, numbers, _ or -.");
-                if (d.Chance < 0 || d.Chance > 100) Add(at, "the chance goes from 0 to 100.");
-                if (d.Words != d.WordsWas && d.Words.Length > MostDeathLetters) Add(at, "the text is too long. The game has room for " + MostDeathLetters + " letters, this one has " + d.Words.Length + ".");
-                if (d.Words != d.WordsWas && d.Words.Contains(":")) Add(at, "the text cannot have a colon: the game takes it for the end of a line number.");
-            }
-            for (int i = 0; i < Disks.Count; i++)
-            {
-                Holodisk h = Disks[i];
-                string at = h.Name.Trim().Length > 0 ? "Holodisk " + h.Name.Trim() : "Holodisk " + (i + 1);
-                Common(at, h);
-                if (GameText.Missing(h.Name) is string no && no.Length > 0) list.Add(GameText.NoLetter(no, at));
-                if (h.Name.Trim().Length == 0) Add(at, "give it a name.");
-                if (h.Words.Trim().Length == 0) Add(at, "write its text.");
-                if (StoryTexts.DiskLines(h.Words).Count > MostDiskLines) Add(at, "the text is too long. The Pip-Boy reads " + MostDiskLines + " lines.");
-            }
-            var files = Slides.Concat<StoryRow>(Deaths).GroupBy(s => VoiceOf(s).Trim().ToLowerInvariant());
-            foreach (var same in files.Where(g => g.Select(s => s.Words).Distinct().Count() > 1))
-                list.Add("The narrator file " + same.Key + " has two different texts. Give one of them another file.");
-            return list;
+            StoryRow other = Slides.Concat<StoryRow>(Deaths).FirstOrDefault(r => r != except && Same(VoiceOf(r), voice));
+            return other != null ? other.Words : fs.FileExists(TextOf(voice)) ? StoryTexts.ReadNarrator(fs.ReadFile(TextOf(voice))) : null;
+        }
+
+        /// <summary>Takes a row out. The notes above it stay: they can be about the whole list, or about what follows.</summary>
+        public static void Delete<T>(List<T> rows, int at, ref string end) where T : StoryRow
+        {
+            if (at + 1 < rows.Count) rows[at + 1].Before = rows[at].Before + rows[at + 1].Before; else end = rows[at].Before + end;
+            rows.RemoveAt(at);
+        }
+
+        /// <summary>Swaps a row with its neighbour. The notes stay where they are.</summary>
+        public static void Move<T>(List<T> rows, int at, int by) where T : StoryRow
+        {
+            (rows[at], rows[at + by]) = (rows[at + by], rows[at]);
+            (rows[at].Before, rows[at + by].Before) = (rows[at + by].Before, rows[at].Before);
         }
     }
 }

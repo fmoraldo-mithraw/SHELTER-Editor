@@ -168,9 +168,11 @@ namespace OFFalloutEditor
                 townWish.Main = townMain; townWish.Side = townSide;
                 if (!again || townAtFor != townMiddle) { townAt = TownMiddle(before); townAtFor = townMiddle; }
                 townWish.Middle = townAt;
-                TownPlan plan = TownPlanner.Make(townWish, tileBlend.Streets.Squares, TownBuilder.Closed(before, activeElevation));
+                TownPlan plan = TownPlanner.Make(townWish, tileBlend.Streets.Squares, TownGround.Of(before, activeElevation, protos));
                 if (plan.Lots.Count == 0) { statusMessage = "No house fits here. Choose another middle, or a map with more free ground."; return; }
                 map = again ? before.Clone() : map;
+                // Save As gives the map another name without an Undo step.
+                map.Name = was.Name;
                 TownBuilder built = TownBuilder.Build(map, activeElevation, protos, plan, tileBlend.Streets, ruins, townWish.Seed, BlockRuinEdge);
                 MapEdgeFile.EnsureBlocks(edges, map);
                 statusMessage = built.Said;

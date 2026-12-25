@@ -44,8 +44,16 @@ namespace OFFalloutEditor
         /// <summary>Rules that wait some minutes before they happen again, each with a number of its own to remember when that was.</summary>
         public static List<SceneryRule> Pausing(SceneryScript s) { return s.Rules.Where(r => s.Home != ScriptHome.Object && !r.Once && r.Pause > 0).ToList(); }
 
-        /// <summary>How many numbers the script has to remember: the rules that worked are flags in one, and each pause needs one.</summary>
-        public static int Slots(SceneryScript s) { return 1 + Pausing(s).Count; }
+        /// <summary>
+        /// Rules that wait after the player arrived. Each remembers when the wait is over, because the game forgets a map's timers when it is loaded.
+        /// </summary>
+        public static List<SceneryRule> Waiting(SceneryScript s)
+        {
+            return s.Rules.Where(r => s.Home == ScriptHome.Map && r.Start == RuleStart.AWhileAfter).ToList();
+        }
+
+        /// <summary>How many numbers the script has to remember: the rules that worked are flags in one, and each pause and each wait needs one.</summary>
+        public static int Slots(SceneryScript s) { return 1 + Pausing(s).Count + Waiting(s).Count; }
 
         /// <summary>The start of a new script for an area or a map, with one rule.</summary>
         public static SceneryScript Create(ScriptHome home, string title, string name)
@@ -74,19 +82,28 @@ namespace OFFalloutEditor
             if (r.Start == RuleStart.Enters && (r.Goes == PlayerGoes.Map || Leaves(r)))
                 yield return "the player cannot be sent to another map while this one is still opening. Choose \"" + NameOf(RuleStart.AWhileAfter) + "\".";
             if (r.Start == RuleStart.Leaves && (r.Goes != PlayerGoes.Nowhere || Leaves(r))) yield return "the player is already on the way out, so they cannot be sent anywhere.";
+            // The game does these after the script, and by then the next map is open and this one is gone.
+            if (r.Start == RuleStart.Leaves && Has(r, ActionKind.EnemyAppears, ActionKind.Explosion, ActionKind.HurtPlayer))
+                yield return "a fight, an explosion or a wound would come after the player is gone. Choose another start.";
         }
 
-        private static bool Leaves(SceneryRule r) { return r.Results.Concat(r.Fails).Any(a => a.Kind == ActionKind.GoToMap || a.Kind == ActionKind.WorldMap); }
+        private static bool Leaves(SceneryRule r) { return Has(r, ActionKind.GoToMap, ActionKind.WorldMap); }
+        private static bool Has(SceneryRule r, params ActionKind[] kinds) { return r.Results.Concat(r.Fails).Any(a => kinds.Contains(a.Kind)); }
 
         /// <summary>The procedures of the game that the rules of an area or a map need.</summary>
         public static IEnumerable<string> Procedures(SceneryScript s)
         {
             bool Any(RuleStart start) { return s.Rules.Any(r => r.Start == start); }
             if (s.Home == ScriptHome.Area) { yield return "spatial_p_proc"; yield break; }
-            if (Any(RuleStart.Enters) || Any(RuleStart.AWhileAfter) || s.Light != MapLight.Leave) yield return "map_enter_p_proc";
+            if (Any(RuleStart.Enters) || Any(RuleStart.AWhileAfter) || Any(RuleStart.EveryMinute) || s.Light != MapLight.Leave) yield return "map_enter_p_proc";
             if (Any(RuleStart.EveryMinute) || s.Light != MapLight.Leave) yield return "map_update_p_proc";
             if (Any(RuleStart.Leaves)) yield return "map_exit_p_proc";
-            if (Any(RuleStart.AWhileAfter)) yield return "timed_event_p_proc";
+            if (Any(RuleStart.AWhileAfter) || s.Rules.Any(MovesOnArrival)) yield return "timed_event_p_proc";
         }
+
+        /// <summary>
+        /// A rule that puts the player on another hex when they arrive. A way in from another map comes after the script, so this has to wait for it.
+        /// </summary>
+        public static bool MovesOnArrival(SceneryRule r) { return r.Start == RuleStart.Enters && r.Goes == PlayerGoes.Hex; }
     }
 }

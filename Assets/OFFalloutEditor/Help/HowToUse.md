@@ -270,7 +270,7 @@ Puts a whole town on the map: streets that cross, houses with doors and windows 
 - **Village** has one street, **Small town** a main street and two side streets, **Town** two streets each way.
 - **Most houses** and **Some other houses** pick the styles. **Ruins, %** says how many are broken. **Built on, %** leaves gaps.
 - **No street** leaves open ground between the houses, for a village of tents or huts.
-- Nothing is built where something stands, at the player's start, or where the map has no ground.
+- Nothing is built where something stands, in or right beside a house you made, at the player's start, or where the map has no ground. A street is cut short there, or left out.
 - One **Undo** takes the whole town back.
 - After that it is a map like any other. The houses are empty and nobody lives there: place furniture, people and lamps yourself.
 
@@ -673,6 +673,8 @@ An area of hexes where something happens when somebody walks in: a trap, a voice
 - **Only the first time** is on at first. Without it, say how many minutes must pass; with 0 it happens at every step inside.
 - **Anyone walks in** also counts people and animals of the map.
 - **An enemy appears and attacks** and **A critter appears** make a new critter. **Open an object** and the like need the object: select it on the map first, then click **Take ...**.
+- The game does only one **Explosion** at a time: give a rule one, not two.
+- **Hurt the player** takes up to that many points. Armor makes it less.
 - Click an area to pick it, drag its middle to move it. **Show: Script areas** shows them with every tool.
 - An area without a script is an error in the **Check** tab.
 - An area of the game keeps what its script does: yours is added after it.
@@ -687,7 +689,9 @@ A map has a script of its own. It can greet the player, start something after a 
 
 - Without a script that sets the light, a map is always bright, also at midnight.
 - To send the player to another map, use **A while after the player arrives**: while a map is still opening, the game cannot leave it.
-- Loading a saved game does not count as arriving.
+- **About every minute** starts a moment after the map has opened.
+- Loading a saved game does not count as arriving. A wait that was running goes on.
+- When the player leaves, nobody can attack, nothing can explode and nobody is hurt any more: the map is already closing.
 - The script remembers what has happened in variables at the end of the map's list (**Variables** tab).
 - A map that has a script keeps it: tick **Keep what its script does**. The old one comes first, then your rules.
 
@@ -696,7 +700,7 @@ Draw the map as dark as it is in the game at night, with the light of its lamps.
 1. On the map bar, at **Show**, click **Night**. Click it again for day.
 2. In the **Map** tab, under **View**, set **Light, percent**: 40 is the night of the game's outdoor maps, 100 is day.
 
-- A lamp is any object with a **Light distance** and a **Light intensity** (65536 is full). Select it to change them in the **Objects** tab. Eight hexes is the most.
+- A lamp is any object with a **Light distance** and a **Light intensity** (65536 is full). Select it to change them in the **Objects** tab. An intensity of 0 switches the light off. Eight hexes is the most.
 - Walls keep the light back, and the outside of a wall stays dark.
 - **Night** only changes the view. In the game the script of the map sets the light: see **What happens on a map**. Without one the map is always bright.
 
@@ -870,6 +874,8 @@ Change how the game ends, what the narrator says when the player dies, and the t
 - Without a voice, the words are only seen with subtitles on. The game's voices are sound files: a changed text does not change the voice.
 
 **To make it happen**, use **Set global** in a dialogue, a script area or a map script. The result **The game ends** shows the endings.
+
+**Narrator file** is the name of the text file and of the voice. To change it, type a name and click **Use this name**. When that file has a text already, the editor shows it and asks before it takes it over.
 
 **A death** is picked by chance from the lines that fit. The game counts only those that fit, but then takes that place in the whole list, so a line far down is rarely heard.
 

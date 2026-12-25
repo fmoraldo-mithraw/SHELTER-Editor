@@ -20,10 +20,12 @@ namespace OFFalloutEditor
         private const int Border = 4, OpenWay = 5;
         /// <summary>The largest ruin that still looks like one lot.</summary>
         private const int MostRuin = 16;
+        /// <summary>Cells a street needs, so that a house can stand beside it.</summary>
+        private const int ShortestStreet = 10;
 
         private readonly TownWish wish;
         private readonly Func<string, int, int, List<int>> squares;
-        private readonly HashSet<int> closed;
+        private readonly TownGround ground;
         private readonly Random random;
         private readonly TownPlan plan = new TownPlan();
         private readonly HashSet<int> taken = new HashSet<int>();
@@ -36,21 +38,20 @@ namespace OFFalloutEditor
             public int From, To, Low, High;
         }
 
-        private TownPlanner(TownWish wish, Func<string, int, int, List<int>> squares, HashSet<int> closed)
+        private TownPlanner(TownWish wish, Func<string, int, int, List<int>> squares, TownGround ground)
         {
             this.wish = wish;
             this.squares = squares;
-            this.closed = closed;
+            this.ground = ground;
             random = new Random(wish.Seed);
         }
 
         /// <summary>
-        /// Squares says which squares a street of a kind covers from one square to another. Closed are the cells where something stands or where the
-        /// map has no ground.
+        /// Squares says which squares a street of a kind covers from one square to another. Ground says what is on the map already.
         /// </summary>
-        public static TownPlan Make(TownWish wish, Func<string, int, int, List<int>> squares, HashSet<int> closed)
+        public static TownPlan Make(TownWish wish, Func<string, int, int, List<int>> squares, TownGround ground)
         {
-            var p = new TownPlanner(wish, squares, closed);
+            var p = new TownPlanner(wish, squares, ground);
             List<Road> roads = p.Roads();
             foreach (Road r in roads) foreach (int side in new[] { -1, 1 }) p.Fill(r, side);
             return p.plan;
@@ -73,26 +74,50 @@ namespace OFFalloutEditor
                 if (shape.rows == 1 && random.Next(3) == 0) { if (random.Next(2) == 0) from = my; else to = my; }
                 roads.Add(Pave(false, at, from, to));
             }
+            roads.RemoveAll(r => r == null);
             return roads;
         }
 
-        /// <summary>One street with its sidewalks, or the open way in its place.</summary>
+        /// <summary>One street with its sidewalks, or the open way in its place. Null when there is not enough ground for it.</summary>
         private Road Pave(bool row, int across, int from, int to)
         {
-            from = Keep(from); to = Keep(to);
-            int Cell(int along, int cross) { return row ? TownPlan.Cell(along, cross) : TownPlan.Cell(cross, along); }
-            string kind = row || wish.Side.Length == 0 ? wish.Main : wish.Side;
-            int start = TownPlan.Mirror(Cell(from, across)), end = TownPlan.Mirror(Cell(to, across));
-            List<int> cells = kind.Length == 0 ? null : squares(kind, start, end).Select(TownPlan.Mirror).ToList();
-            if (cells == null || cells.Count == 0)
-            {
-                IEnumerable<int> wide = Enumerable.Range(across - OpenWay / 2, OpenWay);
-                cells = wide.SelectMany(c => Enumerable.Range(from, to - from + 1).Select(a => Cell(a, c))).ToList();
-            }
-            else plan.Streets.Add((kind, start, end));
+            string kind = row ? wish.Main : wish.Side;
+            if (!Shorten(row, across, Keep(from), Keep(to), kind, out from, out to)) return null;
+            if (kind.Length > 0) plan.Streets.Add((kind, TownPlan.Mirror(At(row, from, across)), TownPlan.Mirror(At(row, to, across))));
+            List<int> cells = Cells(row, across, from, to, ref kind);
             plan.Paved.UnionWith(cells);
             IEnumerable<int> crossing = cells.Select(c => row ? c / TownPlan.Size : c % TownPlan.Size);
             return new Road { Row = row, From = from, To = to, Low = crossing.Min(), High = crossing.Max() };
+        }
+
+        private static int At(bool row, int along, int across) { return row ? TownPlan.Cell(along, across) : TownPlan.Cell(across, along); }
+
+        /// <summary>What a street covers. A kind the game does not have becomes an open way.</summary>
+        private List<int> Cells(bool row, int across, int from, int to, ref string kind)
+        {
+            if (kind.Length > 0)
+            {
+                List<int> paved = squares(kind, TownPlan.Mirror(At(row, from, across)), TownPlan.Mirror(At(row, to, across))).Select(TownPlan.Mirror).ToList();
+                if (paved.Count > 0) return paved;
+                kind = "";
+            }
+            IEnumerable<int> wide = Enumerable.Range(across - OpenWay / 2, OpenWay);
+            return wide.SelectMany(c => Enumerable.Range(from, to - from + 1).Select(a => At(row, a, c))).ToList();
+        }
+
+        /// <summary>The longest part of a street that has ground under all of its width. False when that is too short for a street.</summary>
+        private bool Shorten(bool row, int across, int from, int to, string kind, out int first, out int last)
+        {
+            IEnumerable<int> gaps = Cells(row, across, from, to, ref kind).Where(ground.Bare.Contains);
+            var bare = new HashSet<int>(gaps.Select(c => row ? c % TownPlan.Size : c / TownPlan.Size));
+            first = last = from;
+            int most = 0;
+            for (int a = from, run = 0; a <= to; a++)
+            {
+                run = bare.Contains(a) ? 0 : run + 1;
+                if (run > most) { most = run; first = a - run + 1; last = a; }
+            }
+            return most >= ShortestStreet;
         }
 
         /// <summary>Goes along one side of a street and puts lots there, one after the other.</summary>
@@ -122,7 +147,9 @@ namespace OFFalloutEditor
         private bool Free(TownPlan.Lot lot)
         {
             if (lot.X < Border || lot.Y < Border || lot.X + lot.W > TownPlan.Size - Border || lot.Y + lot.H > TownPlan.Size - Border) return false;
-            return !lot.Cells().Any(c => taken.Contains(c) || closed.Contains(c)) && !lot.Cells(1).Any(plan.Paved.Contains);
+            if (lot.Cells().Any(c => taken.Contains(c) || ground.Closed.Contains(c) || ground.Bare.Contains(c))) return false;
+            // The eaves of a new roof must not reach over a house that stands there.
+            return !lot.Cells(1).Any(plan.Paved.Contains) && !lot.Cells(Gap).Any(ground.Houses.Contains);
         }
 
         /// <summary>The next house or ruin, with its size but without a place. Null when there is nothing to build with.</summary>

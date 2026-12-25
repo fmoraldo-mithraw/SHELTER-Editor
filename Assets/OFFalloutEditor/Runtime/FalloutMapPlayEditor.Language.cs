@@ -50,7 +50,7 @@ namespace OFFalloutEditor
                 change();
                 dialogueDoc = null;
                 textLinesSaved = "";
-                graph = null;
+                CloseGraph();
                 TryLoadGameFolder(gameFolder, false);
                 statusMessage = "Texts are read and written in " + gameFs.Language + ", with letters for " + LetterSets.Names[(int)GameText.Letters] + ".";
             });

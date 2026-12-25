@@ -23,7 +23,8 @@ namespace OFFalloutEditor
             if (gameFs == null) { ShowMessage("Endings and holodisks", "Load the game folder first: these texts live in the game data."); return; }
             if (gameFs.IsFallout1) { ShowMessage("Endings and holodisks", "Fallout 1 keeps its endings and holodisks inside the program, so they cannot be changed. This screen is for Fallout 2."); return; }
             if (gameNames == null) gameNames = GameNames.Load(gameFs);
-            try { if (story == null) LoadStory(); }
+            // The texts can have changed on the disk, as with Replace all. Work that is not saved stays.
+            try { if (story == null || !storyDirty) LoadStory(); }
             catch (Exception ex) { ShowMessage("Could not read the endings and holodisks", ex.Message); return; }
             storyOpen = true;
         }
@@ -31,10 +32,16 @@ namespace OFFalloutEditor
         private void LoadStory()
         {
             story = StoryBook.Load(gameFs);
-            endingPictures = new EndingPictures(gameFs);
-            ForgetEndingPictures();
+            UseEndingPictures();
             selStory = -1;
             storyDirty = false;
+        }
+
+        /// <summary>The pictures are read from the open game files, so other files need another list.</summary>
+        private void UseEndingPictures()
+        {
+            endingPictures = new EndingPictures(gameFs);
+            ForgetEndingPictures();
         }
 
         private void ForgetStory()
@@ -145,7 +152,9 @@ namespace OFFalloutEditor
             int at = selStory, side = storySide;
             void Go()
             {
-                if (side == 0) story.Slides.RemoveAt(at); else if (side == 1) story.Deaths.RemoveAt(at); else story.Disks.RemoveAt(at);
+                if (side == 0) StoryBook.Delete(story.Slides, at, ref story.SlidesEnd);
+                else if (side == 1) StoryBook.Delete(story.Deaths, at, ref story.DeathsEnd);
+                else StoryBook.Delete(story.Disks, at, ref story.DisksEnd);
                 selStory = -1;
                 storyDirty = true;
             }
@@ -155,8 +164,9 @@ namespace OFFalloutEditor
 
         private void MoveStoryRow(int by)
         {
-            void Swap<T>(List<T> list) { (list[selStory], list[selStory + by]) = (list[selStory + by], list[selStory]); }
-            if (storySide == 0) Swap(story.Slides); else if (storySide == 1) Swap(story.Deaths); else Swap(story.Disks);
+            if (storySide == 0) StoryBook.Move(story.Slides, selStory, by);
+            else if (storySide == 1) StoryBook.Move(story.Deaths, selStory, by);
+            else StoryBook.Move(story.Disks, selStory, by);
             selStory += by;
             storyDirty = true;
         }
@@ -174,8 +184,8 @@ namespace OFFalloutEditor
         {
             try
             {
-                // Some games ship lines that look wrong here. Only new problems stop a save.
-                List<string> issues = StoryProblems(story).Except(StoryProblems(StoryBook.Load(gameFs))).ToList();
+                if (StoryVoiceOpen) { ShowMessage("Finish the narrator file first", "You typed another name at Narrator file. Click Use this name, or Keep the old name."); return; }
+                List<string> issues = story.NewProblems(StoryBook.Load(gameFs), gameNames.Globals.Count, endingPictures);
                 if (issues.Count > 0) { ShowMessage("Fix these first", string.Join("\n", issues.Take(20))); return; }
                 if (addedGlobals.Count > 0) gameFs.NeedVisible("data/vault13.gam");
                 List<string> files = story.Save(gameFs);

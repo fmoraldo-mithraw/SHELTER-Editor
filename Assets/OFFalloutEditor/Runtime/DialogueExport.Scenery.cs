@@ -128,10 +128,19 @@ namespace OFFalloutEditor
                 case ObjectChange.Opens: Line("obj_open(self_obj);"); break;
                 case ObjectChange.UnlocksAndOpens: Line("obj_unlock(self_obj);"); Line("obj_open(self_obj);"); break;
             }
-            // While a map opens, the player is put on their place after this: the game has a command of its own for it.
-            if (r.Goes == PlayerGoes.Hex && r.Start == RuleStart.Enters)
+            // While a map opens, the player is put on their place after this. The game has a command of its own for it, but not for a player who comes
+            // from another map: they are moved a moment later.
+            if (PlaceRules.MovesOnArrival(r))
+            {
                 Line("override_map_start(" + r.Hex % MapConstants.HexWidth + ", " + r.Hex / MapConstants.HexWidth + ", " + r.Level + ", 0);");
-            else if (r.Goes == PlayerGoes.Hex) Line("move_to(dude_obj, " + r.Hex + ", " + r.Level + ");");
+                Line("add_timer_event(self_obj, 1, " + (MoveTimer + r.Id) + ");");
+            }
+            else if (r.Goes == PlayerGoes.Hex)
+            {
+                // A player who is walking would walk on from the new place.
+                if (place) Line("reg_anim_func(2, dude_obj);");
+                Line("move_to(dude_obj, " + r.Hex + ", " + r.Level + ");");
+            }
             // The other map opens once the script is done, at its start.
             if (r.Goes == PlayerGoes.Map) Line("load_map(" + r.Map + ", 0);");
             // This one ends the script, so it comes last.

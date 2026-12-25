@@ -30,11 +30,11 @@ namespace OFFalloutEditor
             finally { GameText.Use(LetterSet.Western); }
             Check(LetterSets.For("russian") == LetterSet.Cyrillic && LetterSets.For("Polish") == LetterSet.CentralEuropean && LetterSets.For("french") == LetterSet.Western, "Languages: each has its usual letters");
             string dir = Path.Combine(Path.GetTempPath(), "of_language_" + Guid.NewGuid().ToString("N"));
-            try { TestFrenchGame(dir); }
+            try { TestFrenchGame(dir); TestFrenchTools(dir + "_tools"); }
             finally
             {
                 GameText.Use(LetterSet.Western);
-                try { Directory.Delete(dir, true); } catch (IOException) { }
+                foreach (string d in new[] { dir, dir + "_tools" }) try { Directory.Delete(d, true); } catch (IOException) { }
             }
         }
 
@@ -72,6 +72,9 @@ namespace OFFalloutEditor
                 bool kept = !changed && hand.Get<string>("pendingModalTitle").Contains("Save your dialogue");
                 Check(exported && kept, "Languages: a dialogue is exported into the folder of the language, and unsaved words stop a change (" + exported + kept + ")");
                 hand.Set("graphDirty", false);
+                hand.Set("graph", g); hand.Set("graphPath", Path.Combine(dir, "guard.json"));
+                hand.Call("AskTexts", (Action)(() => { }));
+                Check(hand.Get<DialogueGraph>("graph") == null && hand.Get<string>("graphPath") == "", "Languages: a dialogue that is closed takes its file name along, so the next one is not saved over it");
                 hand.Get<GameFileSystem>("gameFs").Dispose();
             }
             File.WriteAllText(Path.Combine(dir, "fallout2.cfg"), "[system]\r\nlanguage=german\r\n");

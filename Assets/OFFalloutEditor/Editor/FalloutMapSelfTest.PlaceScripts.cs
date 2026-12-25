@@ -90,6 +90,8 @@ namespace OFFalloutEditor
             Check(trap.Copy().Rules[0].Fails.Count == 1 && trap.Copy().Home == ScriptHome.Area && trap.LocalSlots == 2 && town.LocalSlots == 0, "Place scripts: a copy is whole, and a map script asks for no local variables");
             TestMapVars();
             TestAreaTool();
+            TestPlaceRefused();
+            TestPlaceTabs();
             string sslc = Environment.GetEnvironmentVariable("OF_SSLC");
             if (string.IsNullOrEmpty(sslc) || !File.Exists(sslc)) { Lines.Add("INFO set OF_SSLC to also test the scripts of areas and maps"); return; }
             string dir = TinyGame(Path.Combine(Path.GetTempPath(), "of_place_" + Guid.NewGuid().ToString("N")), "scripts/scripts.lst", "obj_dude.int    ; player # local_vars=0\r\n");
@@ -100,6 +102,7 @@ namespace OFFalloutEditor
                     TestAreaPlayed(fs, sslc, trap);
                     TestMapPlayed(fs, sslc, town);
                     TestPlaceKeeps(fs, sslc);
+                    TestPlaceMoves(fs, sslc);
                 }
             }
             finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
@@ -141,14 +144,20 @@ namespace OFFalloutEditor
             if (w == null) return;
             w.Hour = 630;
             string first = w.Do("map_enter_p_proc"), again = w.Do("map_enter_p_proc");
+            // The game forgets the timers of a map when it is loaded, so the script sets this one again for the time that is left.
+            w.Loading = true; w.Time += 50;
+            string loaded = w.Do("map_enter_p_proc"), opening = w.Do("map_update_p_proc");
+            w.Loading = false; w.Hour = 2200; w.Timer = 7102; w.Time += 200;
+            string timer = w.Do("timed_event_p_proc") + w.Do("timed_event_p_proc");
             w.Loading = true;
-            string loaded = w.Do("map_enter_p_proc");
-            w.Loading = false; w.Hour = 2200; w.Timer = 7102;
-            string timer = w.Do("timed_event_p_proc"), wind = w.Do("map_update_p_proc"), calm = w.Do("map_update_p_proc"), left = w.Do("map_exit_p_proc");
-            Check(first == "set_light_level 70; add_timer_event <self>,200,7102; says You smell smoke.; override_map_start 105,100,1,0" && again == "set_light_level 70; add_timer_event <self>,200,7102"
-                && loaded == "set_light_level 70" && timer == "says A shot rings out." && wind == "set_light_level 40; says The wind howls." && calm == "set_light_level 40" && left == "set_global_var 9,1",
-                "Map script: arriving, a while later, every hour, leaving and the light all work, and loading a saved game is no arrival (" + string.Join(" | ", first, again, loaded, timer, wind, calm, left) + ")");
-            Check(map.GlobalVars.Count == 3 && map.GlobalVars[0] == 7 && s.Memory == 1 && w.MapVars.Count == 2 && w.Locals.Count == 0, "Map script: it remembers in variables of its own at the end of the map's list");
+            string over = w.Do("map_enter_p_proc");
+            w.Loading = false; w.Time += 10; w.Timer = 7151;
+            string moved = w.Do("timed_event_p_proc"), wind = w.Do("map_update_p_proc"), calm = w.Do("map_update_p_proc"), left = w.Do("map_exit_p_proc");
+            string arrives = "set_light_level 70; add_timer_event <self>,200,7102; says You smell smoke.; override_map_start 105,100,1,0; add_timer_event <self>,1,7151";
+            Check(first == arrives && again == "set_light_level 70; add_timer_event <self>,200,7102"
+                && loaded == "set_light_level 70; add_timer_event <self>,150,7102" && opening == "set_light_level 70" && over == "set_light_level 40" && moved == "move_to <dude>,20105,1" && timer == "says A shot rings out." && wind == "set_light_level 40; says The wind howls." && calm == "set_light_level 40" && left == "set_global_var 9,1",
+                "Map script: arriving, a while later, every hour, leaving and the light all work, and loading a saved game is no arrival (" + string.Join(" | ", first, again, loaded, opening, timer, over, moved, wind, calm, left) + ")");
+            Check(map.GlobalVars.Count == 4 && map.GlobalVars[0] == 7 && s.Memory == 1 && w.MapVars.Count == 3 && w.Locals.Count == 0, "Map script: it remembers in variables of its own at the end of the map's list");
         }
 
         /// <summary>An area and a map that had a script: the old one goes on, and comes first.</summary>
@@ -168,7 +177,8 @@ namespace OFFalloutEditor
             string old = w.Do("timed_event_p_proc");
             w.Timer = 7102;
             string own = w.Do("timed_event_p_proc");
-            Check(enter == "says old; set_light_level 55; add_timer_event <self>,200,7102; says You smell smoke.; override_map_start 105,100,1,0" && old == "says old timer" && own == "says A shot rings out.",
+            string both = "says old; set_light_level 55; add_timer_event <self>,200,7102; says You smell smoke.; override_map_start 105,100,1,0; add_timer_event <self>,1,7151";
+            Check(enter == both && old == "says old timer" && own == "says A shot rings out.",
                 "Map script: a map that had a script keeps it, and the timers of both stay apart (" + string.Join(" | ", enter, old, own) + ")");
         }
 
@@ -234,7 +244,7 @@ namespace OFFalloutEditor
                     SceneryRule more = PlaceRules.AddTo(s);
                     more.Once = false; more.Pause = 5;
                     MapVars.Reserve(fs, map, s);
-                    Check(listed == 4 && at == 2 && s.Memory == 2 && MapVars.Count(fs, map) == 5 && map.GlobalVars.Count == 5, "Map variables: a .gam file of the game gets room too, and a script that needs more keeps its place");
+                    Check(listed == 5 && at == 2 && s.Memory == 2 && MapVars.Count(fs, map) == 6 && map.GlobalVars.Count == 6, "Map variables: a .gam file of the game gets room too, and a script that needs more keeps its place");
                 }
             }
             finally { try { Directory.Delete(dir, true); } catch (IOException) { } }

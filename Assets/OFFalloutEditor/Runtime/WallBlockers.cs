@@ -31,7 +31,7 @@ namespace OFFalloutEditor
             foreach (ProtoInfo p in db.Catalog)
             {
                 if (PidUtil.TypeOf(p.Pid) != (int)ObjectType.Scenery) continue;
-                string name = (p.Name ?? "").ToLowerInvariant();
+                string name = p.KindName.ToLowerInvariant();
                 if (!name.Contains("block") || !name.Contains("hex")) continue;
                 if ((p.Flags & ShootThruFlag) == 0) return p;
                 if (fallback == null) fallback = p;
@@ -45,7 +45,7 @@ namespace OFFalloutEditor
         public static bool WantsBlockers(ProtoInfo wall)
         {
             if (wall == null || PidUtil.TypeOf(wall.Pid) != (int)ObjectType.Wall) return false;
-            string name = (wall.Name ?? "").ToLowerInvariant();
+            string name = wall.KindName.ToLowerInvariant();
             foreach (string word in PassableWords) if (name.Contains(word)) return false;
             return true;
         }

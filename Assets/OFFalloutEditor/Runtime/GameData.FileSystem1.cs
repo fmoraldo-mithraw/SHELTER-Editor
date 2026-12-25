@@ -171,6 +171,16 @@ namespace OFFalloutEditor
             return FirstCopy(rel) ?? (rel == english ? null : FirstCopy(english));
         }
 
+        /// <summary>The English copy of a text, whatever the language is.</summary>
+        public byte[] ReadEnglish(string relativePath) { return FirstCopy(PlainPath(relativePath)); }
+
+        /// <summary>The place a file is really read from: the one of the language, or the English one when only that is there.</summary>
+        public string PlaceOf(string relativePath)
+        {
+            string rel = Localized(relativePath), english = PlainPath(relativePath);
+            return rel != english && !sources.Any(s => s.Has(rel)) && sources.Any(s => s.Has(english)) ? english : rel;
+        }
+
         private static string PlainPath(string relative) { return (relative ?? "").Replace('\\', '/').TrimStart('/'); }
 
         private byte[] FirstCopy(string rel)

@@ -39,6 +39,23 @@ namespace OFFalloutEditor
         }
 
         public static void Move(MapScriptRecord z, int hex, int level) { z.BuiltTile = PidUtil.PackBuiltTile(hex, level, z.BuiltTile >> 26 & 7); }
+        /// <summary>Gives an area another script. Its room for local variables was that of the old one, so the game makes new room.</summary>
+        public static void SetScript(MapScriptRecord z, int line)
+        {
+            if (z.Index == line) return;
+            z.Index = line;
+            NewRoom(z);
+        }
+
+        /// <summary>Lets the game make new room for the local variables of an area. False when it would do that already.</summary>
+        public static bool NewRoom(MapScriptRecord z)
+        {
+            if (z.LocalVarsOffset == -1 && z.LocalVarsCount == 0) return false;
+            z.LocalVarsOffset = -1;
+            z.LocalVarsCount = 0;
+            return true;
+        }
+
         public static void Remove(FalloutMap map, MapScriptRecord z) { map.Scripts[(int)ScriptType.Spatial].Remove(z); }
         public static int Clamp(int reach) { return Math.Max(0, Math.Min(MostReach, reach)); }
 

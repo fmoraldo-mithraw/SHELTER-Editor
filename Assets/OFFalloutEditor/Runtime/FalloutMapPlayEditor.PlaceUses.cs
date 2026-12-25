@@ -12,7 +12,9 @@ namespace OFFalloutEditor
         private static readonly string[] LightNames = { "Leave the light as it is", "Follows the time of day", "Always the same" };
         private static readonly string[] PlaceGoes = { "Stays where they are", "Goes to a hex on this map", "Goes to another map" };
         /// <summary>The map and the area the open script is for.</summary>
-        private string usesMapName = "";
+        /// <summary>The map tab the open script of an area or a map belongs to. A name does not do: Save As changes it, and two new maps share it.</summary>
+        private MapTab usesTab;
+        private MapTab OpenTab { get { return activeTab >= 0 && activeTab < mapTabs.Count ? mapTabs[activeTab] : null; } }
         private int usesSid = -1;
 
         private bool CanScriptPlaces { get { return gameFs != null && !gameFs.IsFallout1 && protos != null && moduleEdit == null; } }
@@ -26,7 +28,7 @@ namespace OFFalloutEditor
 
         private void OpenPlaceUses(ScriptHome home, int sid)
         {
-            if (usesDirty && uses != null && uses.Home == home && usesSid == sid && usesMapName == map.Name) { usesOpen = true; return; }
+            if (usesDirty && uses != null && uses.Home == home && usesSid == sid && usesTab == OpenTab) { usesOpen = true; return; }
             ConfirmLose(usesDirty, "script for " + uses?.Title + " has", () => LoadPlaceUses(home, sid));
         }
 
@@ -46,7 +48,7 @@ namespace OFFalloutEditor
                 if (made == null) uses.BaseName = usesHad;
                 usesOn = null;
                 usesSid = sid;
-                usesMapName = map.Name;
+                usesTab = OpenTab;
                 usesUndo.Clear();
                 usesState = JsonUtility.ToJson(uses);
                 usesDirty = dayOpen = false;
@@ -62,7 +64,7 @@ namespace OFFalloutEditor
         {
             if (map == null) return "No map is open.";
             if (uses.Home == ScriptHome.Object) return usesOn != null && map.AllTopLevelObjects().Contains(usesOn) ? null : "The object is not on the map any more. Go back and select it again.";
-            if (!string.Equals(usesMapName, map.Name, StringComparison.OrdinalIgnoreCase)) return "This script is for the map " + usesMapName + ". Open that map again.";
+            if (usesTab != OpenTab) return "This script is for another map" + (mapTabs.Contains(usesTab) ? ", " + usesTab.Name + ". Go back to its tab." : " that is closed now.");
             return uses.Home == ScriptHome.Area && ScriptAreas.Find(map, usesSid) == null ? "The area is not on the map any more." : null;
         }
 
@@ -78,7 +80,12 @@ namespace OFFalloutEditor
         /// <summary>Gives the finished script to what it is for. The answer goes on the report.</summary>
         private string GiveUsesScript()
         {
-            if (UsesLineNow() == uses.ScriptIndex) return "";
+            if (UsesLineNow() == uses.ScriptIndex)
+            {
+                // The script can have become longer, and need more room for what it remembers.
+                if (uses.Home == ScriptHome.Area && ScriptAreas.NewRoom(ScriptAreas.Find(map, usesSid))) MarkDirtyAs("Script area");
+                return "";
+            }
             if (uses.Home == ScriptHome.Object)
             {
                 if (usesOn.Sid != -1) map.DetachObjectScript(usesOn);
@@ -86,7 +93,7 @@ namespace OFFalloutEditor
                 scriptIndexInput = uses.ScriptIndex.ToString();
             }
             else if (uses.Home == ScriptHome.Map) map.ScriptIndex = uses.ScriptIndex + 1; // The map counts from 1.
-            else ScriptAreas.Find(map, usesSid).Index = uses.ScriptIndex;
+            else ScriptAreas.SetScript(ScriptAreas.Find(map, usesSid), uses.ScriptIndex);
             MarkDirtyAs(uses.Home == ScriptHome.Map ? "Map script" : uses.Home == ScriptHome.Area ? "Script area" : "Object script");
             return "\nGave the script to " + (uses.Home == ScriptHome.Object ? ObjectName(usesOn) : uses.Home == ScriptHome.Map ? "the map" : "the area") + ".";
         }

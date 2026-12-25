@@ -58,7 +58,7 @@ namespace OFFalloutEditor
                 {
                     if (f.Kind == ModKind.Map && f.Rel.EndsWith(".map", StringComparison.Ordinal)) mapFiles.Add(Path.GetFileName(f.Rel));
                     else if (f.Kind == ModKind.Script && f.Rel.EndsWith(".int", StringComparison.Ordinal)) scriptFiles.Add(Path.GetFileNameWithoutExtension(f.Rel));
-                    quests |= f.Rel == QuestBook.ListPath.Substring(5) || f.Rel == QuestBook.TextPath;
+                    quests |= f.Rel == QuestBook.ListPath || f.Rel == fs.Localized(QuestBook.TextPath);
                 }
                 foreach (var m in scan.Missing) foreach (string what in m.Value) Say(true, m.Key.ToUpperInvariant(), what.Contains(" ") ? "It " + what + "." : "It needs " + what + ", which is nowhere in the game.");
                 foreach (string p in scan.Problems) Say(false, "Files", p);

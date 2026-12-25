@@ -143,6 +143,7 @@ namespace OFFalloutEditor
                 if (Home != ScriptHome.Object) list.AddRange(PlaceRules.Problems(this, r).Select(p => at + p));
                 else if (r.ByItem && r.Pid < 0) list.Add(at + "choose the item.");
                 if (r.DoesNothing) list.Add(at + "nothing happens. Write a message or add a result.");
+                if (new[] { r.Results, r.Fails }.Any(l => l.Count(a => a.Kind == ActionKind.Explosion) > 1)) list.Add(at + "the game can only do one explosion at a time, so keep one.");
                 if (r.After == r.Id) list.Add(at + "it cannot wait for itself.");
                 else if (r.After != 0 && Find(r.After) == null) list.Add(at + "the rule it waits for is gone.");
                 if (r.Change == ObjectChange.Picture && r.Frame < 0) list.Add(at + "the picture number cannot be below 0.");

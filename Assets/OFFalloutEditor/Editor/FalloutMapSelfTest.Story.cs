@@ -35,6 +35,8 @@ namespace OFFalloutEditor
                 }
                 using (GameFileSystem fs = GameFileSystem.Open(dir)) { TestStoryProblems(fs); TestEndingPictures(fs); }
                 TestStoryScreen(dir);
+                using (GameFileSystem fs = GameFileSystem.Open(dir)) TestStoryKeeps(fs);
+                TestStoryNames(dir);
             }
             finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
         }

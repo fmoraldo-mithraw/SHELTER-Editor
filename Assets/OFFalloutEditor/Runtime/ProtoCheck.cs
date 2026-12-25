@@ -80,7 +80,7 @@ namespace OFFalloutEditor
             List<ProtoInfo> file = ProtoWriter.SameFile(db, p), text = ProtoWriter.SameText(db, p);
             if (file.Count > 0) list.Add(Count(file.Count, "other number uses", "other numbers use") + " the same file and will change too: " + Names(file) + ".");
             if (text.Count > 0) list.Add("It shares its name with " + Names(text) + ". A new name here gets its own text; the others keep theirs.");
-            if (now.Type == (int)ObjectType.Scenery && Role(now.Name) != Role(saved.Name))
+            if (now.Type == (int)ObjectType.Scenery && p.EnglishName.Length == 0 && Role(now.Name) != Role(saved.Name))
                 list.Add("This editor finds blocking hexes, windows, wall lamps and pictures by their name. With this new name it counts " + (Role(now.Name).Length > 0 ? "as a " + Role(now.Name) : "no longer as a " + Role(saved.Name)) + ".");
             return list;
         }

@@ -12,7 +12,7 @@ namespace OFFalloutEditor
     public sealed partial class GameFileSystem
     {
         public const string English = "english";
-        private const string TextRoot = "text/", EnglishRoot = TextRoot + English + "/";
+        internal const string TextRoot = "text/", EnglishRoot = TextRoot + English + "/";
 
         /// <summary>The folder below text\\ that is read and written.</summary>
         public string Language { get; private set; } = English;

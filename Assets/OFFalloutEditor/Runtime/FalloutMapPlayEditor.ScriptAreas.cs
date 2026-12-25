@@ -69,7 +69,7 @@ namespace OFFalloutEditor
             int hex = IntField("Middle hex", ScriptAreas.HexOf(z)), reach = IntSlider("Hexes to every side", z.Radius, 0, ScriptAreas.MostReach), line = IntField("scripts.lst line", z.Index);
             if (hex != ScriptAreas.HexOf(z) && hex >= 0 && hex < MapConstants.HexCount) { ScriptAreas.Move(z, hex, activeElevation); MarkDirtyAs("Script area"); }
             if (reach != z.Radius) { z.Radius = ScriptAreas.Clamp(reach); MarkDirtyAs("Script area"); }
-            if (line != z.Index && line >= -1) { z.Index = line; MarkDirtyAs("Script area"); }
+            if (line != z.Index && line >= -1) { ScriptAreas.SetScript(z, line); MarkDirtyAs("Script area"); }
             Mini(z.Index < 0 ? "It has no script yet, so nothing happens in it." : "Script: " + AreaScriptName(z));
             if (CanScriptPlaces && GUILayout.Button(Tip("What happens here..."), accentStyleButton, GUILayout.Height(26)))
             {

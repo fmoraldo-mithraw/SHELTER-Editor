@@ -51,7 +51,7 @@ namespace OFFalloutEditor
                 foreach (DialogueEntry e in DialogueDocument.Read("MAP.MSG", places).Entries)
                     if (e.Id >= 1500 && e.Id < 1600) book.Places[e.Id] = e.Text.Trim();
             byte[] list = vfs.ReadFile(ListPath);
-            if (list != null) book.ReadList(Encoding.GetEncoding(28591).GetString(list));
+            if (list != null) book.ReadList(GameText.Read(list));
             return book;
         }
 

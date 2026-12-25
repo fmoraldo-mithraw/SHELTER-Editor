@@ -87,7 +87,7 @@ namespace OFFalloutEditor
             if (string.IsNullOrWhiteSpace(name)) return;
             name = name.Trim().ToLowerInvariant();
             if (!files.Add("scripts/" + name + ".int")) return;
-            if (fs.FileExists("text/english/dialog/" + name + ".msg")) files.Add(fs.Localized("text/english/dialog/" + name + ".msg"));
+            if (fs.FileExists("text/english/dialog/" + name + ".msg")) files.Add(fs.PlaceOf("text/english/dialog/" + name + ".msg"));
             foreach (string f in Pictures(fs.ReadFile("scripts/" + name + ".int"))) files.Add(f);
         }
 

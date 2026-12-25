@@ -184,8 +184,8 @@ namespace OFFalloutEditor
                 gameFs.NeedVisible(new[] { "data/quests.txt", "text/english/game/quests.msg", "data/vault13.gam" }.Take(addedGlobals.Count > 0 ? 3 : 2).ToArray());
                 Directory.CreateDirectory(dataDir);
                 questBook.SyncTexts();
-                byte[] texts = questBook.QuestTexts.WriteBytes();
-                SafeFile.WriteText(Path.Combine(dataDir, "quests.txt"), questBook.WriteList(), true);
+                byte[] texts = questBook.QuestTexts.WriteBytes(), list = GameText.Bytes(GameText.Plain(questBook.WriteList(), "the note of a quest"));
+                SafeFile.Write(Path.Combine(dataDir, "quests.txt"), list, true);
                 SafeFile.Write(textFile, texts, true);
                 string report = "Wrote data\\quests.txt and text\\" + gameFs.Language + "\\game\\quests.msg in " + gameFs.WriteFolder + ". Files that were already there are kept as .bak, .bak.2 and so on (up to 5 copies).";
                 report += WriteNewVariables();

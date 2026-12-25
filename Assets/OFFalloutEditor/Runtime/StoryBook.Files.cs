@@ -18,6 +18,7 @@ namespace OFFalloutEditor
             b.SlidesEnd = Rows(fs.ReadFile(SlideList), 4, (t, row) =>
             {
                 var s = new EndingSlide { Gvar = Int(t[0]), Value = Int(t[1]), Art = Int(t[2]), Voice = t[3], Direction = t.Length > 4 ? Int(t[4], 1) : 1 };
+                s.VoiceWas = s.Voice;
                 s.Words = s.WordsWas = StoryTexts.ReadNarrator(fs.ReadFile(TextOf(s.Voice)));
                 b.Slides.Add(s);
                 return s;
@@ -26,6 +27,7 @@ namespace OFFalloutEditor
             {
                 int[] n = t.Take(6).Select(x => Int(x)).ToArray();
                 var d = new DeathEnding { Gvar = n[0], Value = n[1], Known = n[2], NotKnown = n[3], Level = n[4], Chance = n[5], Voice = t[6] };
+                d.VoiceWas = d.Voice;
                 d.Words = d.WordsWas = StoryTexts.ReadNarrator(fs.ReadFile(TextOf(d.Voice)));
                 b.Deaths.Add(d);
                 return d;
@@ -78,6 +80,8 @@ namespace OFFalloutEditor
         private static bool AsRead(StoryRow r)
         {
             string[] was = Values(r.Raw.Trim()), now = Values(Line(r));
+            // The way a picture moves can be left out. Words after it are a note, not a way.
+            if (r is EndingSlide s && s.Direction != (was.Length > 4 ? Int(was[4], 1) : 1)) return false;
             return r.Raw.Length > 0 && was.Length >= now.Length && now.SequenceEqual(was.Take(now.Length), StringComparer.OrdinalIgnoreCase);
         }
 
@@ -108,6 +112,8 @@ namespace OFFalloutEditor
             foreach (StoryRow r in Slides.Concat<StoryRow>(Deaths))
             {
                 string voice = VoiceOf(r), file = TextOf(voice);
+                // A text that was not touched here may be newer on the disk.
+                if (r.Words == r.WordsWas && Same(voice, r.VoiceWas)) continue;
                 if (StoryTexts.ReadNarrator(fs.ReadFile(file)) != r.Words) files[file] = StoryTexts.WriteNarrator(r.Words, "the text of " + voice);
             }
             if (texts != null) files[DiskTexts] = texts;
