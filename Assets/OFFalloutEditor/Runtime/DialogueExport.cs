@@ -77,9 +77,11 @@ namespace OFFalloutEditor
             if (g.ScriptIndex < 0) throw new InvalidOperationException("Set the scripts.lst line first: the game finds the dialogue text by it.");
             string name = g.ScriptName.ToLowerInvariant(), intDir = Path.Combine(data ?? Path.Combine(gameRoot, "data"), "scripts");
             string ssl = SslPath(g, gameRoot), msg = MsgPath(g, gameRoot, data);
+            // Refused here when the game has no letter for one of them, before any file changes.
+            byte[] words = WriteMsg(g).WriteBytes();
             WriteOwn(ssl, Encoding.GetEncoding(28591).GetBytes(WriteSsl(g)));
             string report = "Wrote " + ssl;
-            void WriteText() { WriteOwn(msg, WriteMsg(g).WriteBytes()); report += "\nWrote " + msg; }
+            void WriteText() { WriteOwn(msg, words); report += "\nWrote " + msg; }
             // A loose scripts.lst lets us check its "# local_vars=" count; otherwise the warning just says what it must be.
             string lst = Path.Combine(intDir, "scripts.lst");
             foreach (string w in g.Warnings(scriptsLst ?? (File.Exists(lst) ? File.ReadAllText(lst) : null))) report += "\nWarning: " + w;

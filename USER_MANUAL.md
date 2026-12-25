@@ -104,14 +104,14 @@ Several maps can be open at once. Each map shows as a tab in the row under **Hid
 - **Reopen** (or **Ctrl+Shift+T**) opens the last closed tab again, at its old place, with its undo steps. The editor remembers the last ten closed tabs.
 - **Save all** (or **Ctrl+Shift+S**) saves every open map that has unsaved changes and asks once. If an open map has errors, that map is shown and nothing is saved. A new map with no file yet is saved first with Save As.
 - **Close all** closes every open map after one question, names the maps with unsaved changes, and starts a new empty map.
-- Drag a tab left or right to move it. It changes places with the tab you pass. The open map stays open.
 - Close a tab with its small **×**, or with the **middle mouse button** on the tab. The editor always asks first, also when the map is saved. Closing the last tab starts a new empty map.
 - A cave module is closed with **< Back** first; the tabs wait while a module is open.
 
 ### Unsaved changes
 
 - The editor keeps a copy of every open map that has unsaved changes (one copy for each tab) when Play mode stops or the program closes, and opens them again on the next start. When that copy cannot be opened, it stays in the folder the message names, and the editor tries again after you choose a game folder in **Options...**.
-- **New**, **Open** and **Reload** in the dialogue designer, the text lines, the quest editor and the world map editor ask before unsaved changes are lost. Only the map is kept for the next start; save the others before you close.
+- **New**, **Open** and **Reload** in the dialogue designer, the text lines, the quest editor and the world map editor ask before unsaved changes are lost. Only the map comes back by itself at the next start; save the others before you close.
+- When you choose another game folder, or open a map that belongs to another install, the game files are read again. Unsaved quests, world map, random encounters, Fix-Boy recipes, item uses and item edits would be lost, so the editor names them and asks first.
 - Changes to object **Flags (hex)** and **Art FID (hex)** also count as unsaved changes.
 
 Side tabs: **Map**, **Build**, **Objects**, **Variables**, **Check**, and on a second row **Dialogue**.
@@ -377,7 +377,7 @@ Click a node to edit its title, what the NPC says, the results **When the NPC sa
 **From game...** opens a dialogue of the game: a list of every script that talks in the dialogue window, with a **Find dialogue** box. For a critter on the map, the **Objects** tab has **Open its dialogue**.
 
 - The script's own start rules stay, and so does all the script does outside the dialogue. Green boxes can open the dialogue. Blue boxes say nothing and decide where the dialogue goes on. Brown boxes do something the designer has no words for: they are kept as the game has them, and only their texts can be changed. A text with **~** before it comes from the script or another text file.
-- **Export to game** needs sfall's **sslc.exe** to compile the script again. The compiled script and the text are written as loose files; files that were there are kept once as `.bak`.
+- **Export to game** needs sfall's **sslc.exe** to compile the script again. The compiled script and the text are written as loose files; files that were there are kept as `.bak`, `.bak.2` and so on (up to 5 copies).
 - Characters that only float text over their head have no dialogue window and are not opened.
 
 **Change only the nodes I edited** (on at first, under **In the game**) patches the script and does not write it again:
@@ -447,6 +447,8 @@ Click **World Map** in the top bar to edit the locations of the Fallout 2 world 
 6. **Save As...** writes the file to any folder.
 
 The file uses the `{id}{sound}{text}` format with CRLF line ends. The editor keeps comment lines that start with `#`, empty lines and the original line wrapping: a file you open and save without changes stays the same byte for byte. A message you change is written on one line. Comments above a line you remove are removed with it.
+
+**Letters the game does not have.** The game stores one byte for a letter and draws it with its own font. When you type a letter it does not have, the editor saves a plain one: a curly quote as `'`, a long dash as `-`, `œ` as `oe`. The Dialogue tab and the dialogue designer tell you which ones change. A letter with no plain form, such as a Russian one in an English game, is refused: the text is not saved until you change it.
 
 ## 11. Encounter planner
 
@@ -564,7 +566,7 @@ Music with the name of an original one is not found, because the game keeps its 
 
 ## 13b. Autosave, restore and undo history
 
-- **Autosave** keeps a copy of unsaved maps and other open work (dialogue, character, tileset, item uses, world map, quests, Fix-Boy recipes) in the editor's own folder every 3 minutes. After a crash the maps come back by themselves. Other work goes into a folder with the date, and a message says where; a dialogue, a character and a tileset can be loaded again on their own screens. A copy goes away when its work is saved.
+- **Autosave** keeps a copy of unsaved maps and other open work (dialogue, character, tileset, item uses, world map, random encounters, quests, Fix-Boy recipes, text lines, and the item or scenery you edit) in the editor's own folder every 3 minutes. After a crash the maps come back by themselves. Other work goes into a folder with the date, and a message says where; a dialogue, a character and a tileset can be loaded again on their own screens. A copy goes away when its work is saved.
 - **Session** — saved maps that were open are opened again at the next start, with their zoom, place and elevation. Unsaved maps come back first.
 - **Recent files** on the start screen list the last map files you opened. A map that is open already comes to the front.
 - **History** in the top bar lists the changes of the open map by name, the newest on top. Click a line to go back before it. Steps you took back are under **Undone**; click one to do it again.
@@ -589,7 +591,7 @@ There are no Unity menu commands. Everything is in the editor in Play mode: **Re
 ## 15. Limits and notes
 
 - Tested game data: Fallout 2 (GOG with RPU, EcCo and the other mods) and Fallout 1 (Steam, with the High Resolution Patch). The game data loader reads Fallout 1 DAT1 archives (big-endian directory at the start, LZSS blocks) and Fallout 2 DAT2 archives, plus loose files. With the Fallout 1 folder, 2684 prototypes, 960 scripts and 1621 tile names load with 0 missing prototype files. All 72 Fallout 1 maps open, write back with all their data, and validate with no errors. The written file can differ from the original bytes because the editor writes clean maps (see section 13).
-- **Test in Game** is not available for Fallout 1. Fallout 1 maps use MAP version 19. The self test does not start the Fallout 1 or Fallout 2 engine.
+- **Test in Game** works for Fallout 1 too, but without test equipment and a start hex (see section 12). Fallout 1 maps use MAP version 19. The self test does not start the Fallout 1 or Fallout 2 engine.
 - The editor does not change `map.msg` (Fallout 1). It changes `maps.txt`, `city.txt` and prototype files only when you pick a **Map music**, save the world map or save in **Items and scenery**, and it writes them in the game's loose `data` folder.
 - With the game folder loaded, the canvas draws original FRM art; without it, generated isometric shapes. At **Fit** the whole 100 x 100 tile map and all 200 x 200 hexes are centered in the canvas; clicks, hovers and markers use the same screen positions as the drawing.
 - **Test in Game** changes the game's `StartingMap` setting and writes a map into the game folder. Newer Fallout 2 CE versions keep that setting in `data\config\game#patch.cfg`; the editor changes it there too. Use **Restore game files (undo Test in Game)** in the **Check** tab to undo all of it.

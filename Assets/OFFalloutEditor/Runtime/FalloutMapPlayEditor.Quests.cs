@@ -153,8 +153,9 @@ namespace OFFalloutEditor
                 Directory.CreateDirectory(dataDir);
                 Directory.CreateDirectory(textDir);
                 questBook.SyncTexts();
+                byte[] texts = questBook.QuestTexts.WriteBytes();
                 SafeFile.WriteText(Path.Combine(dataDir, "quests.txt"), questBook.WriteList(), true);
-                SafeFile.Write(Path.Combine(textDir, "quests.msg"), questBook.QuestTexts.WriteBytes(), true);
+                SafeFile.Write(Path.Combine(textDir, "quests.msg"), texts, true);
                 string report = "Wrote data\\quests.txt and text\\english\\game\\quests.msg in " + gameFs.WriteFolder + ". Files that were already there are kept as .bak, .bak.2 and so on (up to 5 copies).";
                 if (addedGlobals.Count > 0)
                 {

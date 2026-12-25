@@ -125,6 +125,7 @@ namespace OFFalloutEditor
                 string label = string.IsNullOrWhiteSpace(q.Description) ? "Quest " + q.DescriptionId : q.Description;
                 if (label.Length > 30) label = label.Substring(0, 30) + "...";
                 if (string.IsNullOrWhiteSpace(q.Description)) issues.Add(label + ": the quest text is empty.");
+                if (GameText.Missing(q.Description) is string no && no.Length > 0) issues.Add(GameText.NoLetter(no, label));
                 if (names != null && names.Globals.Count > 0 && (q.Gvar < 0 || q.Gvar >= names.Globals.Count)) issues.Add(label + ": global variable " + q.Gvar + " does not exist.");
                 if (q.Completed <= q.Display) issues.Add(label + ": the done stage must be higher than the shown stage.");
                 if (Quests.Count(o => o.DescriptionId == q.DescriptionId) > 1) issues.Add(label + ": another quest uses text " + q.DescriptionId + ".");

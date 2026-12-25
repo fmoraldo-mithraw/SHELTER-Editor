@@ -12,6 +12,7 @@ namespace OFFalloutEditor
     {
         private static void TestGameDialogues(string root)
         {
+            if (!HasGame(root, "Dialogues of the game")) return;
             using (GameFileSystem fs = GameFileSystem.Open(root))
             {
                 string[] lines = Encoding.GetEncoding(28591).GetString(fs.ReadFile("scripts/scripts.lst")).Replace("\r", "").Split('\n');

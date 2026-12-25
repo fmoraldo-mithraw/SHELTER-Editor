@@ -14,6 +14,13 @@ Every button, tool, tab and switch has a **tooltip**: hold the mouse over it to 
 
 Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github.com/AlfPacinos/SHELTER-Editor/releases), unzip it anywhere and run `SHELTER.exe`. Unity is not needed. The program is not signed, so Windows may show a warning the first time. To work on the source, see **Start** below.
 
+## Coming in the next version
+
+**Improved and fixed**
+- **Unsaved work is safer**: choosing another game folder, or opening a map of another install, now asks before unsaved quests, world map, encounters, recipes or item edits are lost.
+- **Autosave** also keeps random encounters, text lines and the item you edit.
+- **Letters the game does not have**: curly quotes, long dashes and letters such as œ are saved as plain ones and you are told. A letter with no plain form is refused, not changed without a word.
+
 ## What's new in 0.7
 
 **New**
@@ -251,7 +258,7 @@ The file uses the original `{id}{sound}{text}` format with CRLF line ends. Comme
 2. Click **Test in Game**. The editor writes the map to `<game>\data\maps\<NAME>.MAP` (and `.edg` with Hi-Res Patch), sets `StartingMap` in `[Misc]` of `<game>\ddraw.ini` (and the start map in `data\config\game#patch.cfg` when the engine has that file), and starts the program you chose in the **Check** tab.
 3. In the game main menu, choose **New Game**. sfall loads the test map instead of the first map.
 
-The first test keeps the original `ddraw.ini` as `ddraw.ini.ofeditor.bak`, and keeps a backup of any game map or `.edg` file it replaces. To undo the test, click **Restore game files (undo Test in Game)** in the Check tab. This puts back the original `StartingMap` line (later `ddraw.ini` changes stay), puts back replaced map files and deletes added ones. This test needs sfall (a `ddraw.ini` file with `[Misc]`) and a Fallout 2 map (version 20). It does not work with the Fallout 1 engine; the editor shows a message instead of starting the game.
+The first test keeps the original `ddraw.ini` as `ddraw.ini.ofeditor.bak`, and keeps a backup of any game map or `.edg` file it replaces. To undo the test, click **Restore game files (undo Test in Game)** in the Check tab. This puts back the original `StartingMap` line (later `ddraw.ini` changes stay), puts back replaced map files and deletes added ones. For Fallout 2 this test needs sfall (a `ddraw.ini` file with `[Misc]`) and a Fallout 2 map (version 20). With Fallout 1 the map takes the place of the first map, `V13ENT.MAP`, and **Restore game files** puts the old one back.
 
 ## Validation and tests
 

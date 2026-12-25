@@ -124,11 +124,11 @@ namespace OFFalloutEditor
 
         private void OpenFolderDialog()
         {
-            StartPicker(PickerMode.GameFolder, "Choose Fallout game folder (contains master.dat)", gameFolder, "", folder =>
+            StartPicker(PickerMode.GameFolder, "Choose Fallout game folder (contains master.dat)", gameFolder, "", folder => WhenGameEditsMayGo(() =>
             {
                 TryLoadGameFolder(folder, true);
                 if (recoveryFailed && !dirty && moduleEdit == null) RecoverUnsavedMap(RecoveryDir);
-            });
+            }));
         }
 
         private void OpenGameMaps()

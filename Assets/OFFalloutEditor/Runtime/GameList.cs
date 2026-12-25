@@ -64,7 +64,6 @@ namespace OFFalloutEditor
             DialogueDocument doc = DialogueDocument.Read(Path.GetFileName(relative), before);
             foreach (var t in texts)
             {
-                if (t.Value.Any(c => c > 255)) throw new InvalidOperationException("The game cannot show some letters of \"" + t.Value + "\".");
                 List<DialogueEntry> old = doc.Entries.Where(e => e.Id == t.Key).ToList();
                 foreach (DialogueEntry e in old) e.Text = t.Value;
                 if (old.Count == 0) doc.Entries.Add(new DialogueEntry { Id = t.Key, Text = t.Value });

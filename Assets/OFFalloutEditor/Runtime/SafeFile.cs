@@ -75,9 +75,10 @@ namespace OFFalloutEditor
             return new FileInfo(a).Length == new FileInfo(b).Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
         }
 
+        /// <summary>For the game's lists and settings. A letter they cannot hold becomes a plain one, or is refused.</summary>
         public static void WriteText(string path, string text, bool keepBackup)
         {
-            Write(path, Encoding.GetEncoding(28591).GetBytes(text), keepBackup);
+            Write(path, Encoding.GetEncoding(28591).GetBytes(GameText.Latin(text)), keepBackup);
         }
     }
 }

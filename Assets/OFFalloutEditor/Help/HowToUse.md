@@ -93,7 +93,7 @@ The buttons have short names. The full name of the tool, what it does and its se
 - The **cave planner** and the **world map editor** have their own undo, with the same keys. A cave module you are editing has its own steps too; your map's steps come back when you close it.
 - The top bar says **unsaved** when the map has changes.
 - If Unity stops or closes with unsaved changes, the editor keeps a copy and opens it again next time. If that copy cannot be opened, for example because the game folder moved, it stays on disk and the editor says where. Choose the game folder again and the editor retries.
-- **New**, **Open** and **Reload** ask first when a dialogue, the text lines, the quests or the world map have unsaved changes. Save those before you close: only the maps are kept for the next start, and the editor keeps each open tab that has unsaved changes.
+- **New**, **Open** and **Reload** ask first when a dialogue, the text lines, the quests or the world map have unsaved changes. Another game folder, or a map of another install, asks first too. Save those before you close: only the maps are kept for the next start, and the editor keeps each open tab that has unsaved changes.
 
 ## Map tabs {maptabs}
 Several maps can be open at once. They show as tabs in the row under **Hide** and **Show**, on the map bar.

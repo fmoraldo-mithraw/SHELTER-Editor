@@ -87,6 +87,7 @@ namespace OFFalloutEditor
                     Check(ok, "Follower: the script compiles" + (ok ? "" : ": " + said));
                     if (ok) TestFollowerScript(File.ReadAllBytes(Path.Combine(dir, "TSTFOLL.int")), DialogueFiles(one), one == quiet ? "with silence" : "new dialogue", "Greeting");
                 }
+                if (!HasGame(root, "Followers in the game's dialogues")) return;
                 using (GameFileSystem fs = GameFileSystem.Open(root)) TestFollowerPatch(fs, sslc, dir);
                 TestFollowerList(root, dir);
             }

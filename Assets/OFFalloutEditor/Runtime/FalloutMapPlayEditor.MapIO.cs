@@ -51,11 +51,16 @@ namespace OFFalloutEditor
 
         private void TryLoadMapFile(string path)
         {
+            // A map from another game install (a mod such as FOC) loads with that install's game data.
+            string root = GameFileSystem.FindGameRootOf(path);
+            if (root == null || GameFileSystem.SameFolder(root, gameFolder)) { ReadMapFile(path); return; }
+            WhenGameEditsMayGo(() => { TryLoadGameFolder(root, false); ReadMapFile(path); });
+        }
+
+        private void ReadMapFile(string path)
+        {
             try
             {
-                // A map from another game install (a mod such as FOC) loads with that install's game data.
-                string root = GameFileSystem.FindGameRootOf(path);
-                if (root != null && !GameFileSystem.SameFolder(root, gameFolder)) TryLoadGameFolder(root, false);
                 byte[] data = File.ReadAllBytes(path);
                 if (GameFileSystem.IsGzip(data)) data = GameFileSystem.DecompressGzip(data);
                 LoadMapData(data, path);

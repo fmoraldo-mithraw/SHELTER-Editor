@@ -39,7 +39,7 @@ namespace OFFalloutEditor
                 if (now.Name.Trim().Length == 0) list.Add("Give it a name.");
                 if (now.Name.Length > ProtoWriter.LongestName) list.Add("The name is too long: " + now.Name.Length + " letters. The game has room for " + ProtoWriter.LongestName + ".");
                 if (now.Description.Length > ProtoWriter.LongestDescription) list.Add("The description is too long: " + now.Description.Length + " letters. The game has room for " + ProtoWriter.LongestDescription + ".");
-                foreach (char c in (now.Name + now.Description).Where(c => c > 255).Distinct().Take(5)) list.Add("The game has no letter " + c + ".");
+                if (GameText.Missing(now.Name + now.Description) is string no && no.Length > 0) list.Add(GameText.NoLetter(no, "name or description"));
             }
             foreach (ProtoField f in now.Fields)
             {

@@ -61,7 +61,8 @@ namespace OFFalloutEditor
             for (int i = 0; i < Says.Length; i++)
             {
                 if (Split(Says[i]).Count > LinesEach) list.Add("There is room for " + LinesEach + " lines for each moment.");
-                if (Says[i].Any(c => c == '{' || c == '}' || c > 255)) list.Add("The lines cannot have { or }, or letters the game does not know.");
+                if (Says[i].Any(c => c == '{' || c == '}')) list.Add("The lines cannot have { or }.");
+                if (GameText.Missing(Says[i]) is string no && no.Length > 0) list.Add(GameText.NoLetter(no, "lines of a fight"));
             }
             return list.Distinct().ToList();
         }
