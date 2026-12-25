@@ -56,6 +56,7 @@ namespace OFFalloutEditor
             canvas.ShowWallBlockers = ShowToggle(canvas.ShowWallBlockers, "Wall blockers", false);
             canvas.ShowExitGrids = ShowToggle(canvas.ShowExitGrids, "Exit grids", false);
             canvas.ShowLights = ShowToggle(canvas.ShowLights, "Lights", false);
+            showAreas = ShowToggle(showAreas, "Script areas", false);
             SetIdle(ShowToggle(canvas.ShowIdle, "Idle", false));
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
@@ -182,6 +183,7 @@ namespace OFFalloutEditor
             DrawModuleFrame(canvasRect);
             DrawRuinGhost(canvasRect);
             DrawBlockerMarks(canvasRect);
+            DrawAreas(canvasRect);
             DrawDayMarks(canvasRect);
             DrawGroup(canvasRect);
             DrawIssueMark(canvasRect);

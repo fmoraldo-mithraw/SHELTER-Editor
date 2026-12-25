@@ -96,6 +96,7 @@ namespace OFFalloutEditor
                 case "Scroll blockers": count = objects.Count(o => o.Pid == 0x0500000C); break;
                 case "Wall blockers": count = protos == null ? 0 : objects.Count(o => BuildingTemplate.IsBlocker(protos, o.Pid)); break;
                 case "Exit grids": count = objects.Count(o => PidUtil.IsExitGrid(o.Pid)); break;
+                case "Script areas": count = ScriptAreas.On(map, activeElevation).Count(); break;
                 case "Lights": count = objects.Count(o => o.LightDistance > 0); break;
                 default: return label + " shown" + (canvas.Zoom < 0.3f ? " (zoom in to see it)." : ".");
             }

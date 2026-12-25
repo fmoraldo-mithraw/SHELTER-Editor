@@ -39,6 +39,8 @@ namespace OFFalloutEditor
                 case TermRef.Local: value = RefEditor(CondKind.LocalVar, value, key); break;
                 case TermRef.Critter: value = CritterEditor(value, key); break;
                 case TermRef.Map: Number("Map number", ref value); break;
+                case TermRef.Damage: value = Pick(key + "damage", value, DialogueTerms.Damages, 0); break;
+                case TermRef.Placed: break;
                 case TermRef.Area when gameNames != null && gameNames.Areas.Count > 0:
                 {
                     if (!gameNames.Areas.ContainsKey(value)) gameNames.Areas[value] = "Place " + value;
@@ -109,9 +111,12 @@ namespace OFFalloutEditor
         {
             if (DialogueTerms.Actions.TryGetValue(a.Kind, out DialogueTerm t))
             {
-                DrawAbout(t.Ref, ref a.Ref, k);
+                if (t.Ref == TermRef.Placed) DrawPlaced(a);
+                if (a.Kind == ActionKind.Explosion) Number("Damage, most", ref a.Ref); else DrawAbout(t.Ref, ref a.Ref, k);
                 DrawExtra(t, ref a.Extra, k);
                 if (t.Value != null) Number(t.Value, ref a.Value);
+                if (t.Value == DialogueTerms.HexValue && t.Ref != TermRef.Placed)
+                    HexButton("Which hex?", a.Value, a.Extra, (hex, level) => { a.Value = hex; a.Extra = level; graphDirty = designerOpen || graphDirty; });
                 if (a.Kind == ActionKind.PlaySound) Words(k + "sound", ref a.Text);
                 if (a.Kind == ActionKind.SharedValue) DrawVariableName(ref a.Text, k);
                 return true;

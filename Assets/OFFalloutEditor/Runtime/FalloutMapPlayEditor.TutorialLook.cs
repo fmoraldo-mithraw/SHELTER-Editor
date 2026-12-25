@@ -61,6 +61,10 @@ namespace OFFalloutEditor
                 case "people": return CountObjects(o => o.ObjectType == ObjectType.Critter);
                 case "doors": return protos == null ? 0 : CountObjects(o => BuildingTemplate.IsDoor(protos, o.Pid));
                 case "exits": return CountObjects(o => PidUtil.IsExitGrid(o.Pid));
+                case "areas": return map == null ? 0 : ScriptAreas.On(map, activeElevation).Count();
+                case "areasgiven": return map == null ? 0 : ScriptAreas.On(map, activeElevation).Count(z => z.Index >= 0);
+                case "arearules": return OneIf(usesOpen && uses != null && uses.Home == ScriptHome.Area);
+                case "maprules": return OneIf(usesOpen && uses != null && uses.Home == ScriptHome.Map);
                 case "ladders": return CountObjects(IsWayObject);
                 case "carried": return map == null ? 0 : map.Objects[activeElevation].Sum(o => o.Inventory.Sum(i => i.Quantity));
                 case "contents": return contentsSeen;

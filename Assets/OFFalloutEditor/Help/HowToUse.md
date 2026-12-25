@@ -643,6 +643,40 @@ The game keeps this in its own list of maps, the file `data\maps.txt`, and not i
 
 For music of your own, put an `.acm` file in the game's `sound\music` folder, with a name of 8 letters or less. **(no file)** beside a name means the game cannot find that music.
 
+## Script areas {scriptareas}
+An area of hexes where something happens when somebody walks in: a trap, a voice, an ambush, a door that opens. Nobody sees it in the game.
+1. Pick **Script area** in the **Build** tab.
+2. Drag from the middle outwards. A click makes an area of 3 hexes to every side.
+3. Click **What happens here...** and write the rules: when, on what conditions, and what happens.
+4. Click **Put it in the game**, then go back and save the map. The first time, choose sfall's **sslc.exe** on the left.
+
+**A trap the player can see in time**
+1. Under **Roll** choose **Needs a skill roll** and Traps.
+2. "You see a wire and step over it." is what the player reads when it works. Add some experience under **Also**.
+3. "Click." is what they read when it fails. Under it, **Add result**: **Explosion**. **Pick the hex on the map...** sets the place.
+
+- Every rule that passes happens, from the top down. **Only after** makes one wait for another.
+- **Only the first time** is on at first. Without it, say how many minutes must pass; with 0 it happens at every step inside.
+- **Anyone walks in** also counts people and animals of the map.
+- **An enemy appears and attacks** and **A critter appears** make a new critter. **Open an object** and the like need the object: select it on the map first, then click **Take ...**.
+- Click an area to pick it, drag its middle to move it. **Show: Script areas** shows them with every tool.
+- An area without a script is an error in the **Check** tab.
+- An area of the game keeps what its script does: yours is added after it.
+- Fallout 1: draw the area and type the line of a script the game has.
+
+## What happens on a map {mapscript}
+A map has a script of its own. It can greet the player, start something after a while, and make the night dark.
+1. In the **Map** tab click **What happens on this map...**.
+2. **When**: **The player arrives**, **A while after the player arrives**, **About every minute** or **The player leaves**.
+3. Under **Light** choose **Follows the time of day** for a map outdoors, or **Always the same** for a cellar.
+4. Click **Put it in the game**, then save the map.
+
+- Without a script that sets the light, a map is always bright, also at midnight.
+- To send the player to another map, use **A while after the player arrives**: while a map is still opening, the game cannot leave it.
+- Loading a saved game does not count as arriving.
+- The script remembers what has happened in variables at the end of the map's list (**Variables** tab).
+- A map that has a script keeps it: tick **Keep what its script does**. The old one comes first, then your rules.
+
 ## Scripts and variables {scripts}
 - **Map script index** (Map tab) is the map's own script, by its line in `scripts.lst`. 0 means none.
 - Select an object to give it a script (**Objects** tab, **Script**).

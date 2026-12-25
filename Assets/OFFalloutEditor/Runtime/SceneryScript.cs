@@ -32,11 +32,18 @@ namespace OFFalloutEditor
         public int Frame = 1;
         public PlayerGoes Goes;
         public int Hex = -1, Level, Map = -1;
+        /// <summary>For an area or a map: when it happens. Seconds count for "a while after".</summary>
+        public RuleStart Start;
+        public int Seconds = 30;
+        /// <summary>For an area or a map, when it can happen again: how many minutes later, at the earliest.</summary>
+        public int Pause = 1;
+        /// <summary>For an area or a map: what happens when the roll fails.</summary>
+        public List<DialogueAction> Fails = new List<DialogueAction>();
 
         public bool BySkill { get { return Skill >= 0; } }
         public bool ByHand { get { return Skill < 0 && Pid == 0; } }
         public bool ByItem { get { return Skill < 0 && Pid != 0; } }
-        public bool DoesNothing { get { return Says.Trim().Length == 0 && Results.Count == 0 && Change == ObjectChange.Nothing && Goes == PlayerGoes.Nowhere; } }
+        public bool DoesNothing { get { return Says.Trim().Length == 0 && Results.Count == 0 && Fails.Count == 0 && Change == ObjectChange.Nothing && Goes == PlayerGoes.Nowhere; } }
     }
 
     /// <summary>
@@ -58,6 +65,11 @@ namespace OFFalloutEditor
         public string BaseName = "";
         /// <summary>For a critter: its day. Then there are no rules.</summary>
         public CritterDay Day = new CritterDay();
+        public ScriptHome Home;
+        /// <summary>For a map: the first of the map's variables it remembers things in, and how many it has. -1: none yet.</summary>
+        public int Memory = -1, MemorySlots;
+        public MapLight Light;
+        public int LightLevel = 100;
         [NonSerialized] internal byte[] BaseCode;
         [NonSerialized] internal ScriptCode Base;
         [NonSerialized] private int baseLocals;
@@ -69,7 +81,8 @@ namespace OFFalloutEditor
         {
             ActionKind.GiveItem, ActionKind.TakeItem, ActionKind.Caps, ActionKind.GiveXp, ActionKind.Karma, ActionKind.SetQuest, ActionKind.SetGlobal, ActionKind.AddGlobal, ActionKind.GlobalFlagOn, ActionKind.GlobalFlagOff,
             ActionKind.SetMapVar, ActionKind.AddMapVar, ActionKind.Message, ActionKind.PlaySound, ActionKind.FadeOut, ActionKind.FadeIn, ActionKind.PassTime, ActionKind.Heal, ActionKind.Poison, ActionKind.CurePoison,
-            ActionKind.RadiationUp, ActionKind.RadiationDown, ActionKind.TrainSkill, ActionKind.GivePerk, ActionKind.MarkArea, ActionKind.WorldMap, ActionKind.SharedValue, ActionKind.RunScript
+            ActionKind.RadiationUp, ActionKind.RadiationDown, ActionKind.TrainSkill, ActionKind.GivePerk, ActionKind.MarkArea, ActionKind.WorldMap, ActionKind.HurtPlayer, ActionKind.Explosion, ActionKind.CritterAppears, ActionKind.EnemyAppears, ActionKind.ItemAppears,
+            ActionKind.ObjectOpens, ActionKind.ObjectUnlocks, ActionKind.ObjectLocks, ActionKind.ObjectGone, ActionKind.SharedValue, ActionKind.RunScript
         };
 
         public static SceneryScript Create(string title, string name) { var s = new SceneryScript { Title = title, Name = name }; s.AddRule(); return s; }
@@ -99,7 +112,7 @@ namespace OFFalloutEditor
         {
             var g = new DialogueGraph { ScriptName = Name, NpcName = Title, ScriptIndex = ScriptIndex, RefuseText = Look, Uses = this, GameLocals = baseLocals };
             foreach (SceneryRule r in Rules)
-                g.Nodes.Add(new DialogueNode { Id = r.Id, Title = "Rule " + (Rules.IndexOf(r) + 1), NpcText = r.Says, OnEnter = r.Results, Lines = { new DialogueLine { Text = r.FailSays, Conditions = r.When } } });
+                g.Nodes.Add(new DialogueNode { Id = r.Id, Title = "Rule " + (Rules.IndexOf(r) + 1), NpcText = r.Says, OnEnter = r.Results, Later = r.Fails, Lines = { new DialogueLine { Text = r.FailSays, Conditions = r.When } } });
             if (Day.On && Day.Guards)
             {
                 g.Nodes.Add(new DialogueNode { Id = CritterDay.WarnNode, Title = "Guard", NpcText = Day.WarnSays, Lines = { new DialogueLine { Conditions = Day.MayPass } } });
@@ -113,12 +126,13 @@ namespace OFFalloutEditor
             var list = new List<string>();
             if (!DialogueDocument.IsValidName(Name + ".MSG", out string bad)) list.Add("Script name: " + bad);
             if (Day.On) list.AddRange(Day.Problems());
-            else if (Rules.Count == 0) list.Add("There is no rule: nothing would happen.");
+            else if (Rules.Count == 0 && Light == MapLight.Leave) list.Add("There is no rule: nothing would happen.");
             for (int i = 0; i < Rules.Count; i++)
             {
                 SceneryRule r = Rules[i];
                 string at = "Rule " + (i + 1) + ": ";
-                if (r.ByItem && r.Pid < 0) list.Add(at + "choose the item.");
+                if (Home != ScriptHome.Object) list.AddRange(PlaceRules.Problems(this, r).Select(p => at + p));
+                else if (r.ByItem && r.Pid < 0) list.Add(at + "choose the item.");
                 if (r.DoesNothing) list.Add(at + "nothing happens. Write a message or add a result.");
                 if (r.After == r.Id) list.Add(at + "it cannot wait for itself.");
                 else if (r.After != 0 && Find(r.After) == null) list.Add(at + "the rule it waits for is gone.");
@@ -182,6 +196,9 @@ namespace OFFalloutEditor
             int at = DialogueSetup.LineOf(lines, BaseName);
             baseLocals = Math.Max(at < 0 ? 0 : DialogueSetup.LocalsOf(lines[at]), DialogueScript.HighestLocal(new ScriptText().All(Base)) + 1);
         }
+
+        /// <summary>How many local variables it needs for itself.</summary>
+        public int LocalSlots { get { return Home == ScriptHome.Map ? 0 : PlaceRules.Slots(this); } }
 
         /// <summary>Compiles the script and puts it in the game. A new one gets its line in the script list.</summary>
         public string Export(GameFileSystem fs, string compilerPath, out bool compiled)

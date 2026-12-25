@@ -40,6 +40,7 @@ namespace OFFalloutEditor
             if (scriptIndex != map.ScriptIndex) { map.ScriptIndex = scriptIndex; MarkDirtyAs("Map setting"); }
             if (protos != null && map.ScriptIndex > 0 && protos.ScriptName(map.ScriptIndex - 1) != null)
                 Mini("Map script: " + protos.ScriptName(map.ScriptIndex - 1) + ".int");
+            DrawMapScriptButton();
             int mapIndex = IntField("Map index (maps.txt)", map.MapIndex);
             if (mapIndex != map.MapIndex) { map.MapIndex = mapIndex; MarkDirtyAs("Map setting"); }
             int darkness = IntField("Darkness", map.Darkness);

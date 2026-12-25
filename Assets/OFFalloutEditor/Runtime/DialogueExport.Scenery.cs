@@ -9,6 +9,7 @@ namespace OFFalloutEditor
     {
         private static string WriteScenery(DialogueGraph g)
         {
+            if (g.Uses.Home != ScriptHome.Object) return WritePlace(g);
             var sb = new StringBuilder();
             var t = new DialogueTexts(g);
             SceneryScript s = g.Uses;
@@ -47,6 +48,7 @@ namespace OFFalloutEditor
         /// <summary>The procedures of the game that the rules need.</summary>
         private static IEnumerable<string> SceneryProcedures(SceneryScript s)
         {
+            if (s.Home != ScriptHome.Object) { foreach (string p in PlaceRules.Procedures(s)) yield return p; yield break; }
             if (s.Rules.Any(r => r.ByItem)) yield return "use_obj_on_p_proc";
             if (s.Rules.Any(r => r.ByHand)) yield return "use_p_proc";
             if (s.Rules.Any(r => r.BySkill)) yield return "use_skill_on_p_proc";
@@ -103,14 +105,22 @@ namespace OFFalloutEditor
             DialogueNode n = g.Find(r.Id);
             string pad = r.Check == CheckKind.None ? "   " : "      ";
             void Line(string s) { sb.Append(pad).Append(s).Append("\r\n"); }
+            bool place = g.Uses.Home != ScriptHome.Object;
             sb.Append("\r\nprocedure Rule").Append(r.Id).Append(" begin\r\n");
+            // In an area the roll is made once: walking on must not give another try.
+            if (place)
+            {
+                sb.Append("   ").Append(Remember(g, 0, "(" + Remembered(g, 0) + " bwor " + Flag(r.Id) + ")")).Append("\r\n");
+                int pause = PlaceRules.Pausing(g.Uses).IndexOf(r);
+                if (pause >= 0) sb.Append("   ").Append(Remember(g, pause + 1, "game_time")).Append("\r\n");
+            }
             if (r.Check != CheckKind.None)
                 sb.Append("   if (is_success(").Append(r.Check == CheckKind.SkillRoll ? "roll_vs_skill" : "do_check").Append("(dude_obj, " + r.CheckRef + ", " + Num(r.CheckMod) + "))) then begin\r\n");
-            Line("set_local_var(" + g.DoneVar + ", (local_var(" + g.DoneVar + ") bwor " + Flag(r.Id) + "));");
-            if (r.ByItem && r.UsedUp) { Line("rm_obj_from_inven(dude_obj, used_item);"); Line("destroy_object(used_item);"); }
+            if (!place) Line("set_local_var(" + g.DoneVar + ", (local_var(" + g.DoneVar + ") bwor " + Flag(r.Id) + "));");
+            if (!place && r.ByItem && r.UsedUp) { Line("rm_obj_from_inven(dude_obj, used_item);"); Line("destroy_object(used_item);"); }
             if (r.Says.Trim().Length > 0) Line("display_msg(" + Shown(t, n) + ");");
             foreach (DialogueAction a in r.Results) Action(g, sb, t, pad, a);
-            switch (r.Change)
+            switch (place ? ObjectChange.Nothing : r.Change)
             {
                 case ObjectChange.Picture: Line("anim(self_obj, 1010, " + r.Frame + ");"); break;
                 case ObjectChange.Locks: Line("obj_close(self_obj);"); Line("obj_lock(self_obj);"); break;
@@ -118,15 +128,18 @@ namespace OFFalloutEditor
                 case ObjectChange.Opens: Line("obj_open(self_obj);"); break;
                 case ObjectChange.UnlocksAndOpens: Line("obj_unlock(self_obj);"); Line("obj_open(self_obj);"); break;
             }
-            if (r.Goes == PlayerGoes.Hex) Line("move_to(dude_obj, " + r.Hex + ", " + r.Level + ");");
+            // While a map opens, the player is put on their place after this: the game has a command of its own for it.
+            if (r.Goes == PlayerGoes.Hex && r.Start == RuleStart.Enters) Line("override_map_start(" + r.Hex % MapConstants.HexWidth + ", " + r.Hex / MapConstants.HexWidth + ", " + r.Level + ", 0);");
+            else if (r.Goes == PlayerGoes.Hex) Line("move_to(dude_obj, " + r.Hex + ", " + r.Level + ");");
             // The other map opens once the script is done, at its start.
             if (r.Goes == PlayerGoes.Map) Line("load_map(" + r.Map + ", 0);");
             // This one ends the script, so it comes last.
-            if (r.Change == ObjectChange.Vanishes) Line("destroy_object(self_obj);");
+            if (!place && r.Change == ObjectChange.Vanishes) Line("destroy_object(self_obj);");
             if (r.Check != CheckKind.None)
             {
                 sb.Append("   end else begin\r\n");
                 if (r.FailSays.Trim().Length > 0) Line("display_msg(" + Shown(t, n.Lines[0]) + ");");
+                if (place) foreach (DialogueAction a in r.Fails) Action(g, sb, t, pad, a);
                 sb.Append("   end\r\n");
             }
             sb.Append("end\r\n");

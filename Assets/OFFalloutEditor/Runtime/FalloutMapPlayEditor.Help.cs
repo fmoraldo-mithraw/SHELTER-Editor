@@ -64,7 +64,7 @@ namespace OFFalloutEditor
             if (introOpen) return "start";
             if (modsOpen) return "mods";
             if (fixboyOpen) return "fixboy";
-            if (usesOpen && map != null) return "useitem";
+            if (usesOpen && map != null) return uses.Home == ScriptHome.Object ? "useitem" : uses.Home == ScriptHome.Map ? "mapscript" : "scriptareas";
             if (dayOpen) return "critterday";
             if (modExportOpen) return modMoveTo != null ? "modmove" : "modexport";
             if (modCheckOpen) return "modcheck";
@@ -100,6 +100,7 @@ namespace OFFalloutEditor
                 case ToolMode.Road: return "road";
                 case ToolMode.Blocker: return "blockers";
                 case ToolMode.ExitGrid: return "exits";
+                case ToolMode.Zone: return "scriptareas";
                 case ToolMode.Street: return "street";
                 case ToolMode.Ruin: return "ruin";
                 case ToolMode.Cave: return "cavebrush";

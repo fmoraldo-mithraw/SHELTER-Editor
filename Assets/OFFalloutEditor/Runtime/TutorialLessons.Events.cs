@@ -1,0 +1,39 @@
+namespace OFFalloutEditor
+{
+    /// <summary>The lesson about things that happen by themselves: script areas and the map's own script.</summary>
+    public static partial class TutorialLessons
+    {
+        private static TutorialLesson[] Events()
+        {
+            return new[]
+            {
+                new TutorialLesson("events", "Traps and events", "Something happens when the player walks in, arrives or leaves.", "scriptareas", Folder(), Practice(),
+                    new TutorialStep("Draw a script area", "The game runs a script when somebody walks into it. Nobody sees it in the game. This lesson needs Fallout 2.", "tool:Zone", "areas", StepRule.Up).Do(
+                        "Click *Show me*. It picks the tool *Script area* in the *Build* tab.",
+                        "Drag from the middle outwards. The bright hexes show how far it reaches.",
+                        "Let go. The area stands in the list on the left, and it has no script yet."),
+                    new TutorialStep("Say what happens in it", "You write no script. You choose what happens, and when.", "tool:Zone", "arearules", StepRule.On).Do(
+                        "Closed it? *Show me* picks the tool again. Click the area to pick it.",
+                        "In the panel on the left, click *What happens here...*."),
+                    new TutorialStep("Write the first rule", "A line for the player and a result make a small event.", "").Do(
+                        "At *The player reads*, type something, such as: You hear a click.",
+                        "Under *Also*, click *Add result* and choose *Explosion* or *An enemy appears and attacks*.",
+                        "Click *Pick the hex on the map...*, click a hex, then click *Done*. Then click *Next*."),
+                    new TutorialStep("Give it a chance", "A roll lets a careful player see the trap in time.", "").Do(
+                        "Under *Roll*, choose *Needs a skill roll*, then the skill Traps.",
+                        "Write what the player reads when it fails, and move the bad results there with *Add result*. Then click *Next*."),
+                    new TutorialStep("Put it in the game", "The editor writes the script, compiles it and gives it to the area.", "", "areasgiven", StepRule.Up).Do(
+                        "The first time, click *Find sslc.exe...* on the left and choose sfall's script compiler.",
+                        "Click *Put it in the game* at the top, then *OK*.",
+                        "Click *< Back* and save the map, so that it keeps the script."),
+                    new TutorialStep("Open the script of the map", "A map can also do something when the player arrives, after a while, or on the way out.", "maptab", "maprules", StepRule.On).Do(
+                        "Click *Show me*. The *Map* tab opens.",
+                        "Click *What happens on this map...*. It works like the rules of an area."),
+                    new TutorialStep("Let it get dark at night", "Without a script that sets the light, a map is bright at midnight too.", "").Do(
+                        "On the left, under *Light*, choose *Follows the time of day*.",
+                        "*Put it in the game* writes the script. Or click *< Back* to leave it.",
+                        "Then click *Next*.")),
+            };
+        }
+    }
+}

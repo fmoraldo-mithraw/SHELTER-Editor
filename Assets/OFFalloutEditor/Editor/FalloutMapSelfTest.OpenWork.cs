@@ -21,6 +21,7 @@ namespace OFFalloutEditor
         private static string TinyGame(string dir, params string[] namesAndText)
         {
             WriteTestText(Path.Combine(dir, "Master.dat", "ART", "x.txt"), "A");
+            WriteTestText(Path.Combine(dir, "data", "scripts", "x.txt"), "A");
             WriteTestText(Path.Combine(dir, "Master.dat", "data", "maps.txt"), "");
             for (int i = 0; i + 1 < namesAndText.Length; i += 2)
                 WriteTestText(Path.Combine(dir, "Master.dat", namesAndText[i].Replace('/', Path.DirectorySeparatorChar)), namesAndText[i + 1]);

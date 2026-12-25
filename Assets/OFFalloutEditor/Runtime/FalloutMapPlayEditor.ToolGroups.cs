@@ -16,7 +16,7 @@ namespace OFFalloutEditor
         {
             (BasicsGroup, new[] { ToolMode.Select, ToolMode.Area, ToolMode.Object, ToolMode.Delete }),
             (BuildGroup, new[] { ToolMode.Floor, ToolMode.Building, ToolMode.WallLine, ToolMode.Door, ToolMode.Window, ToolMode.Cave }),
-            (StartGroup, new[] { ToolMode.Entrance, ToolMode.ExitGrid })
+            (StartGroup, new[] { ToolMode.Entrance, ToolMode.ExitGrid, ToolMode.Zone })
         };
 
         private static readonly (string, ToolMode[])[] MoreToolGroups =

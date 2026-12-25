@@ -16,6 +16,10 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 
 ## Coming in the next version
 
+**New**
+- **Script areas**: draw an area on the map and say what happens when somebody walks in: a trap with a roll, an ambush, a voice, a door that opens. The editor writes the script.
+- **What happens on this map...**: the same for the whole map: when the player arrives, a while later, every minute, or on the way out. It also lets the map get dark at night.
+
 **Improved and fixed**
 - **Unsaved work is safer**: choosing another game folder, or opening a map of another install, now asks before unsaved quests, world map, encounters, recipes or item edits are lost.
 - **Autosave** also keeps random encounters, text lines and the item you edit.
@@ -52,7 +56,7 @@ Everything the editor does is in the full list under **Features** below.
 
 ## Features
 
-A number at the end of a line, such as (5.2), is the update that added the feature: 5.2 is version 0.5.2, 6.0 is version 0.6, 6.1 is version 0.6.1, 6.2 is version 0.6.2, 6.3 is version 0.6.3, 6.4 is version 0.6.4, 6.6 is version 0.6.6, 6.7 is version 0.6.7, and 7.0 is version 0.7. What was fixed or improved in each update is in the notes of its [release](https://github.com/AlfPacinos/SHELTER-Editor/releases).
+A number at the end of a line, such as (5.2), is the update that added the feature: 5.2 is version 0.5.2, 6.0 is version 0.6, 6.1 is version 0.6.1, 6.2 is version 0.6.2, 6.3 is version 0.6.3, 6.4 is version 0.6.4, 6.6 is version 0.6.6, 6.7 is version 0.6.7, and 7.0 is version 0.7. (next) is not released yet. What was fixed or improved in each update is in the notes of its [release](https://github.com/AlfPacinos/SHELTER-Editor/releases).
 
 ### The program
 - **Windows program or Unity project**: run `SHELTER.exe`, or open the project in Unity 6 and press **Play** in any scene. Both give the same full-screen editor.
@@ -144,6 +148,8 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Player start and exits**: choose where the player arrives, and draw exit grids that lead to another map or to the world map.
 - **Use items on scenery**: select an object on the map and click **Use an item on it...**. Pick the item, or bare hands, and say what happens: the player reads a message, the item is used up, the object shows another picture, opens, is unlocked or is gone, the player climbs to another place or map, and any reward or quest step you like. Add conditions or a skill roll, let it work only once, or only after something else was done, such as climbing down a well once a rope is tied to it. The editor writes the script, compiles it and gives it to the object, and you can open it again to change it. (6.6)
 - **Skills on scenery**: the player can also use a skill on an object, such as Repair on a generator or Lockpick on a gate, with the same choice of what happens. An object that has a script already can keep it, with your uses added in front. (6.6)
+- **Script areas**: drag an area on the map, and something happens when the player or anyone walks in. Choose what: a message, an explosion, an enemy that appears and attacks, a door that opens, damage, experience and all the other results. Add conditions, a roll with another outcome when it fails, or a pause before it can happen again. The editor writes, compiles and places the script. (next)
+- **What happens on a map**: rules for the moment the player arrives, some time later, every minute, and when they leave. The map can follow the time of day, so that nights are dark. A map that has a script keeps it. (next)
 - **Connect by clicking**: select a ladder, stairs or an exit grid and click **Pick on the map...**. Choose the map, click the hex where the player arrives and turn the arrow. On the same map the editor can also make the way back: it puts the matching ladder, stairs or exit grids at the other end and links them. (6.2)
 - **Map music**: choose the music of the map from a list. The editor also adds a new map to the game's list of maps, which it needs for this (Fallout 2). (6.1)
 - **Map settings**: the map's script, its variables, how dark it is, and where the view stops with the Hi-Res Patch.

@@ -33,7 +33,7 @@ namespace OFFalloutEditor
                     .Copy("item.txt", () => Utf8("Number " + (protoInfo == null ? "?" : (protoInfo.Pid & 0xFFFFFF).ToString()) + (protoDraft.Type == (int)ObjectType.Item ? ", item" : ", scenery")
                         + "\r\nName: " + protoDraft.Name + "\r\nDescription: " + protoDraft.Description + "\r\n")),
                 new OpenWork("the Fix-Boy recipes", () => fixDirty && fixBook != null, true).Copy("fixboy.txt", () => fixBook.Write()),
-                new OpenWork(() => uses.Day.On ? "the day of " + uses.Title : "what items do on " + uses.Title, () => usesDirty && uses != null, true)
+                new OpenWork(() => (uses.Day.On ? "the day of " : uses.Home == ScriptHome.Object ? "what items do on " : "what happens in ") + uses.Title, () => usesDirty && uses != null, true)
                     .Copy("uses.json", () => Utf8(JsonUtility.ToJson(uses))),
                 new OpenWork("the text lines", TextLinesUnsaved)
                     .Copy("text_lines.msg", () => Utf8("# " + dialogueDoc.Name + "\r\n").Concat(dialogueDoc.CopyBytes()).ToArray())

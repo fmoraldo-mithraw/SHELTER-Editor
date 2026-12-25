@@ -45,6 +45,7 @@ namespace OFFalloutEditor
             if (optionsOpen) { DrawOptions(); return; }
             if (whatsNewOpen) { DrawWhatsNew(); return; }
             if (f1WorldOpen) { DrawF1World(); return; }
+            if (linkPickOpen && hexTaken != null && map != null) { DrawLinkPick(); return; }
             if (designerOpen) { DrawDesigner(); return; }
             if (questEditorOpen) { DrawQuestEditor(); return; }
             if (worldMapOpen) { DrawWorldMapEditor(); return; }

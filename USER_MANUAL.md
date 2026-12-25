@@ -138,7 +138,7 @@ Canvas controls:
 
 **UI size** (**-** and **+**, right end of the line under the top bar) sets the size of all text, buttons and panels, from 100% to 160% (120% at first). The editor remembers it. A small window uses a smaller size so the bars fit. The map is drawn at the full resolution of the screen.
 
-Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
+Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**, **Script area**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
 
 ## 5. Map tab
 
@@ -146,6 +146,7 @@ Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place o
 - **Game format** — Fallout 1 (version 19) or Fallout 2 (version 20). Changing it converts ladder data words; check the map afterwards.
 - **Entering tile**, **Entering elevation**, **Entering rotation** — the player start point. The green marker on the canvas shows it.
 - **Map script index** — 1-based `scripts.lst` line of the map script. 0 means no map script.
+- **What happens on this map...** — rules for arriving, staying and leaving, and the light at night. The editor writes the script. See section 7, **What happens on a map**.
 - **Map index (maps.txt)** — map index in the game map list.
 - **Map music** (Fallout 2) — the music the game plays on this map. It is the `music=` line of the map's entry in the game's `data\maps.txt`, found by the map's file name. The editor changes only that line, in `data\data\maps.txt` in the game folder, and keeps `maps.txt.bak`, `maps.txt.bak.2` and so on (up to 5 copies). The list shows the `.acm` files in the two music folders of `fallout2.cfg` and the names the game's list uses; **(no file)** marks a name without a file. A map that is not in the list can be added at the end, with **Map index** set to its number.
 - **Darkness** — map darkness value.
@@ -229,6 +230,24 @@ Select a piece of scenery and click **Use an item on it...** in the Objects tab 
 Limits: on another map the player arrives at its start, because a script cannot choose the hex there. Bare hands only work on objects whose prototype has **Can be used** ticked; the screen tells you. When an object is gone, blockers you placed around it stay.
 
 **An object with a script of its own** can keep it: tick **Keep what its script does**. The object gets a copy of that script with your uses in front; what they do not handle goes on to the old code. A **skill** can be used as well as an item, such as Repair on a generator.
+
+### Script areas
+
+An area of hexes with a script (the game calls it a spatial script). The game runs it at every step somebody takes inside.
+
+- **Script area** in the **Build** tab (group **Start and exits**) draws one: drag from the middle outwards. Click one to pick it, drag its middle to move it. The panel under the tools lists the areas of the elevation and has **Middle hex**, **Hexes to every side** (0 to 50), **scripts.lst line** and **Delete area**. **Show: Script areas** on the map bar shows them with every tool.
+- **What happens here...** (Fallout 2) opens the rules. Each has **When** (**The player walks in** or **Anyone walks in**), **Only the first time** or the minutes until it can happen again, conditions, a roll, and results. Every rule that passes happens, from the top down. There is one try for a roll, and a failed one can have results of its own.
+- New results, also for dialogues and for uses of objects: **Hurt the player**, **Explosion**, **A critter appears**, **An enemy appears and attacks**, **An item appears**, **Open an object**, **Unlock an object**, **Lock an object** and **Remove an object**. **Pick the hex on the map...** sets a hex by clicking. For an object, select it on the map first and click **Take ...** in the row.
+- **Put it in the game** compiles the script, adds it to `scripts.lst` and gives it to the area. Then save the map. An area of the game that has a script can keep it (**Keep what its script does**): the old one comes first.
+- An area without a script is an error in the Check tab, because the game cannot run it.
+
+### What happens on a map
+
+**What happens on this map...** in the **Map** tab (Fallout 2) writes the script of the map, with the same rules. **When** is **The player arrives**, **A while after the player arrives** (1 to 3600 seconds), **About every minute** or **The player leaves**. Loading a saved game is no arrival.
+
+- **Light**: **Follows the time of day** gives the light of the game's outdoor maps: 100% from 7:00 to 18:00, 40% at night, and an hour of dawn and dusk. **Always the same** sets a percentage. A map without a script that sets the light is always bright.
+- The game gives a map script no local variables. It remembers in new variables at the end of the map's list. When the game has a `maps\<name>.gam` file for the map, they are added there too.
+- A map that has a script can keep it. The old one comes first, then your rules.
 
 ### A critter's day
 

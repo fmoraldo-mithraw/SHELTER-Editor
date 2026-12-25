@@ -68,6 +68,7 @@ namespace OFFalloutEditor
         {
             var a = new DialogueAction { Kind = k, Ref = k == ActionKind.Karma ? 0 : 2, Extra = 2, Value = k == ActionKind.SayAndWait ? 50 : 4 };
             if (k == ActionKind.GiveItem || k == ActionKind.TakeItem || k == ActionKind.HandOver) a.Extra = 0;
+            if (k == ActionKind.CritterAppears) a.Ref = (int)ObjectType.Critter << 24 | 2;
             if (a.HasWords) a.Text = "Words of " + k;
             else if (a.HasVariable) a.Text = "kept";
             else if (k == ActionKind.PlaySound) a.Text = "WHN1XXX1";

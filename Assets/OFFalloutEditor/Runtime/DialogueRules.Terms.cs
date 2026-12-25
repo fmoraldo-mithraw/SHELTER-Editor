@@ -38,6 +38,8 @@ namespace OFFalloutEditor
             {
                 case TermRef.Global: return names != null ? names.Global(r) : "GVAR " + r;
                 case TermRef.Item: return ItemName(r, protos);
+                case TermRef.Damage: return r >= 0 && r < DialogueTerms.Damages.Length ? DialogueTerms.Damages[r] : "damage " + r;
+                case TermRef.Placed: return protos != null && protos.TryGet(r, out ProtoInfo o) && !string.IsNullOrEmpty(o.Name) ? o.Name : "object " + r;
                 case TermRef.Critter: return protos != null && protos.TryGet(r, out ProtoInfo p) && !string.IsNullOrEmpty(p.Name) ? p.Name : "critter " + r;
                 case TermRef.Skill: return r >= 0 && r < GameNames.Skills.Length ? GameNames.Skills[r] : "skill " + r;
                 case TermRef.Perk: return names != null ? names.Perk(r) : "perk " + r;
@@ -156,6 +158,7 @@ namespace OFFalloutEditor
                 case ActionKind.CallPart: return "(The test cannot play it.)";
                 case ActionKind.CurePoison: p.Other[Of(CondKind.Poisoned)] = 0; return null;
                 case ActionKind.GivePerk: p.Perks.Add(a.Ref); return null;
+                case ActionKind.HurtPlayer: p.Add(Of(CondKind.Health), -a.Value); return null;
                 case ActionKind.NpcTeam: p.Other[Of(CondKind.NpcTeam)] = a.Value; return null;
             }
             return null;
