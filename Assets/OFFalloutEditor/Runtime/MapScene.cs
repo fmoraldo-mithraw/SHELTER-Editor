@@ -52,7 +52,8 @@ namespace OFFalloutEditor
         {
             var part = new MapScenePainter.Part
             {
-                Buffer = buffer, X = x, Y = y, Width = width, Height = height, Zoom = Zoom, ViewCenterX = ViewCenterX, ViewCenterY = ViewCenterY, Palette = Palette, Light = Light
+                Buffer = buffer, X = x, Y = y, Width = width, Height = height, Zoom = Zoom, ViewCenterX = ViewCenterX, ViewCenterY = ViewCenterY,
+                Palette = Palette, Light = Light
             };
             MapScenePainter.Paint(part, Sprites, poses);
         }

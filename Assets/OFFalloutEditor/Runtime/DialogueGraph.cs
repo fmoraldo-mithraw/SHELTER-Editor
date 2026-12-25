@@ -14,7 +14,8 @@ namespace OFFalloutEditor
         JoinParty, LeaveParty, NpcHides, NpcShows, NpcDies, MoveNpc, MovePlayer, GoToMap, WorldMap, PlaySound, BarterWith, BarterPrices,
         Message, FloatLine, SetVariable, AddVariable, Remember, RandomVariable, RollVariable, CallPart, DebugNote, SayAndWait, SayLine, GivePerk, NpcTeam, NpcFights, CurePoison, HandOver, SharedValue,
         BecomeFollower, FollowerLeaves, FollowerWaits, FollowDistance,
-        HurtPlayer, Explosion, CritterAppears, EnemyAppears, ItemAppears, ObjectOpens, ObjectUnlocks, ObjectLocks, ObjectGone }
+        HurtPlayer, Explosion, CritterAppears, EnemyAppears, ItemAppears, ObjectOpens, ObjectUnlocks, ObjectLocks, ObjectGone,
+        ShowEndings }
     public enum CheckKind { None, SkillRoll, StatRoll }
     public enum Reaction { Good, Neutral, Bad }
 

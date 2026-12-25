@@ -160,6 +160,7 @@ namespace OFFalloutEditor
             [ActionKind.ObjectUnlocks] = Do("Unlock an object", "obj_unlock(" + At + ");", "{0} at hex {v}, level {1}, is unlocked", HexValue, TermRef.Placed, HexLevel),
             [ActionKind.ObjectLocks] = Do("Lock an object", "obj_lock(" + At + ");", "{0} at hex {v}, level {1}, is locked", HexValue, TermRef.Placed, HexLevel),
             [ActionKind.ObjectGone] = Do("Remove an object", "destroy_object(" + At + ");", "{0} at hex {v}, level {1}, is gone", HexValue, TermRef.Placed, HexLevel),
+            [ActionKind.ShowEndings] = Do("The game ends", "endgame_slideshow;", "The endings are shown and the game is won"),
             [ActionKind.SharedValue] = Do("Set a shared value (sfall)", "set_sfall_global({s}, {v});", "Shared value {s} becomes {v}", "Value"),
         };
 

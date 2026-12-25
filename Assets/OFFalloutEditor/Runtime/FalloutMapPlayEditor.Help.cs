@@ -84,6 +84,7 @@ namespace OFFalloutEditor
             if (linkPickOpen) return "connect";
             if (designerOpen) return "dialogue";
             if (questEditorOpen) return "quests";
+            if (storyOpen) return "endings";
             if (contentsOpen) return "containers";
             if (groundOpen && tab == SideTab.Build && tool == ToolMode.Select) return "groundfill";
             switch (tool)
@@ -146,7 +147,7 @@ namespace OFFalloutEditor
             GUI.enabled = !introOpen && moduleEdit == null && !cavePlannerOpen && !encounterOpen && !designerOpen && !questEditorOpen
                 && !worldMapOpen && !tilesetsOpen && !protoEditorOpen && !charactersOpen && !linkPickOpen;
             if (modExportOpen || modCheckOpen || modsOpen || fixboyOpen || findOpen || cacheOpen || f1WorldOpen || chrCheckOpen || optionsOpen
-                || whatsNewOpen) GUI.enabled = false;
+                || whatsNewOpen || storyOpen) GUI.enabled = false;
             if (GUILayout.Button(Tip("Start screen"))) OpenIntro();
             if (GUILayout.Button(Tip("Tutorial"))) OpenTutorial();
             GUI.enabled = true;

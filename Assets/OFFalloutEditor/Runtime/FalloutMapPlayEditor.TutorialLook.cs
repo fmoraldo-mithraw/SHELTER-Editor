@@ -112,6 +112,11 @@ namespace OFFalloutEditor
                 case "goods": return graph == null ? TutorialRun.Unknown : graph.Shop == null ? 0 : graph.Shop.Goods.Count;
                 case "follower": return OneIf(designerOpen && graph != null && graph.UsesFollower);
                 case "quests": return questBook == null ? TutorialRun.Unknown : questBook.Quests.Count;
+                case "endings": return OneIf(storyOpen);
+                case "disks": return story == null ? TutorialRun.Unknown : story.Disks.Count;
+                case "slides": return story == null ? TutorialRun.Unknown : story.Slides.Count;
+                case "storywords": return story == null ? TutorialRun.Unknown : story.AllWords.GetHashCode() & 0x7FFFFFFF;
+                case "storysaved": return OneIf(story != null && !storyDirty);
                 case "day": return OneIf(dayOpen);
                 case "dayhexes": return dayOpen && uses != null && uses.Day != null && uses.Day.Parts.Count > 0 ? uses.Day.Parts.Max(p => p.Hexes.Count) : 0;
                 case "uses": return OneIf(usesOpen);
@@ -151,7 +156,7 @@ namespace OFFalloutEditor
             if (modExportOpen) LeaveModExport();
             if (linkPickOpen) CloseLinkPick();
             findOpen = contentsOpen = false;
-            cacheOpen = f1WorldOpen = chrCheckOpen = historyOpen = optionsOpen = whatsNewOpen = false;
+            cacheOpen = f1WorldOpen = chrCheckOpen = historyOpen = optionsOpen = whatsNewOpen = storyOpen = false;
         }
 
         private void ShowLessonStep(string what)
@@ -193,6 +198,8 @@ namespace OFFalloutEditor
                     if (lesson != null && lesson.Step != null && lesson.Step.Rule != StepRule.Read) sim = null;
                     break;
                 case "quests": OpenQuestEditor(); break;
+                case "endings": storySide = 0; selStory = -1; OpenStory(); break;
+                case "holodisks": storySide = 2; selStory = -1; OpenStory(); break;
                 case "world": encountersOpen = false; OpenWorldMapEditor(); break;
                 case "encounters": OpenWorldMapEditor(); if (worldMapOpen) { if (encounters == null) LoadEncounters(); encountersOpen = encounters != null; } break;
                 case "tilesets": OpenTilesets(); break;

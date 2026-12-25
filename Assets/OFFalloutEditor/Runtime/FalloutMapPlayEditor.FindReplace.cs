@@ -94,7 +94,8 @@ namespace OFFalloutEditor
                 ShowMessage("Save your dialogue first", "A dialogue you changed is not saved yet. Save it, then click Preview replace again. Otherwise one change would undo the other.");
                 return;
             }
-            string list = string.Join("\n", findReplacePlan.Take(12).Select(p => "- text/" + gameFs.Language + "/" + p.folder + "/" + p.name + " (" + p.count + ")").ToArray());
+            string list = string.Join("\n", findReplacePlan.Take(12)
+                .Select(p => "- text/" + gameFs.Language + "/" + p.folder + "/" + p.name + " (" + p.count + ")").ToArray());
             if (findReplacePlan.Count > 12) list += "\n...";
             ShowConfirm("Replace in " + findReplacePlan.Count + " file(s)?", "Writes " + findReplaceHits + " change(s) to " + WriteFolder + ":\n" + list + "\n\nThe old files are kept as .bak, .bak.2 and so on (up to 5 copies). Close the game first.", ApplyReplace);
         }

@@ -9,7 +9,7 @@ namespace OFFalloutEditor
     {
         private static void TestNight()
         {
-            Check(MapLighting.Level(100) == 65536 && MapLighting.Level(50) == 40960 && MapLighting.Level(40) == 26214 && MapLighting.Level(0) == 16384 && MapLighting.Level(60) == 55705,
+            Check(new[] { 100, 60, 50, 40, 0 }.Select(MapLighting.Level).SequenceEqual(new[] { 65536, 55705, 40960, 26214, 16384 }),
                 "Night: a percentage gives the light that the game's script command gives");
             FalloutMap map = FalloutMap.CreateNew("NIGHT.MAP", FalloutGame.Fallout2);
             for (int i = 0; i < MapConstants.SquareCount; i++) map.Tiles[0][i] = 0x00010000u | 7u;
@@ -26,13 +26,15 @@ namespace OFFalloutEditor
             var open = new MapLighting(map, 0, 0, null);
             int step = (65536 - 655) / 5;
             int[] fades = Row(1).Select(open.On).ToArray();
-            Check(open.On(mid) == 65536 && fades.SequenceEqual(new[] { 65536 - step + 655, 65536 - 2 * step + 655, 65536 - 3 * step + 655, 16384, 16384 }) && open.On(5) == 16384,
+            int[] want = { 65536 - step + 655, 65536 - 2 * step + 655, 65536 - 3 * step + 655, 16384, 16384 };
+            Check(open.On(mid) == 65536 && fades.SequenceEqual(want) && open.On(5) == 16384,
                 "Night: a lamp loses the same light with every step, and it is never darker than the light of the map (" + string.Join(", ", fades) + ")");
             // A wall to the west: the hexes behind it stay dark. Its own hex is the back we see, so it is dark too.
             MapObject wall = Put(ObjectType.Wall, Row(4)[0]);
             foreach (int turn in new[] { 3, 5 }) Put(ObjectType.Wall, HexLattice.Step(wall.Tile, LinkBack.Turns[turn]));
             var walled = new MapLighting(map, 0, 0, null);
-            Check(walled.On(Row(4)[1]) == 16384 && open.On(Row(4)[1]) > 16384 && walled.On(wall.Tile) == 16384 && walled.On(Row(1)[1]) == open.On(Row(1)[1]), "Night: a wall keeps the light back on its side only");
+            int behind = Row(4)[1], other = Row(1)[1];
+            Check(walled.On(behind) == 16384 && open.On(behind) > 16384 && walled.On(wall.Tile) == 16384 && walled.On(other) == open.On(other), "Night: a wall keeps the light back on its side only");
             lamp.Flags = 0x20000000;
             Check(new MapLighting(map, 0, 0, null).On(mid) == 16384, "Night: an object whose light is switched off gives none");
             lamp.Flags |= 0x20;
@@ -47,11 +49,13 @@ namespace OFFalloutEditor
             {
                 var buffer = new uint[W * H];
                 scene = new MapScene { Light = light };
-                MapScenePainter.Render(buffer, W, H, map, 0, null, 1f, W / 2f - (cx - MapScenePainter.WorldCenterX), H / 2f - (cy - MapScenePainter.WorldCenterY), out _, out _, scene: scene);
+                float left = W / 2f - (cx - MapScenePainter.WorldCenterX), top = H / 2f - (cy - MapScenePainter.WorldCenterY);
+                MapScenePainter.Render(buffer, W, H, map, 0, null, 1f, left, top, out _, out _, scene: scene);
                 return buffer;
             }
             int Bright(uint c) { return (int)(c >> 16 & 0xFF) + (int)(c >> 8 & 0xFF) + (int)(c & 0xFF); }
-            uint[] day = Draw(null, out _), full = Draw(new MapLighting(map, 0, 100, null), out _), night = Draw(new MapLighting(map, 0, 40, null), out MapScene at);
+            uint[] day = Draw(null, out _), full = Draw(new MapLighting(map, 0, 100, null), out _);
+            uint[] night = Draw(new MapLighting(map, 0, 40, null), out MapScene at);
             int near = (H / 2 - 12) * W + W / 2 + 20, far = 12 * W + 12;
             float byLamp = Bright(night[near]) / (float)Bright(day[near]), away = Bright(night[far]) / (float)Bright(day[far]);
             Check(day.SequenceEqual(full) && byLamp > 0.75f && away > 0.36f && away < 0.42f, "Night: full light changes nothing; at night the ground is bright by the lamp and dark away from it (" + byLamp + ", " + away + ")");

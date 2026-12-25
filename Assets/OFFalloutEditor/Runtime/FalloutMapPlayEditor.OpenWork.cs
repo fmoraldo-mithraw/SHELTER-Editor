@@ -22,6 +22,7 @@ namespace OFFalloutEditor
                 new OpenWork("the quests", () => questsDirty && questBook != null, true)
                     .Copy("quests.txt", () => Utf8(questBook.WriteList()))
                     .Copy("quests.msg", () => { questBook.SyncTexts(); return questBook.QuestTexts.CopyBytes(); }),
+                new OpenWork("the endings and holodisks", () => storyDirty && story != null, true).Copy("story.json", () => Utf8(JsonUtility.ToJson(story, true))),
                 new OpenWork("the world map", () => worldDirty && worldLocations != null, true).Copy("world_city.txt", () => Utf8(worldLocations.Write())),
                 new OpenWork("the random encounters", () => encounterDirty && encounters != null, true)
                     .Copy("worldmap.txt", () => encounters.CopyBytes())

@@ -48,6 +48,7 @@ namespace OFFalloutEditor
             if (linkPickOpen && hexTaken != null && map != null) { DrawLinkPick(); return; }
             if (designerOpen) { DrawDesigner(); return; }
             if (questEditorOpen) { DrawQuestEditor(); return; }
+            if (storyOpen) { DrawStory(); return; }
             if (worldMapOpen) { DrawWorldMapEditor(); return; }
             if (tilesetsOpen) { DrawTilesets(); return; }
             if (protoEditorOpen) { DrawProtoEditor(); return; }

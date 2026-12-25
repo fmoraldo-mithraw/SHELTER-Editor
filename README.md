@@ -19,6 +19,7 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 **New**
 - **Script areas**: draw an area on the map and say what happens when somebody walks in: a trap with a roll, an ambush, a voice, a door that opens. The editor writes the script.
 - **What happens on this map...**: the same for the whole map: when the player arrives, a while later, every minute, or on the way out. It also lets the map get dark at night.
+- **Endings and holodisks**: change the pictures and words at the end of the game, the narrator's lines at a death, and the texts of the Pip-Boy, or add your own.
 - **See the map at night**: a switch draws the map as dark as in the game at night, with the glow of every lamp and fire and the shadow of the walls.
 - **Games in other languages**: names, dialogues, quests and all other texts are read and written in the language your game is set to, also with Polish, Czech or Russian letters.
 
@@ -63,7 +64,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 ### The program
 - **Windows program or Unity project**: run `SHELTER.exe`, or open the project in Unity 6 and press **Play** in any scene. Both give the same full-screen editor.
 - **Start screen**: continue your last map, make a new one, open a file or one of the game's maps, or choose the game folder. You can turn it off. (5.2)
-- **Tutorial**: learn the editor in 16 short lessons: your first map, changing what is on it, streets and ruins, caves, exits and ladders, three lessons about dialogue (writing one, moods and memory, and putting it in the game), quests and trade, daily plans and companions, the world map, your own items and looks, your own mod, and handy tools such as undo history, move checks and text replace. You work with the real editor. A strip at the bottom of every screen says what a step is for and lists every click of it in order, with the names of the buttons in colour. **Show me** opens the right tool or screen, and the next step comes by itself when the last one is done. A checklist at the top right shows all steps of the lesson and ticks them off; click a step to go to it. Finished lessons are remembered. (6.7)
+- **Tutorial**: learn the editor in 18 short lessons: your first map, changing what is on it, streets and ruins, caves, exits and ladders, three lessons about dialogue (writing one, moods and memory, and putting it in the game), quests and trade, daily plans and companions, traps and events, endings and holodisks, the world map, your own items and looks, your own mod, and handy tools such as undo history, move checks and text replace. You work with the real editor. A strip at the bottom of every screen says what a step is for and lists every click of it in order, with the names of the buttons in colour. **Show me** opens the right tool or screen, and the next step comes by itself when the last one is done. A checklist at the top right shows all steps of the lesson and ticks them off; click a step to go to it. Finished lessons are remembered. (6.7)
 - **UI size**: make all text, buttons and panels up to 160% bigger. The map itself stays sharp. (5.1)
 - **Flexible layout**: drag the edge of the side panel to make it wider or narrower, and show one or two rows of sprites under the map.
 - **Go on where you stopped**: the saved maps that were open come back as tabs after a new start, each with its zoom, place and elevation, and the start screen lists your last map files. (7.0)
@@ -189,6 +190,11 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 ### Quest editor
 - **Pip-Boy quests**: add and edit the quests in the player's Pip-Boy: the place, the text, and the stages that show the quest and mark it as done. New quests get their own variable in the game's files.
 - **Find who uses it**: see which scripts of the game start a quest, move it on and finish it, and get a warning when a stage can never be reached. (6.6)
+
+### Endings and holodisks
+- **Endings**: change the pictures and words at the end of the game, their order, and which variable shows each one. Add endings of your own, with one of the game's pictures or a picture you made. (next)
+- **Holodisks**: write texts that the player reads in the Pip-Boy, and see their pages as the game shows them. (next)
+- **Deaths**: change what the narrator says when the player dies, and when each line fits. (next)
 
 ### World map editor
 - **Maps of Fallout 1**: the first game keeps the places of its world map inside the program, so they cannot be changed. The editor lists all its maps by number, and opens the one you click. (7.0)

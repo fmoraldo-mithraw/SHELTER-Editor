@@ -141,6 +141,7 @@ namespace OFFalloutEditor
             questBook = null;
             selQuest = -1;
             questsDirty = false;
+            ForgetStory();
             fixBook = null;
             fixDirty = false;
             ForgetQuestPaths();

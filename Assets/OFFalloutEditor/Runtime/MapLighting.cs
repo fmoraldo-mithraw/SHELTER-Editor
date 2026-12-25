@@ -48,7 +48,7 @@ namespace OFFalloutEditor
                 here.Add(o);
             }
             foreach (MapObject o in objects)
-                if ((o.Flags & Shines) != 0 && (o.Flags & Hidden) == 0 && o.LightIntensity > 0 && o.Tile >= 0 && o.Tile < MapConstants.HexCount) Shine(o, there, db);
+                if ((o.Flags & (Shines | Hidden)) == Shines && o.LightIntensity > 0 && o.Tile >= 0 && o.Tile < MapConstants.HexCount) Shine(o, there, db);
         }
 
         /// <summary>
@@ -56,7 +56,8 @@ namespace OFFalloutEditor
         /// </summary>
         private void Shine(MapObject lamp, Dictionary<int, List<MapObject>> there, ProtoDatabase db)
         {
-            int reach = Math.Min(MostReach, Math.Max(0, lamp.LightDistance)), strength = Math.Min(Full, lamp.LightIntensity), step = (strength - Unlit) / (reach + 1);
+            int reach = Math.Min(MostReach, Math.Max(0, lamp.LightDistance)), strength = Math.Min(Full, lamp.LightIntensity);
+            int step = (strength - Unlit) / (reach + 1);
             lamps[lamp.Tile] += strength;
             var dark = new bool[6, MostReach, MostReach + 2];
             // Ring by ring, because a triangle asks the one beside it.

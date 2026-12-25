@@ -39,6 +39,7 @@ namespace OFFalloutEditor
                 TestPlaceScripts();
                 TestLanguages();
                 TestNight();
+                TestStory();
                 TestRoadBrush(Environment.GetEnvironmentVariable("OF_FALLOUT_GAME") ?? "D:/Games/Fallout 2");
                 TestHelpAndTips();
                 TestShapes(Environment.GetEnvironmentVariable("OF_FALLOUT_GAME") ?? "D:/Games/Fallout 2");

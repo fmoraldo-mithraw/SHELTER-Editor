@@ -28,6 +28,15 @@ namespace OFFalloutEditor
             questEditorOpen = true;
         }
 
+        private void ReloadQuests()
+        {
+            questBook = QuestBook.Load(gameFs);
+            // Variables that were added for an ending or a holodisk stay for as long as those are not saved.
+            if (!storyDirty) { gameNames = GameNames.Load(gameFs); addedGlobals.Clear(); }
+            selQuest = -1;
+            questsDirty = false;
+        }
+
         private void DrawQuestEditor()
         {
             GUILayout.BeginArea(new Rect(0, 0, UiWidth, TopBarHeight - 26f), panelStyle);
@@ -40,7 +49,7 @@ namespace OFFalloutEditor
             GUI.enabled = true;
             Divider();
             if (GUILayout.Button(Tip("Save to game folder"))) SaveQuests();
-            if (GUILayout.Button(Tip("Reload"))) ConfirmLose(questsDirty, "quests have", () => { questBook = QuestBook.Load(gameFs); gameNames = GameNames.Load(gameFs); addedGlobals.Clear(); selQuest = -1; questsDirty = false; });
+            if (GUILayout.Button(Tip("Reload"))) ConfirmLose(questsDirty, "quests have", ReloadQuests);
             if (GUILayout.Button(Tip("Export as a mod..."))) { OpenModExport(); GUIUtility.ExitGUI(); }
             GUILayout.FlexibleSpace();
             GUILayout.Label(questBook.Quests.Count + " quests", accentStyle);
@@ -128,15 +137,38 @@ namespace OFFalloutEditor
         /// <summary>A new quest with a new global variable, listed under the place of the selected quest.</summary>
         private void NewQuest()
         {
-            string name = "GVAR_NEW_QUEST_" + (addedGlobals.Count + 1);
-            gameNames.Globals.Add(name);
-            gameNames.GlobalStarts.Add(0);
-            addedGlobals.Add(name);
+            int gvar = AddGlobalVariable("GVAR_NEW_QUEST_");
             int place = selQuest >= 0 && selQuest < questBook.Quests.Count ? questBook.Quests[selQuest].Location : questBook.Places.Keys.FirstOrDefault();
-            var q = new Quest { Location = place, DescriptionId = questBook.NextDescriptionId(), Gvar = gameNames.Globals.Count - 1, Display = 1, Completed = 2, Description = "New quest.", Comment = name };
+            int text = questBook.NextDescriptionId();
+            var q = new Quest { Location = place, DescriptionId = text, Gvar = gvar, Description = "New quest.", Comment = gameNames.Global(gvar) };
             questBook.Quests.Add(q);
             selQuest = questBook.Quests.Count - 1;
             questsDirty = true;
+        }
+
+        /// <summary>A new global variable with a free name. It goes into the game with the next save of quests or of endings and holodisks.</summary>
+        private int AddGlobalVariable(string start)
+        {
+            int n = 1;
+            while (gameNames.Globals.Contains(start + n)) n++;
+            gameNames.Globals.Add(start + n);
+            gameNames.GlobalStarts.Add(0);
+            addedGlobals.Add(start + n);
+            return gameNames.Globals.Count - 1;
+        }
+
+        /// <summary>Writes the variables that were added into vault13.gam, and returns a line about it; empty when there are none.</summary>
+        private string WriteNewVariables()
+        {
+            if (addedGlobals.Count == 0) return "";
+            byte[] gam = gameFs.ReadFile("data/vault13.gam");
+            var sb = new StringBuilder(gam != null ? Encoding.GetEncoding(28591).GetString(gam).TrimEnd() : "GAME_GLOBAL_VARS:");
+            int first = gameNames.Globals.Count - addedGlobals.Count;
+            for (int i = 0; i < addedGlobals.Count; i++) sb.Append("\r\n").Append(addedGlobals[i].PadRight(40)).Append(":=0;    //      (").Append(first + i).Append(")");
+            SafeFile.WriteText(Path.Combine(gameFs.WriteFolder, "data", "vault13.gam"), sb.Append("\r\n").ToString(), true);
+            int count = addedGlobals.Count;
+            addedGlobals.Clear();
+            return "\nAdded " + count + " global variable(s) to data\\vault13.gam. Saved games made before this will not load the new variables: start a new game to test.";
         }
 
         /// <summary>Writes quests.txt and quests.msg as loose files in the game folder, and vault13.gam when quests added variables.</summary>
@@ -156,16 +188,7 @@ namespace OFFalloutEditor
                 SafeFile.WriteText(Path.Combine(dataDir, "quests.txt"), questBook.WriteList(), true);
                 SafeFile.Write(textFile, texts, true);
                 string report = "Wrote data\\quests.txt and text\\" + gameFs.Language + "\\game\\quests.msg in " + gameFs.WriteFolder + ". Files that were already there are kept as .bak, .bak.2 and so on (up to 5 copies).";
-                if (addedGlobals.Count > 0)
-                {
-                    byte[] gam = gameFs.ReadFile("data/vault13.gam");
-                    var sb = new StringBuilder(gam != null ? Encoding.GetEncoding(28591).GetString(gam).TrimEnd() : "GAME_GLOBAL_VARS:");
-                    int first = gameNames.Globals.Count - addedGlobals.Count;
-                    for (int i = 0; i < addedGlobals.Count; i++) sb.Append("\r\n").Append(addedGlobals[i].PadRight(40)).Append(":=0;    //      (").Append(first + i).Append(")");
-                    SafeFile.WriteText(Path.Combine(dataDir, "vault13.gam"), sb.Append("\r\n").ToString(), true);
-                    report += "\nAdded " + addedGlobals.Count + " global variable(s) to data\\vault13.gam. Saved games made before this will not load the new variables: start a new game to test.";
-                    addedGlobals.Clear();
-                }
+                report += WriteNewVariables();
                 questsDirty = false;
                 ShowMessage("Quests saved", report);
             }

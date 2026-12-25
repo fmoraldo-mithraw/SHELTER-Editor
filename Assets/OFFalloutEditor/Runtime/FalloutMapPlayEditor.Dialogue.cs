@@ -15,6 +15,7 @@ namespace OFFalloutEditor
             Box("Design a conversation with an NPC: what the NPC says, the player's replies, what each reply needs (skills, stats, items, perks, variables, quests) and what it does. Test it with a test character, then export the script to the game.");
             if (GUILayout.Button(Tip("Open dialogue designer"), accentStyleButton, GUILayout.Height(30))) OpenDesigner();
             if (GUILayout.Button(Tip("Open quest editor"), GUILayout.Height(26))) OpenQuestEditor();
+            if (GUILayout.Button(Tip("Endings and holodisks..."), GUILayout.Height(26))) OpenStory();
             if (GUILayout.Button(Tip("Export as a mod..."), GUILayout.Height(26))) { OpenModExport(); GUIUtility.ExitGUI(); }
             GUILayout.Space(10);
             Section("Text lines (.MSG files)");

@@ -34,14 +34,14 @@ The editor opens with a start screen. It shows the version and the usual first s
 Turn off **Show this screen at start** to go straight to the editor. To see it again, press **F1** and click **Start screen**.
 
 ## Tutorial {tutorial}
-Learn the editor in 16 short lessons. You work with the real editor, so what you make is yours to keep.
+Learn the editor in 18 short lessons. You work with the real editor, so what you make is yours to keep.
 1. Click **Tutorial** on the start screen, or press **F1** and click **Tutorial**.
 2. Click **Start** beside a lesson. The next one for you is lit up.
 3. A strip at the bottom says what the step is for and lists every click in order. The names of buttons, tabs and fields are in colour. **Show me** opens the tool or screen for it; you do the step yourself.
 4. When a step is done, the next one comes by itself. Steps that only explain something have **Next**.
 5. The **checklist** at the top right shows all steps of the lesson and ticks them off. Click a step to go to it. Drag its title to move the list, and click **-** to fold it.
 
-**The lessons:** your first map; change what is on the map; streets, walls and ruins; caves; exits, ladders and levels; three about dialogue (write one, moods and memory, put it in the game); quests and trade; bring the map to life; the world map; your own items and looks; your own mod; handy tools, such as history, move checks, replace, cache and error reports.
+**The lessons:** your first map; change what is on the map; streets, walls and ruins; caves; exits, ladders and levels; three about dialogue (write one, moods and memory, put it in the game); quests and trade; bring the map to life; traps and events; endings and holodisks; the world map; your own items and looks; your own mod; handy tools, such as history, move checks, replace, cache and error reports.
 
 - A house, door, person, exit or ladder that you make before its step comes counts too.
 - On screens that are full of lists the checklist is hidden; the strip stays.
@@ -842,6 +842,23 @@ In dialogues, use **Quest stage** (condition) and **Set quest stage** (result) t
 
 **Find who uses it** looks through every script of the game for the ones that move the quest to each stage or wait for it. It warns when nothing starts the quest or nothing can finish it.
 
+## Endings and holodisks {endings}
+Change how the game ends, what the narrator says when the player dies, and the texts that the player reads in the Pip-Boy. For Fallout 2 only: Fallout 1 keeps them inside the program.
+1. **Dialogue** tab, **Endings and holodisks...**
+2. Above the list on the left, choose **Endings**, **Deaths** or **Holodisks**.
+3. Click one to change it, or click **New ending**, **New death** or **New holodisk** at the top.
+4. **Save to game folder**. Start a new game when you added variables.
+
+**A holodisk** is there from the moment its variable is not 0. Write the text as you like: long lines are broken as in the Pip-Boy, and you see its pages below.
+
+**An ending** is a picture with words. At the end of the game, the list is shown from top to bottom, and each ending whose variable has exactly the number in **Shown when it is**.
+- **Choose picture...** lists the game's pictures of the right size. **Add my own picture...** takes a PNG picture of 640 x 480.
+- Without a voice, the words are only seen with subtitles on. The game's voices are sound files: a changed text does not change the voice.
+
+**To make it happen**, use **Set global** in a dialogue, a script area or a map script. The result **The game ends** shows the endings.
+
+**A death** is picked by chance from the lines that fit. The game counts only those that fit, but then takes that place in the whole list, so a line far down is rarely heard.
+
 ## Other languages {language}
 The editor reads and writes the texts of the game in the language that the game is set to.
 1. Click **Options...** in the top bar.
@@ -998,7 +1015,7 @@ The editor adds a readme that tells how to install and remove the mod. It reads 
 - **Objects**: find and place objects, the selected object, containers and inventories.
 - **Variables**: the map's variables and script lists.
 - **Check**: problems in the map, and undoing **Test in Game**.
-- **Dialogue**: dialogue designer, quest editor, text lines.
+- **Dialogue**: dialogue designer, quest editor, endings and holodisks, text lines.
 
 ## Words used here {glossary}
 - **Hex**: one cell of the map grid where objects stand and critters walk. A map is 200 x 200 hexes.

@@ -20,7 +20,7 @@ The editor opens with the **Start screen**: the program's name and version, and 
 
 - **Back to <map> (not saved)** — go on with a map that was not saved when the editor last closed. It shows only when there is one.
 - **Continue <map>** — open the map file you last opened or saved. It shows only when that file still exists.
-- **Tutorial** — 16 lessons about maps, caves, exits, dialogues, quests, critters, the world map, own art, mods and handy tools. A strip at the bottom of every screen says what the step is for and lists every click in order. **Show me** opens the tool or screen, **Step back** and **Skip** (or **Next**) go through the steps, **More about it** opens the help page, **Lessons** the list, **Stop** closes it. A checklist at the top right ticks off the steps; click a step to go to it, drag the title to move the list, **-** folds it. The tutorial looks at the editor itself, so a step counts however you did it. Finished lessons are remembered on this computer. **Help (F1)** has a **Tutorial** button too.
+- **Tutorial** — 18 lessons about maps, caves, exits, dialogues, quests, critters, traps and events, endings and holodisks, the world map, own art, mods and handy tools. A strip at the bottom of every screen says what the step is for and lists every click in order. **Show me** opens the tool or screen, **Step back** and **Skip** (or **Next**) go through the steps, **More about it** opens the help page, **Lessons** the list, **Stop** closes it. A checklist at the top right ticks off the steps; click a step to go to it, drag the title to move the list, **-** folds it. The tutorial looks at the editor itself, so a step counts however you did it. Finished lessons are remembered on this computer. **Help (F1)** has a **Tutorial** button too.
 - **New map**, **Open a map file...**, **Open one of the game's maps...**, **World map** and **How to use the editor** — the same as the toolbar buttons. The game's maps and the world map need a game folder.
 - **Recent files** — the last map files you opened, also after a restart. Click one to open it.
 - **Cache...** — see and clear the cache files. **Report a problem...** saves a small text file with the version and last errors. **Options...** changes the UI size, whether the start screen shows at start, and the game folder (**Choose the folder...** / **Change folder...**). It also lists the **Keybindings**. **What's new...** shows the update history from GitHub.
@@ -342,7 +342,7 @@ The checks cover the header, map name, entering point, tile blocks, objects, pro
 
 ## 10. Dialogue tab
 
-The Dialogue tab is about conversations with NPCs. In the Play mode editor it starts with two buttons: **Open dialogue designer** and **Open quest editor**. Below them, **Text lines (.MSG files)** edits the raw numbered text lines of a message file.
+The Dialogue tab is about conversations with NPCs. In the Play mode editor it starts with these buttons: **Open dialogue designer**, **Open quest editor**, **Endings and holodisks...** and **Export as a mod...**. Below them, **Text lines (.MSG files)** edits the raw numbered text lines of a message file.
 
 ### Dialogue designer (Play mode)
 
@@ -441,6 +441,19 @@ Each Pip-Boy quest is a global variable that holds its stage. The Pip-Boy lists 
 - **Save to game folder** writes `data\data\quests.txt` and `data\text\english\game\quests.msg` as loose files. New quests also add their variables to `data\data\vault13.gam`; saved games made before that will not have the new variables, so start a new game to test. Files that were already there are kept as `.bak`, `.bak.2` and so on (up to 5 copies).
 - In the dialogue designer, use the condition **Quest stage** and the result **Set quest stage** to move a quest on.
 - **Find who uses it** reads every compiled script once and lists who sets each stage and who waits for it. It says when nothing starts the quest or nothing can finish it.
+
+### Endings and holodisks (Play mode, Fallout 2)
+
+**Endings and holodisks...** in the **Dialogue** tab opens three lists of the game: **Endings** (`data\endgame.txt`), **Deaths** (`data\enddeath.txt`) and **Holodisks** (`data\holodisk.txt`, with their texts in `pipboy.msg`). Fallout 1 keeps these inside the program, so they cannot be changed there.
+
+- The buttons above the list on the left switch between the three. **Find** looks in the texts and in the names of the variables. With nothing selected, the right side explains the list and shows its problems.
+- **New ending**, **New death** and **New holodisk** add one. A new ending or holodisk gets a new global variable. **Delete**, **Up** and **Down** work on the selected one.
+- **An ending** is shown at the end of the game when its variable has exactly the number in **Shown when it is**. The list is shown from top to bottom. **Choose picture...** lists the game's pictures of 640 x 480. **Add my own picture...** puts a PNG picture of that size into the game at once, in the game's own colours, with a `.pal` file beside it. Picture 327 is the wide desert picture that moves; you choose which way.
+- **The narrator says** is the text below the picture (`text\<language>\cuts\<name>.txt`). **Narrator file** is the name of the text and of the voice (`sound\speech\narrator\<name>.acm`), up to 8 letters. Endings with the same file share the text. The game shows the text only with subtitles on. The editor cannot make voices.
+- **A death** fits while its variable is below a number, and it can ask for a place that is known, a place that is not yet known, and a player level. The game picks one of the lines that fit by their **Weight (0 to 100)**. It counts only the lines that fit, but then takes that place in the whole list, so a line far down is rarely heard. Line 13 is always taken for a special death in Modoc. The text cannot have a colon, and it can have 500 letters.
+- **A holodisk** stands in the Pip-Boy under Status as soon as its variable is not 0. Write its text as you like: an empty line stays empty, and long lines are broken so that they fit the Pip-Boy. **As in the Pip-Boy** shows the pages, with **Page back** and **Next page**. A page has 35 lines.
+- **Save to game folder** writes only the files that changed, and keeps lines, notes and texts that you did not change letter for letter. Files that were already there are kept as `.bak`, `.bak.2` and so on (up to 5 copies). New variables go into `data\data\vault13.gam`; start a new game to test them.
+- To give the player a holodisk or to choose an ending, use the result **Set global** in a dialogue, a script area, a map script or on an object. The result **The game ends** starts the endings.
 
 ### World map editor (Play mode, Fallout 2)
 
