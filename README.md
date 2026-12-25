@@ -19,6 +19,7 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 **New**
 - **Script areas**: draw an area on the map and say what happens when somebody walks in: a trap with a roll, an ambush, a voice, a door that opens. The editor writes the script.
 - **What happens on this map...**: the same for the whole map: when the player arrives, a while later, every minute, or on the way out. It also lets the map get dark at night.
+- **See the map at night**: a switch draws the map as dark as in the game at night, with the glow of every lamp and fire and the shadow of the walls.
 - **Games in other languages**: names, dialogues, quests and all other texts are read and written in the language your game is set to, also with Polish, Czech or Russian letters.
 
 **Improved and fixed**
@@ -96,6 +97,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Hex grid and tile grid**: see the hexes that people walk on and the squares that hold the floor, each with its own opacity.
 - **Map tabs**: several maps open at once, as tabs under the Hide row. Click a tab to switch; drag a tab left or right to move it. With many tabs, use < and >, or All for the full list. Each tab keeps its view, elevation and undo steps. The x on the tab or the middle mouse button closes it. The editor always asks first, also when the map is saved. Reopen opens the last closed tab again (Ctrl+Shift+T); Save all saves every changed map after one question (Ctrl+Shift+S); Close all closes every map after one question. (6.7)
 - **Hide and show**: hide walls, roofs, objects or critters to work on what is under them. Show the things the game never draws: scroll blockers, wall blockers, exit grids and lights.
+- **Night view**: see the map in the dark, with the light of its lamps, as the game works it out. Set how dark it is. (next)
 - **Living critters**: people and animals on the map play their idle animation every few seconds, as in the game. (6.0)
 - **Follow the exits**: double click an exit grid, a ladder or stairs to open the map it leads to, at the place where the player arrives.
 

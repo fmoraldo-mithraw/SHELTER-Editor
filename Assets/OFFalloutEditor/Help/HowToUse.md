@@ -677,6 +677,15 @@ A map has a script of its own. It can greet the player, start something after a 
 - The script remembers what has happened in variables at the end of the map's list (**Variables** tab).
 - A map that has a script keeps it: tick **Keep what its script does**. The old one comes first, then your rules.
 
+## See the map at night {night}
+Draw the map as dark as it is in the game at night, with the light of its lamps.
+1. On the map bar, at **Show**, click **Night**. Click it again for day.
+2. In the **Map** tab, under **View**, set **Light, percent**: 40 is the night of the game's outdoor maps, 100 is day.
+
+- A lamp is any object with a **Light distance** and a **Light intensity** (65536 is full). Select it to change them in the **Objects** tab. Eight hexes is the most.
+- Walls keep the light back, and the outside of a wall stays dark.
+- **Night** only changes the view. In the game the script of the map sets the light: see **What happens on a map**. Without one the map is always bright.
+
 ## Scripts and variables {scripts}
 - **Map script index** (Map tab) is the map's own script, by its line in `scripts.lst`. 0 means none.
 - Select an object to give it a script (**Objects** tab, **Script**).

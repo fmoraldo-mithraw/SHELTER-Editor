@@ -102,6 +102,13 @@ namespace OFFalloutEditor
             canvas.ShowWallBlockers = ViewCheck(canvas.ShowWallBlockers, " Show wall blockers", false);
             canvas.ShowExitGrids = ViewCheck(canvas.ShowExitGrids, " Show exit grids", false);
             canvas.ShowLights = ViewCheck(canvas.ShowLights, " Show lights", false);
+            canvas.ShowNight = ViewCheck(canvas.ShowNight, " Show the map at night", true);
+            if (canvas.ShowNight)
+            {
+                int light = IntSlider("Light, percent", canvas.NightLevel, 0, 100);
+                if (light != canvas.NightLevel) { canvas.NightLevel = light; canvasDirty = true; }
+                Mini("40 is the night of the game's outdoor maps, 100 is day. This only changes the view. The script of the map sets the light in the game: What happens on this map...");
+            }
             SetIdle(ViewCheck(canvas.ShowIdle, " Show idle animation", false));
 
             if ((compat & CompatibilityOptions.HiResPatch) != 0)

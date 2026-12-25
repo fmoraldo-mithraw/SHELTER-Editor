@@ -32,7 +32,11 @@ namespace OFFalloutEditor
                     new TutorialStep("Let it get dark at night", "Without a script that sets the light, a map is bright at midnight too.", "").Do(
                         "On the left, under *Light*, choose *Follows the time of day*.",
                         "*Put it in the game* writes the script. Or click *< Back* to leave it.",
-                        "Then click *Next*.")),
+                        "Then click *Next*."),
+                    new TutorialStep("See your map at night", "Lamps, fires and windows only show their light in the dark.", "map", "night", StepRule.On).Do(
+                        "Click *Show me* to see the map.",
+                        "In the row above the map, at Show, click *Night*. Click it again for day.",
+                        "In the *Map* tab, under *View*, *Light, percent* makes it darker or brighter.")),
             };
         }
     }

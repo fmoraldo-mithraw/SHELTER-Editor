@@ -13,7 +13,7 @@ namespace OFFalloutEditor
     public static class ProtoCache
     {
         /// <summary>Change when ProtoInfo or the prototype reader changes.</summary>
-        private const int Format = 2;
+        private const int Format = 3;
         private const int Most = 40000, EndMark = 0x5E11, KeepFiles = 6;
 
         private static string Dir { get { return Path.Combine(Application.persistentDataPath, "Cache"); } }
@@ -113,7 +113,7 @@ namespace OFFalloutEditor
             w.Write(p.LightDistance); w.Write(p.LightIntensity); w.Write(p.MaxHp); w.Write(p.MaxAp); w.Write(p.AiPacket); w.Write(p.Team);
             w.Write(p.AmmoTypePid); w.Write(p.AmmoCapacity); w.Write(p.Quantity); w.Write(p.Charges);
             w.Write(p.Weight); w.Write(p.Cost); w.Write(p.Size); w.Write(p.Capacity);
-            w.Write(p.WeaponLook); w.Write(p.KeyCode); w.Write(p.OpenFlags); w.Write(p.DestBuiltTile); w.Write(p.DestMap);
+            w.Write(p.WeaponLook); w.Write(p.KeyCode); w.Write(p.OpenFlags); w.Write(p.DestBuiltTile); w.Write(p.DestMap); w.Write(p.Extended);
         }
 
         private static ProtoInfo Read(BinaryReader r)
@@ -126,6 +126,7 @@ namespace OFFalloutEditor
             p.AmmoTypePid = r.ReadInt32(); p.AmmoCapacity = r.ReadInt32(); p.Quantity = r.ReadInt32(); p.Charges = r.ReadInt32();
             p.Weight = r.ReadInt32(); p.Cost = r.ReadInt32(); p.Size = r.ReadInt32(); p.Capacity = r.ReadInt32();
             p.WeaponLook = r.ReadInt32(); p.KeyCode = r.ReadInt32(); p.OpenFlags = r.ReadInt32(); p.DestBuiltTile = r.ReadInt32(); p.DestMap = r.ReadInt32();
+            p.Extended = r.ReadInt32();
             return p;
         }
     }

@@ -9,6 +9,8 @@ namespace OFFalloutEditor
         {
             ["Tool:Script area"] = "Drag to draw an area where something happens when somebody walks in, such as a trap.",
             ["Show:Script areas"] = "Show the areas where a script runs. The game never draws them.",
+            ["Show:Night"] = "Draw the map as dark as it is at night, with the light of its lamps, as in the game. The Map tab sets how dark.",
+            ["Show the map at night"] = "Draw the map as dark as it is at night, with the light of its lamps.",
             ["Area row"] = "Pick this area and show it on the map.",
             ["Delete area"] = "Take this area off the map. Its script stays in the game.",
             ["What happens here..."] = "Say what happens when somebody walks into this area. The editor writes the script.",

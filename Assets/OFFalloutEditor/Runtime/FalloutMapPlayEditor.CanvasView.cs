@@ -56,6 +56,7 @@ namespace OFFalloutEditor
             canvas.ShowWallBlockers = ShowToggle(canvas.ShowWallBlockers, "Wall blockers", false);
             canvas.ShowExitGrids = ShowToggle(canvas.ShowExitGrids, "Exit grids", false);
             canvas.ShowLights = ShowToggle(canvas.ShowLights, "Lights", false);
+            canvas.ShowNight = ShowToggle(canvas.ShowNight, "Night", true);
             showAreas = ShowToggle(showAreas, "Script areas", false);
             SetIdle(ShowToggle(canvas.ShowIdle, "Idle", false));
             GUILayout.FlexibleSpace();
@@ -169,6 +170,7 @@ namespace OFFalloutEditor
 
             if (canvasDirty || canvas.NeedsRedraw)
             {
+                canvas.Protos = protos;
                 canvas.Redraw(canvasRect, map, activeElevation, -1,
                     selectedObject != null && selectedObject.Elevation == activeElevation ? selectedObject : null, true);
                 canvasDirty = false;

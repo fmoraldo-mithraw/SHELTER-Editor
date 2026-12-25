@@ -16,7 +16,7 @@ namespace OFFalloutEditor
             Check(File.Exists(path) && book.Chapters.Count >= 8 && pages.Count >= 40 && empty.Count == 0 && dupes.Count == 0,
                 "Help: " + book.Chapters.Count + " chapters, " + pages.Count + " pages, each with text and its own id" + (empty.Count > 0 ? " EMPTY: " + string.Join(", ", empty) : "") + (dupes.Count > 0 ? " DUPLICATE: " + string.Join(", ", dupes) : ""));
             string[] contextIds = { "containers", "findtext", "maptabs", "encounterplanner", "start", "mods", "fixboy", "useitem", "screen", "paint", "place", "delete", "entrance", "building", "walls", "doors", "fill", "road", "blockers", "exits", "street", "ruin", "caveplanner", "cavemodules", "select", "scripts", "check", "dialogue", "worldmap", "quests", "tilesets", "characters", "protos", "gamedialogue", "modexport", "tutorial", "critterday", "modcheck", "modmove", "encounters", "shop", "cavebrush", "cache", "fallout1world", "crittermoves", "handy", "options", "whatsnew" };
-            var missing = contextIds.Concat(new[] { "scriptareas", "mapscript", "language" }).Where(id => book.Find(id) == null).ToList();
+            var missing = contextIds.Concat(new[] { "scriptareas", "mapscript", "language", "night" }).Where(id => book.Find(id) == null).ToList();
             Check(missing.Count == 0, "Help: F1 finds a page for every tool, tab and screen" + (missing.Count > 0 ? " MISSING: " + string.Join(", ", missing) : ""));
             Check(book.Search("exit grid").Any(p => p.Id == "exits") && HelpBook.Rich("**Save** `x`").Contains("<b>Save</b>"), "Help: search finds pages and **bold** turns into rich text");
 
@@ -27,7 +27,7 @@ namespace OFFalloutEditor
                 .Concat(new[] { "Map", "Build", "Objects", "Variables", "Check", "Dialogue" }.Select(n => "Tab:" + n))
                 .Concat(Field("StripCategoryNames").Select(n => "Strip:" + n))
                 .Concat(new[] { "Walls", "Roofs", "Objects", "Critters" }.Select(n => "Hide:" + n))
-                .Concat(new[] { "Hex grid", "Scroll blockers", "Wall blockers", "Exit grids", "Lights", "Script areas", "Idle" }.Select(n => "Show:" + n));
+                .Concat(new[] { "Hex grid", "Scroll blockers", "Wall blockers", "Exit grids", "Lights", "Night", "Script areas", "Idle" }.Select(n => "Show:" + n));
             keys = keys.Concat(Field("ModuleFilters").Select(n => "Modules:" + n));
             var noTip = keys.Where(k => !UiTips.Text.ContainsKey(k)).ToList();
             // Every button and switch written with a fixed label.

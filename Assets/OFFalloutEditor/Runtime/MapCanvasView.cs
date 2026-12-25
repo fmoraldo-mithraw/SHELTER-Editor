@@ -33,6 +33,10 @@ namespace OFFalloutEditor
         public bool ShowScrollBlockers, ShowWallBlockers, ShowLights, ShowExitGrids;
 
         public GameArt Art;
+        /// <summary>Draws the map as dark as it is at night, with the light of its lamps. NightLevel is the light of the sky in percent.</summary>
+        public bool ShowNight;
+        public int NightLevel = 40;
+        public ProtoDatabase Protos;
 
         private Texture2D texture;
         private Color32[] pixels;

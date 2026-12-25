@@ -97,6 +97,7 @@ namespace OFFalloutEditor
                 case "Wall blockers": count = protos == null ? 0 : objects.Count(o => BuildingTemplate.IsBlocker(protos, o.Pid)); break;
                 case "Exit grids": count = objects.Count(o => PidUtil.IsExitGrid(o.Pid)); break;
                 case "Script areas": count = ScriptAreas.On(map, activeElevation).Count(); break;
+                case "Night": return "Night shown, with " + canvas.NightLevel + "% light and the lamps of the map. Set the light in the Map tab, under View.";
                 case "Lights": count = objects.Count(o => o.LightDistance > 0); break;
                 default: return label + " shown" + (canvas.Zoom < 0.3f ? " (zoom in to see it)." : ".");
             }

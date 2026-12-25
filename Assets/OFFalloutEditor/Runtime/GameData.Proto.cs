@@ -40,6 +40,8 @@ namespace OFFalloutEditor
         public int OpenFlags;
         public int DestBuiltTile;
         public int DestMap;
+        /// <summary>The second set of flags. For a wall it says which way it runs, and so which side of it a lamp can light.</summary>
+        public int Extended;
 
         public string DisplayLabel
         {
@@ -209,6 +211,7 @@ namespace OFFalloutEditor
             p.LightDistance = ReadI32(raw, 0x0C);
             p.LightIntensity = ReadI32(raw, 0x10);
             p.Flags = ReadI32(raw, 0x14);
+            p.Extended = ReadI32(raw, 0x18);
             p.TypeName = typeName;
             p.FileName = fileName;
             int type = PidUtil.TypeOf(p.Pid);

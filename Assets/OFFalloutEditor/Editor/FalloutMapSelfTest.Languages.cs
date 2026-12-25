@@ -50,7 +50,8 @@ namespace OFFalloutEditor
                 bool lists = string.Join(" ", fs.Languages()) == "english french" && string.Join(" ", fs.ListDialogueNames()) == "ABEL.MSG BRUNO.MSG";
                 GameList.SetTexts(fs, QuestBook.TextPath, new Dictionary<int, string> { [100] = "Trouvé" });
                 string mine = Path.Combine(dir, "data", "text", "french", "game", "quests.msg");
-                bool wrote = File.Exists(mine) && File.ReadAllBytes(mine).Contains((byte)0xE9) && !Directory.Exists(Path.Combine(dir, "data", "text", "english")) && Words(fs, QuestBook.TextPath).Contains("Trouvé");
+                bool wrote = File.Exists(mine) && File.ReadAllBytes(mine).Contains((byte)0xE9)
+                    && !Directory.Exists(Path.Combine(dir, "data", "text", "english")) && Words(fs, QuestBook.TextPath).Contains("Trouvé");
                 Check(read && lists && wrote, "Languages: a French game is read and written in its own folder, and texts without a translation are read in English (" + read + lists + wrote + ")");
                 string french = fs.Fingerprint();
                 fs.UseLanguage("english");

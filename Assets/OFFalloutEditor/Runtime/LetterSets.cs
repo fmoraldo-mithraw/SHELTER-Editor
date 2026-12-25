@@ -39,7 +39,10 @@ namespace OFFalloutEditor
             + "\u0440\u0441\u0442\u0443\u0444\u0445\u0446\u0447\u0448\u0449\u044A\u044B\u044C\u044D\u044E\u044F";
 
         /// <summary>The 128 letters of the bytes 128 to 255.</summary>
-        public static string Upper(LetterSet set) { return set == LetterSet.CentralEuropean ? CentralEuropean : set == LetterSet.Cyrillic ? Cyrillic : Western; }
+        public static string Upper(LetterSet set)
+        {
+            return set == LetterSet.CentralEuropean ? CentralEuropean : set == LetterSet.Cyrillic ? Cyrillic : Western;
+        }
 
         /// <summary>The usual set for a language folder of the game, such as "russian".</summary>
         public static LetterSet For(string language)

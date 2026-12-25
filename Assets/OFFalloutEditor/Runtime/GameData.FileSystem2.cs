@@ -13,7 +13,7 @@ namespace OFFalloutEditor
         /// <summary>Dialogue .MSG names found in the loose text folder and in the archives.</summary>
         public List<string> ListDialogueNames()
         {
-            var set = new HashSet<string>(NamesIn(DialogueDocument.Folder).Where(n => n.EndsWith(".msg", StringComparison.Ordinal)).Select(n => n.ToUpperInvariant()));
+            var set = NamesIn(DialogueDocument.Folder).Where(n => n.EndsWith(".msg", StringComparison.Ordinal)).Select(n => n.ToUpperInvariant());
             return set.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
         }
 
