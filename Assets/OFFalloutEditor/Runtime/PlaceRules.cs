@@ -36,10 +36,13 @@ namespace OFFalloutEditor
             }
         }
 
-        public static RuleStart[] StartsOf(ScriptHome home) { return home == ScriptHome.Area ? OfArea : home == ScriptHome.Map ? OfMap : new[] { RuleStart.Used }; }
+        public static RuleStart[] StartsOf(ScriptHome home)
+        {
+            return home == ScriptHome.Area ? OfArea : home == ScriptHome.Map ? OfMap : new[] { RuleStart.Used };
+        }
 
         /// <summary>Rules that wait some minutes before they happen again, each with a number of its own to remember when that was.</summary>
-        public static List<SceneryRule> Pausing(SceneryScript s) { return s.Home == ScriptHome.Object ? new List<SceneryRule>() : s.Rules.Where(r => !r.Once && r.Pause > 0).ToList(); }
+        public static List<SceneryRule> Pausing(SceneryScript s) { return s.Rules.Where(r => s.Home != ScriptHome.Object && !r.Once && r.Pause > 0).ToList(); }
 
         /// <summary>How many numbers the script has to remember: the rules that worked are flags in one, and each pause needs one.</summary>
         public static int Slots(SceneryScript s) { return 1 + Pausing(s).Count; }

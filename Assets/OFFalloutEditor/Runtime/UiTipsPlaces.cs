@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace OFFalloutEditor
 {
-    /// <summary>Tooltips of script areas, map scripts and picking a hex; UiTips adds them to its list.</summary>
+    /// <summary>Tooltips of script areas, map scripts, picking a hex and the language of the texts; UiTips adds them to its list.</summary>
     internal static class UiTipsPlaces
     {
         public static readonly Dictionary<string, string> Text = new Dictionary<string, string>
@@ -20,6 +20,8 @@ namespace OFFalloutEditor
             ["Pick:placestart"] = "When this rule is looked at.",
             ["Pick:maplight"] = "Whether the map is dark at night, always as bright, or left alone.",
             ["Pick the hex on the map..."] = "Click the hex on the open map in place of typing its number.",
+            ["Pick:textlanguage"] = "Which translation of the game's texts the editor reads and writes.",
+            ["Pick:textletters"] = "Which alphabet the texts are stored in. Change it when you see wrong letters.",
             ["Take the selected object"] = "Use the object that is selected on the map.",
         };
     }

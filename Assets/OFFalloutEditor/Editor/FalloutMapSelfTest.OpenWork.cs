@@ -85,7 +85,8 @@ namespace OFFalloutEditor
             hand.Set("encounterDirty", false); hand.Set("dialogueDoc", null); hand.Set("protoDraft", null);
             hand.Call("AutosaveNow");
             Check(all && Directory.GetFiles(kept).Length == 0, "Autosave: random encounters, text lines and an item are kept too, and go when they are saved");
-            var works = new[] { new OpenWork("broken", () => true).Copy("a.txt", () => throw new InvalidOperationException("no")), new OpenWork("good", () => true).Copy("b.txt", () => new byte[] { 65 }) };
+            OpenWork broken = new OpenWork("broken", () => true).Copy("a.txt", () => throw new InvalidOperationException("no"));
+            var works = new[] { broken, new OpenWork("good", () => true).Copy("b.txt", () => new byte[] { 65 }) };
             Check(OpenWork.Keep(works, kept).Count == 1 && Text("b.txt") == "A", "Autosave: work that cannot be written does not stop the rest");
         }
 

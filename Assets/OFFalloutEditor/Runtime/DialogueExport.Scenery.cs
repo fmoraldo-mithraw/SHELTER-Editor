@@ -129,7 +129,8 @@ namespace OFFalloutEditor
                 case ObjectChange.UnlocksAndOpens: Line("obj_unlock(self_obj);"); Line("obj_open(self_obj);"); break;
             }
             // While a map opens, the player is put on their place after this: the game has a command of its own for it.
-            if (r.Goes == PlayerGoes.Hex && r.Start == RuleStart.Enters) Line("override_map_start(" + r.Hex % MapConstants.HexWidth + ", " + r.Hex / MapConstants.HexWidth + ", " + r.Level + ", 0);");
+            if (r.Goes == PlayerGoes.Hex && r.Start == RuleStart.Enters)
+                Line("override_map_start(" + r.Hex % MapConstants.HexWidth + ", " + r.Hex / MapConstants.HexWidth + ", " + r.Level + ", 0);");
             else if (r.Goes == PlayerGoes.Hex) Line("move_to(dude_obj, " + r.Hex + ", " + r.Level + ");");
             // The other map opens once the script is done, at its start.
             if (r.Goes == PlayerGoes.Map) Line("load_map(" + r.Map + ", 0);");

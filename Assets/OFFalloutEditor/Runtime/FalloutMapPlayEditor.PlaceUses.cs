@@ -35,7 +35,8 @@ namespace OFFalloutEditor
             try
             {
                 int line = home == ScriptHome.Map ? map.ScriptIndex - 1 : ScriptAreas.Find(map, sid)?.Index ?? -1;
-                string has = line >= 0 ? Path.GetFileNameWithoutExtension(protos.ScriptName(line) ?? "") : "", stem = Path.GetFileNameWithoutExtension(map.Name);
+                string has = line >= 0 ? Path.GetFileNameWithoutExtension(protos.ScriptName(line) ?? "") : "";
+                string stem = Path.GetFileNameWithoutExtension(map.Name);
                 SceneryScript made = has.Length == 0 ? null : SceneryScript.Load(gameFs, has);
                 if (made != null && made.Home != home) made = null;
                 if (made != null) made.ScriptIndex = line;
@@ -92,7 +93,8 @@ namespace OFFalloutEditor
 
         private void DrawPlaceList()
         {
-            usesListScroll = GUILayout.BeginScrollView(usesListScroll, false, true, GUIStyle.none, theme.verticalScrollbar, panelStyle, GUILayout.ExpandHeight(true));
+            GUIStyle bar = theme.verticalScrollbar;
+            usesListScroll = GUILayout.BeginScrollView(usesListScroll, false, true, GUIStyle.none, bar, panelStyle, GUILayout.ExpandHeight(true));
             Bold(uses.Home == ScriptHome.Map ? "What happens on this map" : "What happens in this area");
             Mini("Every rule that passes happens, from the top down.");
             for (int i = 0; i < uses.Rules.Count; i++)
@@ -107,7 +109,13 @@ namespace OFFalloutEditor
                     GUIUtility.ExitGUI();
                 }
                 GUI.enabled = i > 0;
-                if (GUILayout.Button(Tip("Up", "Rule up"), GUILayout.Width(44))) { uses.Rules.RemoveAt(i); uses.Rules.Insert(i - 1, r); selUse = i - 1; GUIUtility.ExitGUI(); }
+                if (GUILayout.Button(Tip("Up", "Rule up"), GUILayout.Width(44)))
+                {
+                    uses.Rules.RemoveAt(i);
+                    uses.Rules.Insert(i - 1, r);
+                    selUse = i - 1;
+                    GUIUtility.ExitGUI();
+                }
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
             }

@@ -57,6 +57,7 @@ namespace OFFalloutEditor
                 : gameFolder + "\n" + (protos == null ? 0 : protos.LoadedFileCount) + " prototypes, " + gameFs.ModNames.Count + " mods", miniWrap);
             if (GUILayout.Button(Tip(gameFs == null ? "Choose the folder..." : "Change folder...", "Game Folder..."), gameFs == null ? accentStyleButton : GUI.skin.button)) OpenFolderDialog();
             Wrap("The Fallout folder the editor reads maps, art and prototypes from.");
+            DrawLanguage();
             GUILayout.Space(8);
             Section("Keybindings");
             Wrap("These keys work in the editor. They are fixed for now.");

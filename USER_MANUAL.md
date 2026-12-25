@@ -49,6 +49,15 @@ For a Fallout 2 folder, the editor also reads mods: mod archives and folders fro
 
 Without a game folder you can still open and edit loose `.MAP` files, paint tiles and make dialogue files. You cannot place real prototypes, use container prototypes or run the game.
 
+### Language of the game's texts
+
+The game keeps its texts in one folder for each language, such as `text\english` and `text\french`. The editor uses the language in the game's settings (`fallout2.cfg` or `fallout.cfg`, `[system]`, `language`) when the game has texts in it, and English otherwise. Where this manual says `text\english`, it means the folder of that language.
+
+- **Options...**, **Language of the game's texts** — choose another folder, or go back to **As the game is set**. The choice is kept for each game folder. The game's own settings do not change.
+- A text that is missing in the language is read in English, as Fallout 2 CE does. Saving writes it into the folder of the language.
+- The second list sets the letters: **Western** (Windows 1252), **Central European** (1250) or **Cyrillic** (1251). It follows the language at first. Change it when a translation keeps its texts in the English folder and you see wrong letters.
+- The texts are read again after a change, so the editor asks you to save a dialogue first.
+
 ### Mods and load order
 
 The editor uses the same file order as the game (from `ddraw.ini`):
@@ -89,7 +98,7 @@ Toolbar buttons:
 - **Undo** and **Redo** — take back the last map edit, or do it again. Keys: **Ctrl+Z** (undo), **Ctrl+Y** or **Ctrl+Shift+Z** (redo). Edits made close together (typing one value, one paint drag) are one step. The editor keeps the last 200 steps. Each open map tab has its own history. For every unsaved map tab the last 50 steps are kept with its recovery copy, so Undo works again after a restart. Undo works for map data and the Hi-Res map edges. Dialogue text is not part of it; the dialogue designer has its own Undo.
 - **Save** — write the current map. Errors block saving. Before it writes, the editor lists the files and what changed since the map was loaded or saved last (header, floor and roof squares, objects added, removed or changed, map edges). Click **OK** to write.
 - **Save As...** — write the map and the `.edg` file (when Hi-Res Patch is on) to a folder you choose, after the same list. If a file with that name is already there, the editor asks first and keeps the old file as `<name>.bak`, `<name>.bak.2` and so on (up to 5 copies). Saves go to a temporary file first, so a failed save never leaves a half-written map.
-- **Options...** — UI size, start screen, keybindings, and the game folder (**Choose the folder...** / **Change folder...**).
+- **Options...** — UI size, start screen, keybindings, the game folder (**Choose the folder...** / **Change folder...**) and the language of the game's texts.
 - **Test in Game** — write the map to the game folder and start the engine on it. See section 12.
 - On the right, the toolbar shows the file name, or "Unsaved changes".
 

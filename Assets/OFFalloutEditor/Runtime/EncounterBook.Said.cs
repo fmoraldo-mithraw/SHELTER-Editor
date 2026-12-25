@@ -47,7 +47,8 @@ namespace OFFalloutEditor
         /// <summary>What the player reads at each encounter that has a text, one on a line, for a copy of unsaved work.</summary>
         public string SaidLines()
         {
-            return string.Concat(Tables.SelectMany(t => t.Lines.Select((l, i) => string.IsNullOrWhiteSpace(l.Said) ? "" : t.Name + ", encounter " + (i + 1) + ": " + l.Said.Trim() + "\r\n")));
+            return string.Concat(Tables.SelectMany(t => t.Lines.Select((l, i) =>
+                string.IsNullOrWhiteSpace(l.Said) ? "" : t.Name + ", encounter " + (i + 1) + ": " + l.Said.Trim() + "\r\n")));
         }
 
         /// <summary>The file and the texts, for undo.</summary>

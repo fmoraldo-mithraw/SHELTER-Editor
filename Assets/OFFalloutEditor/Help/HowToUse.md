@@ -833,6 +833,16 @@ In dialogues, use **Quest stage** (condition) and **Set quest stage** (result) t
 
 **Find who uses it** looks through every script of the game for the ones that move the quest to each stage or wait for it. It warns when nothing starts the quest or nothing can finish it.
 
+## Other languages {language}
+The editor reads and writes the texts of the game in the language that the game is set to.
+1. Click **Options...** in the top bar.
+2. Under **Language of the game's texts** choose a folder, such as french. **As the game is set** takes the one from the game's settings.
+3. Do names or dialogues show wrong letters? Choose the letters below it: Western, Central European or Cyrillic. Some translations keep their texts in the English folder.
+
+- A text that is missing in your language is read in English. When you save it, it goes into the folder of your language.
+- Save your dialogue and quests first: the texts are read again.
+- The choice is kept for each game folder.
+
 ## Text lines (.MSG files) {msg}
 The **Dialogue** tab also edits message files line by line: each line has a number, an optional sound and the text. **Save to game folder** writes it where the game looks first.
 

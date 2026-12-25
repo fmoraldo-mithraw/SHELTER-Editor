@@ -34,6 +34,14 @@ namespace OFFalloutEditor
             linkPickOpen = true;
         }
 
+        private void TakeHex()
+        {
+            Action<int, int> take = hexTaken;
+            int hex = linkPicked.Hex, level = linkPicked.Level;
+            CloseLinkPick();
+            take(hex, level);
+        }
+
         /// <summary>The button beside a hex that is typed as a number.</summary>
         private void HexButton(string what, int hex, int level, Action<int, int> taken)
         {

@@ -93,7 +93,15 @@ namespace OFFalloutEditor
             string sslc = Environment.GetEnvironmentVariable("OF_SSLC");
             if (string.IsNullOrEmpty(sslc) || !File.Exists(sslc)) { Lines.Add("INFO set OF_SSLC to also test the scripts of areas and maps"); return; }
             string dir = TinyGame(Path.Combine(Path.GetTempPath(), "of_place_" + Guid.NewGuid().ToString("N")), "scripts/scripts.lst", "obj_dude.int    ; player # local_vars=0\r\n");
-            try { using (GameFileSystem fs = GameFileSystem.Open(dir)) { TestAreaPlayed(fs, sslc, trap); TestMapPlayed(fs, sslc, town); TestPlaceKeeps(fs, sslc); } }
+            try
+            {
+                using (GameFileSystem fs = GameFileSystem.Open(dir))
+                {
+                    TestAreaPlayed(fs, sslc, trap);
+                    TestMapPlayed(fs, sslc, town);
+                    TestPlaceKeeps(fs, sslc);
+                }
+            }
             finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
         }
 
@@ -168,7 +176,8 @@ namespace OFFalloutEditor
         private static void TestAreaTool()
         {
             string dir = TinyGame(Path.Combine(Path.GetTempPath(), "of_areas_" + Guid.NewGuid().ToString("N")), "scripts/scripts.lst", "obj_dude.int    ; player # local_vars=0\r\nother.int ; x\r\n");
-            int mid = BuildingGeometry.Tile(60, 60), edge = HexLattice.Ring1(HexLattice.Ring1(mid).First()).Last(h => ScriptAreas.Steps(mid, h) == 2), far = BuildingGeometry.Tile(90, 90);
+            int mid = BuildingGeometry.Tile(60, 60), far = BuildingGeometry.Tile(90, 90);
+            int edge = HexLattice.Ring1(HexLattice.Ring1(mid).First()).Last(h => ScriptAreas.Steps(mid, h) == 2);
             try
             {
                 using (GameFileSystem fs = GameFileSystem.Open(dir))
@@ -185,7 +194,8 @@ namespace OFFalloutEditor
                     Drag(mid, edge);
                     MapScriptRecord z = All()[0];
                     bool drawn = z.Radius == 2 && ScriptAreas.HexOf(z) == mid && ScriptAreas.Hexes(z).Count == 19 && ScriptAreas.Edge(mid, 2).Count() == 12;
-                    bool error = MapValidator.Validate(hand.Map, CompatibilityOptions.None, null, hand.Get<List<EdgeBlock>>("edges")).Any(i => i.Severity == IssueSeverity.Error && i.Message.Contains("script area"));
+                    bool error = MapValidator.Validate(hand.Map, CompatibilityOptions.None, null, hand.Get<List<EdgeBlock>>("edges"))
+                        .Any(i => i.Severity == IssueSeverity.Error && i.Message.Contains("script area"));
                     Drag(edge, edge);
                     bool picked = All().Count == 1 && hand.Get<int>("selArea") == z.Sid;
                     Drag(mid, far);

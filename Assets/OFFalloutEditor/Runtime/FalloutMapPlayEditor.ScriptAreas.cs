@@ -54,7 +54,13 @@ namespace OFFalloutEditor
             {
                 areaListScroll = GUILayout.BeginScrollView(areaListScroll, GUILayout.Height(Mathf.Min(150f, here.Count * 26f + 6f)));
                 foreach (MapScriptRecord a in here)
-                    if (GUILayout.Button(Tip("Hex " + ScriptAreas.HexOf(a) + ": " + AreaScriptName(a), "Area row"), a.Sid == selArea ? accentStyleButton : GUI.skin.button)) { selArea = a.Sid; canvas.CenterOnHex(ScriptAreas.HexOf(a)); canvasDirty = true; }
+                {
+                    GUIContent name = Tip("Hex " + ScriptAreas.HexOf(a) + ": " + AreaScriptName(a), "Area row");
+                    if (!GUILayout.Button(name, a.Sid == selArea ? accentStyleButton : GUI.skin.button)) continue;
+                    selArea = a.Sid;
+                    canvas.CenterOnHex(ScriptAreas.HexOf(a));
+                    canvasDirty = true;
+                }
                 GUILayout.EndScrollView();
             }
             MapScriptRecord z = PickedArea;
@@ -65,10 +71,21 @@ namespace OFFalloutEditor
             if (reach != z.Radius) { z.Radius = ScriptAreas.Clamp(reach); MarkDirtyAs("Script area"); }
             if (line != z.Index && line >= -1) { z.Index = line; MarkDirtyAs("Script area"); }
             Mini(z.Index < 0 ? "It has no script yet, so nothing happens in it." : "Script: " + AreaScriptName(z));
-            if (CanScriptPlaces && GUILayout.Button(Tip("What happens here..."), accentStyleButton, GUILayout.Height(26))) { OpenPlaceUses(ScriptHome.Area, z.Sid); GUIUtility.ExitGUI(); }
+            if (CanScriptPlaces && GUILayout.Button(Tip("What happens here..."), accentStyleButton, GUILayout.Height(26)))
+            {
+                OpenPlaceUses(ScriptHome.Area, z.Sid);
+                GUIUtility.ExitGUI();
+            }
             if (gameFs == null) Mini("Load the game folder to say what happens in it.");
             else if (gameFs.IsFallout1) Mini("For Fallout 1, type the line of a script the game has.");
-            if (GUILayout.Button(Tip("Delete area"))) { ScriptAreas.Remove(map, z); selArea = -1; MarkDirtyAs("Script area"); statusMessage = "Deleted the script area."; GUIUtility.ExitGUI(); }
+            if (GUILayout.Button(Tip("Delete area")))
+            {
+                ScriptAreas.Remove(map, z);
+                selArea = -1;
+                MarkDirtyAs("Script area");
+                statusMessage = "Deleted the script area.";
+                GUIUtility.ExitGUI();
+            }
             GUILayout.EndVertical();
         }
 
@@ -90,7 +107,8 @@ namespace OFFalloutEditor
                 canvas.DrawHexMarks(canvasRect, new[] { hex }, AreaPicked);
             }
             if (!mapToolDragging || tool != ToolMode.Zone || areaMoving || toolStartHex < 0) return;
-            canvas.DrawHexMarks(canvasRect, ScriptAreas.Edge(toolStartHex, toolStartHex == toolEndHex ? UsualReach : ScriptAreas.Steps(toolStartHex, toolEndHex)), AreaPicked);
+            int reach = toolStartHex == toolEndHex ? UsualReach : ScriptAreas.Steps(toolStartHex, toolEndHex);
+            canvas.DrawHexMarks(canvasRect, ScriptAreas.Edge(toolStartHex, reach), AreaPicked);
         }
 
         private bool showAreas;

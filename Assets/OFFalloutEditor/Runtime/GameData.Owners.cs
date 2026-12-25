@@ -62,6 +62,15 @@ namespace OFFalloutEditor
         public HashSet<string> NamesIn(string folder)
         {
             var names = new HashSet<string>(StringComparer.Ordinal);
+            // Texts that are not translated are read in English, so those count too.
+            if (Localized(folder) != folder) names.UnionWith(NamesRightIn(folder));
+            names.UnionWith(NamesRightIn(Localized(folder)));
+            return names;
+        }
+
+        private HashSet<string> NamesRightIn(string folder)
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
             string prefix = folder.ToLowerInvariant() + "/";
             foreach (string dir in looseDirs)
             {

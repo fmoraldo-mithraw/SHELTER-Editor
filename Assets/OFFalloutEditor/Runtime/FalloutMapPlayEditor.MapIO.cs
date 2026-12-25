@@ -152,10 +152,12 @@ namespace OFFalloutEditor
         private void TryLoadGameFolder(string folder, bool showResult)
         {
             GameFileSystem vfs = null;
+            (LetterSet letters, string texts) = (GameText.Letters, GameText.Folder);
             try
             {
                 vfs = GameFileSystem.Open(folder);
                 vfs.UseMod(PlayerPrefs.GetString(OpenModKey(vfs.GameRoot), ""));
+                UseTextsOf(vfs);
                 var db = ProtoDatabase.Load(vfs);
                 if (db.LoadedFileCount == 0 && !vfs.HasArchives)
                     throw new InvalidDataException("No Fallout game data was found. Choose the game folder that contains master.dat and critter.dat (Fallout 1 or Fallout 2).");
@@ -194,7 +196,7 @@ namespace OFFalloutEditor
             }
             catch (Exception ex)
             {
-                if (vfs != null) vfs.Dispose();
+                if (vfs != null) { vfs.Dispose(); GameText.Use(letters, texts); }
                 gameDataLoadFailed = true;
                 gameStatus = "Game data failed: " + ex.Message;
                 if (showResult) ShowMessage("Could not load game data", ex.Message);

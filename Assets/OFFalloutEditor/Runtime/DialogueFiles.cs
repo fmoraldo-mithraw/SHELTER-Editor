@@ -121,7 +121,8 @@ namespace OFFalloutEditor
                     sb.Append(entry.Raw);
                     continue;
                 }
-                string body = NoBraces((plain ? GameText.Plain(entry.Text, "message " + entry.Id) : entry.Text ?? "").Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' '));
+                string text = plain ? GameText.Plain(entry.Text, "message " + entry.Id) : entry.Text ?? "";
+                string body = NoBraces(text.Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' '));
                 string sound = NoBraces(OneLine(entry.Sound));
                 sb.Append('{').Append(entry.Id).Append("}{").Append(sound).Append("}{").Append(body).Append('}');
             }

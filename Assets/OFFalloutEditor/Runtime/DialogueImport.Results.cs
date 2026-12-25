@@ -27,7 +27,11 @@ namespace OFFalloutEditor
             if (e.Is("gsay_message") && e.Args[2].IsNumber(out int mood)) return Spoken(ActionKind.SayAndWait, e.Args[0], e.Args[1], mood);
             string script = text.Steps(new[] { s });
             foreach (var t in DialogueTerms.Actions)
-                if (t.Value.Read(script, out int about, out int extra, out int value, out string words)) return new DialogueAction { Kind = t.Key == ActionKind.CritterAppears && PidUtil.TypeOf(about) == (int)ObjectType.Item ? ActionKind.ItemAppears : t.Key, Ref = about, Extra = extra, Value = value, Text = words };
+                if (t.Value.Read(script, out int about, out int extra, out int value, out string words))
+                {
+                    bool thing = t.Key == ActionKind.CritterAppears && PidUtil.TypeOf(about) == (int)ObjectType.Item;
+                    return new DialogueAction { Kind = thing ? ActionKind.ItemAppears : t.Key, Ref = about, Extra = extra, Value = value, Text = words };
+                }
             return Variable(e);
         }
 

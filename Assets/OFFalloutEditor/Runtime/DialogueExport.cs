@@ -42,7 +42,7 @@ namespace OFFalloutEditor
         public static DialogueDocument WriteMsg(DialogueGraph g) { return new DialogueTexts(g).Doc; }
 
         private static string SslPath(DialogueGraph g, string root) { return Path.Combine(root, "scripts_src", g.ScriptName.ToLowerInvariant() + ".ssl"); }
-        private static string MsgPath(DialogueGraph g, string root, string data) { return Path.Combine(data ?? Path.Combine(root, "data"), "text", "english", "dialog", g.ScriptName.ToUpperInvariant() + ".MSG"); }
+        private static string MsgPath(DialogueGraph g, string root, string data) { return Path.Combine(data ?? Path.Combine(root, "data"), "text", GameText.Folder, "dialog", g.ScriptName.ToUpperInvariant() + ".MSG"); }
         private static string IntPath(DialogueGraph g, string root, string data) { return Path.Combine(data ?? Path.Combine(root, "data"), "scripts", g.ScriptName.ToLowerInvariant() + ".int"); }
 
         // What Export wrote since the editor started. A file that still looks like that holds nobody else's work.

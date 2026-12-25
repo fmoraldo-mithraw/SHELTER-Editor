@@ -13,10 +13,6 @@ namespace OFFalloutEditor
     /// </summary>
     public static class GameText
     {
-        /// <summary>Bytes 128 to 159 of Western texts. A control sign stands for a byte without a letter, so that every file can be written back.</summary>
-        private const string WesternSigns = "\u20AC\u0081\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152\u008D\u017D\u008F"
-            + "\u0090\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153\u009D\u017E\u0178";
-
         private static readonly Dictionary<char, string> PlainForms = new Dictionary<char, string>
         {
             ['\u2018'] = "'", ['\u2019'] = "'", ['\u201A'] = "'", ['\u201B'] = "'", ['\u2032'] = "'", ['\u02BC'] = "'",
@@ -29,12 +25,24 @@ namespace OFFalloutEditor
         };
 
         /// <summary>The letter of each byte from 128 on.</summary>
-        private static string upper = Upper(WesternSigns);
+        private static string upper = LetterSets.Upper(LetterSet.Western);
         private static Dictionary<char, byte> bytes = Turned(upper);
         /// <summary>Whether the game's font draws a byte. Null when no font was read.</summary>
         private static bool[] drawn;
 
-        private static string Upper(string signs) { return signs + new string(Enumerable.Range(0xA0, 0x60).Select(i => (char)i).ToArray()); }
+        /// <summary>The folder below text\\ that exported dialogues go into. The game's files know their own; see GameFileSystem.Language.</summary>
+        public static string Folder { get; private set; } = GameFileSystem.English;
+
+        /// <summary>The set of letters that texts are read and written with now.</summary>
+        public static LetterSet Letters { get; private set; }
+
+        public static void Use(LetterSet set, string folder = GameFileSystem.English)
+        {
+            Folder = folder;
+            Letters = set;
+            upper = LetterSets.Upper(set);
+            bytes = Turned(upper);
+        }
 
         private static Dictionary<char, byte> Turned(string letters)
         {
@@ -76,11 +84,15 @@ namespace OFFalloutEditor
             return data;
         }
 
-        /// <summary>True when the game stores the letter and its font draws it. A letter it only stores can come from the game's own files, so it is never refused.</summary>
+        /// <summary>
+        /// True when the game stores the letter and its font draws it. A letter it only stores can come from the game's own files, so it is never refused.
+        /// </summary>
         private static bool Has(char c)
         {
             int b = ByteOf(c);
-            return b >= 0 && (b < 128 || (drawn != null ? drawn[b] : b >= 0xA0));
+            if (b < 128) return b >= 0;
+            // Without the font: the places from 128 to 159 hold signs in Western texts, and letters in the others.
+            return drawn != null ? drawn[b] : b >= 0xA0 || Letters != LetterSet.Western && char.IsLetter(c);
         }
 
         /// <summary>The letters to write for one the game does not have: a plain sign, or the letter without its accent. Null when there is none.</summary>
@@ -88,7 +100,8 @@ namespace OFFalloutEditor
         {
             if (PlainForms.TryGetValue(c, out string known) && known.All(Has)) return known;
             if (char.IsSurrogate(c)) return null;
-            string bare = new string(c.ToString().Normalize(NormalizationForm.FormD).Where(x => CharUnicodeInfo.GetUnicodeCategory(x) != UnicodeCategory.NonSpacingMark).ToArray());
+            bool Letter(char x) { return CharUnicodeInfo.GetUnicodeCategory(x) != UnicodeCategory.NonSpacingMark; }
+            string bare = new string(c.ToString().Normalize(NormalizationForm.FormD).Where(Letter).ToArray());
             return bare.Length > 0 && bare != c.ToString() && bare.All(Has) ? bare : null;
         }
 
@@ -122,8 +135,10 @@ namespace OFFalloutEditor
         /// <summary>What Plain changes in these texts, as "œ to oe, ’ to '". Empty when nothing changes.</summary>
         public static string Changes(IEnumerable<string> texts)
         {
-            var letters = texts.SelectMany(t => t ?? "").Where(c => !Has(c)).Distinct().Select(c => new { Letter = c, Form = PlainForm(c) }).Where(x => x.Form != null);
-            return string.Join(", ", letters.Select(x => char.IsWhiteSpace(x.Letter) ? "special spaces to plain ones" : x.Letter + " to " + (x.Form.Length == 0 ? "nothing" : x.Form)).Distinct().Take(8));
+            var said = new List<string>();
+            foreach (char c in texts.SelectMany(t => t ?? "").Where(c => !Has(c)).Distinct())
+                if (PlainForm(c) is string form) said.Add(char.IsWhiteSpace(c) ? "special spaces to plain ones" : c + " to " + (form.Length == 0 ? "nothing" : form));
+            return string.Join(", ", said.Distinct().Take(8));
         }
 
         public static string NoLetter(string letters, string where)

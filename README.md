@@ -19,6 +19,7 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 **New**
 - **Script areas**: draw an area on the map and say what happens when somebody walks in: a trap with a roll, an ambush, a voice, a door that opens. The editor writes the script.
 - **What happens on this map...**: the same for the whole map: when the player arrives, a while later, every minute, or on the way out. It also lets the map get dark at night.
+- **Games in other languages**: names, dialogues, quests and all other texts are read and written in the language your game is set to, also with Polish, Czech or Russian letters.
 
 **Improved and fixed**
 - **Unsaved work is safer**: choosing another game folder, or opening a map of another install, now asks before unsaved quests, world map, encounters, recipes or item edits are lost.
@@ -75,6 +76,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 - **Reads the game directly**: open your Fallout 1 or Fallout 2 folder and the editor reads the game's own archives. Nothing needs to be unpacked. Maps are drawn with the original art and colours. After the first read the prototypes and what the editor learns from the maps (streets, road edges, ruins, caves, house styles, ground and encounter pieces) are kept in a cache file, so the next start has them ready. (6.7)
 - **Loads your mods as the game does**: mods from `mods_order.txt`, patch files, sfall files and loose files in the data folder are loaded in the game's own order, so you see the same walls, items, texts and maps as in your modded game.
 - **Fix-Boy recipes...**: for games with the EcCo mod, whose Fix-Boy lets the player craft things. See all its recipes by category, with the picture of what each one makes. Choose the item, how many, the components and tools (also "this one or that one"), the skills, the time it takes and what unlocks it. Make new recipes or copy one, and let an NPC teach a recipe in a dialogue. The button shows only when your game has the Fix-Boy. (6.4)
+- **Other languages**: the editor reads and writes the texts in the folder of the language your game uses, such as `text\french`, and knows Western, Central European and Cyrillic letters. You can choose another one in the options. (next)
 - **Several installs**: the editor finds the game folder by itself, and switches to the right install when you open a map that belongs to another one.
 
 ### Open, save and share

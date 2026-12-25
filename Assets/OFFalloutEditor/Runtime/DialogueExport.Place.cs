@@ -10,7 +10,9 @@ namespace OFFalloutEditor
     {
         /// <summary>Timers of ours start here, so that they do not meet those of an old script.</summary>
         private const int FirstTimer = 7100;
-        /// <summary>The game also opens the map when a saved game is loaded. The player did not arrive then, and running timers are in the saved game.</summary>
+        /// <summary>
+        /// The game also opens the map when a saved game is loaded. The player did not arrive then, and running timers are in the saved game.
+        /// </summary>
         private const string NotLoading = "(metarule(22, 0) == 0)";
 
         private static string WritePlace(DialogueGraph g)

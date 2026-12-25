@@ -47,6 +47,10 @@ namespace OFFalloutEditor
                         "Click *Show me*. The same screen opens with *Options...* in the top bar.",
                         "Under UI size, make the text bigger or smaller. Under Keybindings you see every key.",
                         "Click *< Back*. Then click *Next*."),
+                    new TutorialStep("Choose the language", "Is your game in French, Polish or Russian? The editor reads and writes its texts in that language.", "options").Do(
+                        "Click *Show me*. Scroll down to *Language of the game's texts*.",
+                        "Your language is already chosen when the game is set to it. Another folder: click the first button and choose it.",
+                        "Wrong letters in names and dialogues? Choose others with the second button. Then click *Next*."),
                     new TutorialStep("See what is new", "Every published version with what it brought. It is loaded from the internet.", "map").Do(
                         "Click *Show me* to see the map.",
                         "In the top bar, click *What's new...*. Scroll down to older versions.",

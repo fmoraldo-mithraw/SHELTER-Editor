@@ -146,6 +146,7 @@ namespace OFFalloutEditor
             // Loose files in the game root stay available (old behavior), below every archive.
             vfs.AddLooseDir(root);
 
+            vfs.FindLanguage(cfg);
             string summary = vfs.baseArchiveNames.Count == 0 ? "no DAT archives" : string.Join(", ", vfs.baseArchiveNames.ToArray());
             if (vfs.ModNames.Count > 0) summary += " + " + vfs.ModNames.Count + " mod(s) from " + ModOrder.FileName(root);
             vfs.ArchiveSummary = summary;
@@ -157,19 +158,23 @@ namespace OFFalloutEditor
         /// <summary>True when any source has the file. Does not read or unpack it.</summary>
         public bool FileExists(string relativePath)
         {
-            string rel = (relativePath ?? "").Replace('\\', '/').TrimStart('/');
+            string rel = Localized(relativePath), english = PlainPath(relativePath);
             if (rel.Length == 0) return false;
-            foreach (var source in sources)
-            {
-                if (source.Has(rel)) return true;
-            }
-            return false;
+            return sources.Any(s => s.Has(rel)) || rel != english && sources.Any(s => s.Has(english));
         }
 
         public byte[] ReadFile(string relativePath)
         {
-            string rel = (relativePath ?? "").Replace('\\', '/').TrimStart('/');
+            string rel = Localized(relativePath), english = PlainPath(relativePath);
             if (rel.Length == 0) return null;
+            // A text that is not translated is read in English, as Fallout 2 CE does.
+            return FirstCopy(rel) ?? (rel == english ? null : FirstCopy(english));
+        }
+
+        private static string PlainPath(string relative) { return (relative ?? "").Replace('\\', '/').TrimStart('/'); }
+
+        private byte[] FirstCopy(string rel)
+        {
             foreach (var source in sources)
             {
                 byte[] data = source.Read(rel);

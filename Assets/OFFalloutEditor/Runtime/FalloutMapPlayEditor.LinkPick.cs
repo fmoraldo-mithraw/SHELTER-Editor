@@ -143,7 +143,7 @@ namespace OFFalloutEditor
         private void ApplyLinkPick()
         {
             if (LinkMissing() != null) return;
-            if (hexTaken != null) { Action<int, int> take = hexTaken; int hex = linkPicked.Hex, level = linkPicked.Level; CloseLinkPick(); take(hex, level); return; }
+            if (hexTaken != null) { TakeHex(); return; }
             MapLink to = LinkResult();
             string file = linkFile;
             bool goBack = LinkCanGoBack && linkBack;

@@ -7,7 +7,7 @@ namespace OFFalloutEditor
         /// <summary>The file as the game and its mods bring it, without the copy in the write folder. Null when only that one has it.</summary>
         public byte[] ReadUnderData(string relativePath)
         {
-            string rel = (relativePath ?? "").Replace('\\', '/').TrimStart('/'), data = System.IO.Path.GetFullPath(WriteFolder).TrimEnd('\\', '/');
+            string rel = Localized(relativePath), data = System.IO.Path.GetFullPath(WriteFolder).TrimEnd('\\', '/');
             foreach (IFileSource source in sources)
             {
                 if (source is LooseSource loose && string.Equals(loose.Dir, data, StringComparison.OrdinalIgnoreCase)) continue;

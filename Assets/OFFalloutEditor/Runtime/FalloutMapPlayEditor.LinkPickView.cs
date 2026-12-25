@@ -113,7 +113,10 @@ namespace OFFalloutEditor
         {
             GUILayout.BeginHorizontal();
             foreach (int level in linkMap.PresentElevations())
-                if (GUILayout.Button(Tip("Elevation " + level, "Link:Elevation"), level == linkPicked.Level ? accentStyleButton : GUI.skin.button)) { SetLinkLevel(level); GUIUtility.ExitGUI(); }
+            {
+                GUIStyle style = level == linkPicked.Level ? accentStyleButton : GUI.skin.button;
+                if (GUILayout.Button(Tip("Elevation " + level, "Link:Elevation"), style)) { SetLinkLevel(level); GUIUtility.ExitGUI(); }
+            }
             GUILayout.EndHorizontal();
         }
 

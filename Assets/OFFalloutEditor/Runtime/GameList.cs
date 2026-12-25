@@ -12,7 +12,7 @@ namespace OFFalloutEditor
     /// </summary>
     public static class GameList
     {
-        public static string PathOf(GameFileSystem fs, string relative) { return Path.Combine(fs.WriteFolder, relative.Replace('/', Path.DirectorySeparatorChar)); }
+        public static string PathOf(GameFileSystem fs, string relative) { return Path.Combine(fs.WriteFolder, fs.Localized(relative).Replace('/', Path.DirectorySeparatorChar)); }
 
         /// <summary>Adds lines at the end of a list. A last line without a line end gets one first.</summary>
         public static void Append(GameFileSystem fs, string relative, IList<string> lines)

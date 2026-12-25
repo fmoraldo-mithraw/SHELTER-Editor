@@ -30,14 +30,19 @@ namespace OFFalloutEditor
                 new OpenWork("the tileset", () => tilesetDirty && tileset != null).Copy("tileset.json", () => Utf8(tileset.ToJson())),
                 new OpenWork("the item or scenery", () => ProtoDirty, true)
                     .Copy("item.pro", () => protoDraft.Raw)
-                    .Copy("item.txt", () => Utf8("Number " + (protoInfo == null ? "?" : (protoInfo.Pid & 0xFFFFFF).ToString()) + (protoDraft.Type == (int)ObjectType.Item ? ", item" : ", scenery")
-                        + "\r\nName: " + protoDraft.Name + "\r\nDescription: " + protoDraft.Description + "\r\n")),
+                    .Copy("item.txt", () => Utf8(ProtoDraftWords())),
                 new OpenWork("the Fix-Boy recipes", () => fixDirty && fixBook != null, true).Copy("fixboy.txt", () => fixBook.Write()),
                 new OpenWork(() => (uses.Day.On ? "the day of " : uses.Home == ScriptHome.Object ? "what items do on " : "what happens in ") + uses.Title, () => usesDirty && uses != null, true)
                     .Copy("uses.json", () => Utf8(JsonUtility.ToJson(uses))),
                 new OpenWork("the text lines", TextLinesUnsaved)
                     .Copy("text_lines.msg", () => Utf8("# " + dialogueDoc.Name + "\r\n").Concat(dialogueDoc.CopyBytes()).ToArray())
             };
+        }
+
+        private string ProtoDraftWords()
+        {
+            string number = protoInfo == null ? "?" : (protoInfo.Pid & 0xFFFFFF).ToString(), kind = protoDraft.Type == (int)ObjectType.Item ? "item" : "scenery";
+            return "Number " + number + ", " + kind + "\r\nName: " + protoDraft.Name + "\r\nDescription: " + protoDraft.Description + "\r\n";
         }
 
         /// <summary>Quests, the world map and more are read again with other game files, so unsaved changes in them would be lost: asks first.</summary>

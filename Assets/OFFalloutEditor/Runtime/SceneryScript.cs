@@ -43,7 +43,10 @@ namespace OFFalloutEditor
         public bool BySkill { get { return Skill >= 0; } }
         public bool ByHand { get { return Skill < 0 && Pid == 0; } }
         public bool ByItem { get { return Skill < 0 && Pid != 0; } }
-        public bool DoesNothing { get { return Says.Trim().Length == 0 && Results.Count == 0 && Fails.Count == 0 && Change == ObjectChange.Nothing && Goes == PlayerGoes.Nowhere; } }
+        public bool DoesNothing
+        {
+            get { return Says.Trim().Length == 0 && Results.Count + Fails.Count == 0 && Change == ObjectChange.Nothing && Goes == PlayerGoes.Nowhere; }
+        }
     }
 
     /// <summary>
@@ -81,7 +84,8 @@ namespace OFFalloutEditor
         {
             ActionKind.GiveItem, ActionKind.TakeItem, ActionKind.Caps, ActionKind.GiveXp, ActionKind.Karma, ActionKind.SetQuest, ActionKind.SetGlobal, ActionKind.AddGlobal, ActionKind.GlobalFlagOn, ActionKind.GlobalFlagOff,
             ActionKind.SetMapVar, ActionKind.AddMapVar, ActionKind.Message, ActionKind.PlaySound, ActionKind.FadeOut, ActionKind.FadeIn, ActionKind.PassTime, ActionKind.Heal, ActionKind.Poison, ActionKind.CurePoison,
-            ActionKind.RadiationUp, ActionKind.RadiationDown, ActionKind.TrainSkill, ActionKind.GivePerk, ActionKind.MarkArea, ActionKind.WorldMap, ActionKind.HurtPlayer, ActionKind.Explosion, ActionKind.CritterAppears, ActionKind.EnemyAppears, ActionKind.ItemAppears,
+            ActionKind.RadiationUp, ActionKind.RadiationDown, ActionKind.TrainSkill, ActionKind.GivePerk, ActionKind.MarkArea, ActionKind.WorldMap,
+            ActionKind.HurtPlayer, ActionKind.Explosion, ActionKind.CritterAppears, ActionKind.EnemyAppears, ActionKind.ItemAppears,
             ActionKind.ObjectOpens, ActionKind.ObjectUnlocks, ActionKind.ObjectLocks, ActionKind.ObjectGone, ActionKind.SharedValue, ActionKind.RunScript
         };
 
@@ -112,7 +116,11 @@ namespace OFFalloutEditor
         {
             var g = new DialogueGraph { ScriptName = Name, NpcName = Title, ScriptIndex = ScriptIndex, RefuseText = Look, Uses = this, GameLocals = baseLocals };
             foreach (SceneryRule r in Rules)
-                g.Nodes.Add(new DialogueNode { Id = r.Id, Title = "Rule " + (Rules.IndexOf(r) + 1), NpcText = r.Says, OnEnter = r.Results, Later = r.Fails, Lines = { new DialogueLine { Text = r.FailSays, Conditions = r.When } } });
+                g.Nodes.Add(new DialogueNode
+                {
+                    Id = r.Id, Title = "Rule " + (Rules.IndexOf(r) + 1), NpcText = r.Says, OnEnter = r.Results, Later = r.Fails,
+                    Lines = { new DialogueLine { Text = r.FailSays, Conditions = r.When } }
+                });
             if (Day.On && Day.Guards)
             {
                 g.Nodes.Add(new DialogueNode { Id = CritterDay.WarnNode, Title = "Guard", NpcText = Day.WarnSays, Lines = { new DialogueLine { Conditions = Day.MayPass } } });
