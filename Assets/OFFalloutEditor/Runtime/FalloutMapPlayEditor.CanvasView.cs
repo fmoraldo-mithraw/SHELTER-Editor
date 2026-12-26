@@ -29,7 +29,8 @@ namespace OFFalloutEditor
                 canvasDirty = true;
             }
             if (GUILayout.Button(Tip("Fit"), GUILayout.Width(44))) { canvas.RequestFit(); canvasDirty = true; }
-            GUILayout.Label(string.Format("Zoom {0:0}%   Elevation {1}   Tool: {2}", canvas.Zoom * 100f, activeElevation, ToolNames[(int)tool]), miniStyle);
+            DrawElevationButtons();
+            GUILayout.Label(string.Format("Zoom {0:0}%   Tool: {1}", canvas.Zoom * 100f, ToolNames[(int)tool]), miniStyle);
             GUILayout.FlexibleSpace();
             if (map != null)
             {
@@ -190,10 +191,12 @@ namespace OFFalloutEditor
             DrawRuinGhost(canvasRect);
             DrawBlockerMarks(canvasRect);
             DrawBrushMarks(canvasRect);
+            DrawFencePreview(canvasRect);
             DrawAreas(canvasRect);
             DrawDayMarks(canvasRect);
             DrawGroup(canvasRect);
             DrawIssueMark(canvasRect);
+            DrawDragSize(canvasRect);
 
             DrawRect(new Rect(canvasRect.x, canvasRect.y, canvasRect.width, 1), new Color(0, 0, 0, 0.8f));
             DrawRect(new Rect(canvasRect.x, canvasRect.yMax - 1, canvasRect.width, 1), new Color(0, 0, 0, 0.8f));

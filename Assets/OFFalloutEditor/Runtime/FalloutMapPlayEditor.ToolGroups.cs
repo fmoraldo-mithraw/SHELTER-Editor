@@ -17,7 +17,7 @@ namespace OFFalloutEditor
         private static readonly (string, ToolMode[])[] ToolGroups =
         {
             (BasicsGroup, new[] { ToolMode.Select, ToolMode.Area, ToolMode.Object, ToolMode.Delete }),
-            (BuildGroup, new[] { ToolMode.Floor, ToolMode.Building, ToolMode.WallLine, ToolMode.Door, ToolMode.Window, ToolMode.Cave }),
+            (BuildGroup, new[] { ToolMode.Floor, ToolMode.Building, ToolMode.WallLine, ToolMode.Door, ToolMode.Window, ToolMode.Fence, ToolMode.Cave }),
             (StartGroup, new[] { ToolMode.Entrance, ToolMode.ExitGrid, ToolMode.Zone })
         };
 
@@ -60,6 +60,7 @@ namespace OFFalloutEditor
                 case ToolMode.ExitGrid: return "Exit grid";
                 case ToolMode.Street: return "Street";
                 case ToolMode.Ruin: return "Ruin";
+                case ToolMode.Fence: return "Fence";
                 case ToolMode.Spray: return "Spray";
                 case ToolMode.Eraser: return "Eraser";
                 default: return ToolNames[(int)t];
@@ -86,7 +87,7 @@ namespace OFFalloutEditor
         private void DrawToolGroup(string title, ToolMode[] tools)
         {
             Mini(title.ToUpperInvariant());
-            GUIContent[] names = tools.Select(t => Tip(ShortToolName(t), "Tool:" + ToolNames[(int)t])).ToArray();
+            GUIContent[] names = tools.Select(ToolButton).ToArray();
             int at = Array.IndexOf(tools, tool);
             int picked = GUILayout.SelectionGrid(at, names, sidePanelWidth < 290f ? 2 : 3);
             if (picked != at && picked >= 0) { tool = tools[picked]; canvasDirty = true; GUIUtility.ExitGUI(); }

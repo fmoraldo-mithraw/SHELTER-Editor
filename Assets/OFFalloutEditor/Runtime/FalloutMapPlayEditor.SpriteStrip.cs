@@ -7,8 +7,8 @@ namespace OFFalloutEditor
     /// <summary>Sprite strip under the map: real sprites to pick for placing or painting.</summary>
     public sealed partial class FalloutMapPlayEditor : MonoBehaviour
     {
-        private enum StripCategory { Buildings, Walls, Scenery, Items, Critters, FloorTiles, RoofTiles }
-        private static readonly string[] StripCategoryNames = { "Buildings", "Walls", "Scenery", "Items", "Critters", "Floors", "Roofs" };
+        private enum StripCategory { Buildings, Walls, Scenery, Items, Critters, FloorTiles, RoofTiles, Recent }
+        private static readonly string[] StripCategoryNames = { "Buildings", "Walls", "Scenery", "Items", "Critters", "Floors", "Roofs", "Recent" };
         private const float StripCellW = 104f, StripCellH = 100f;
         private const string PrefStripRows = "OFFalloutEditor.Play.StripRows";
         /// <summary>Rows of sprites in the strip: 1 or 2.</summary>
@@ -63,7 +63,8 @@ namespace OFFalloutEditor
 
         private void RefreshStripList()
         {
-            string key = stripCategory + "|" + stripSearch + "|" + (protos == null ? 0 : protos.Catalog.Count);
+            string key = stripCategory + "|" + stripSearch + "|" + (protos == null ? 0 : protos.Catalog.Count)
+                + "|" + (stripCategory == StripCategory.Recent ? Recent.Text : "");
             if (key == stripCacheKey) return;
             stripCacheKey = key;
             stripProtos = new List<ProtoInfo>();
@@ -79,6 +80,13 @@ namespace OFFalloutEditor
                     if (name.Length == 0 || name.StartsWith("reserve", System.StringComparison.OrdinalIgnoreCase)) continue;
                     if (s.Length == 0 || name.ToLowerInvariant().Contains(s) || i.ToString() == s) stripTiles.Add(i);
                 }
+                return;
+            }
+            if (stripCategory == StripCategory.Recent)
+            {
+                foreach (int pid in Recent.Items)
+                    if (protos.TryGet(pid, out ProtoInfo r)
+                        && (s.Length == 0 || (r.Name + " " + r.EnglishName).ToLowerInvariant().Contains(s))) stripProtos.Add(r);
                 return;
             }
             int type = stripCategory == StripCategory.Walls ? (int)ObjectType.Wall : stripCategory == StripCategory.Scenery ? (int)ObjectType.Scenery
@@ -109,7 +117,7 @@ namespace OFFalloutEditor
             }
             if (protos == null) { GUI.Label(new Rect(area.x + 36f, area.y + 30f, area.width - 72f, 22f), "Load the game folder to see sprites.", miniStyle); return; }
             if (StripShowsStyles && buildingStyles == null) { stylesRequested = true; GUI.Label(new Rect(area.x + 36f, area.y + 30f, area.width - 72f, 22f), "Reading house styles from the game's maps (one time, a few seconds)...", miniStyle); return; }
-            if (StripCount == 0) { GUI.Label(new Rect(area.x + 36f, area.y + 30f, area.width - 72f, 22f), "No sprites match.", miniStyle); return; }
+            if (StripCount == 0) { GUI.Label(new Rect(area.x + 36f, area.y + 30f, area.width - 72f, 22f), NoSprites(), miniStyle); return; }
             if (e.type == EventType.Repaint) stripHoverLabel = (stripPage + 1) + "/" + pages + " (" + StripCount + ")";
             for (int slot = 0; slot < perPage; slot++)
             {

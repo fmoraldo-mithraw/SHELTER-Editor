@@ -108,6 +108,7 @@ namespace OFFalloutEditor
                 case ToolMode.Cave: return "cavebrush";
                 case ToolMode.Spray: case ToolMode.Eraser: return "spray";
                 case ToolMode.BlackEdge: return "blackedge";
+                case ToolMode.Fence: return "fence";
             }
             switch (tab)
             {

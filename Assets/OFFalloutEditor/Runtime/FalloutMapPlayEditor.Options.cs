@@ -62,6 +62,13 @@ namespace OFFalloutEditor
             Section("Keybindings");
             Wrap("These keys work in the editor. They are fixed for now.");
             GUILayout.Label(
+                "Esc — Stop the drag; else put the tool away and go back to Select\n" +
+                EditorKeys.ToolLines() +
+                "I — Take what is under the mouse: the object to place, or the tile for the floor and roof tools\n" +
+                "Home — Show the whole map; + and - — Zoom\n" +
+                "Arrow keys — Move the view (not while an area is selected)\n" +
+                "Page Up and Page Down — Next or previous elevation\n" +
+                "Ctrl+N — New map; Ctrl+O — Open Map...; Ctrl+S — Save\n" +
                 "Ctrl+Z — Undo\n" +
                 "Ctrl+Y or Ctrl+Shift+Z — Redo\n" +
                 "Ctrl+C — Copy the area selection (Area tool)\n" +

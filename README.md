@@ -23,6 +23,8 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 - **Endings and holodisks**: change the pictures and words at the end of the game, the narrator's lines at a death, and the texts of the Pip-Boy, or add your own.
 - **See the map at night**: a switch draws the map as dark as in the game at night, with the glow of every lamp and fire and the shadow of the walls.
 - **Spray and eraser**: scatter grass, stones or a mix of objects with a round brush, and rub objects out again. The eraser takes only what you can see.
+- **Fences and enclosures**: drag a box, and a fence of the game goes all round it, with its corners and a gate. Or build it from sandbags, barrels or any other object.
+- **Quicker work**: a letter for every common tool, **I** takes what is under the mouse, **Esc** stops a drag, the size shows while you drag, elevation buttons on the map bar, and a list of the objects you placed last.
 - **Town list labels**: a new place on the world map gets its name in the town list, in the look of the game's own labels.
 - **Black edge**: drag a box, and black pieces hide the ragged end of the floor, as on the maps of the Restoration Project.
 - **In front or behind**: bring a hidden object before the one that covers it, without moving its picture.
@@ -120,6 +122,7 @@ A number at the end of a line, such as (5.2), is the update that added the featu
 
 ### Buildings
 - **Draw building**: drag a box and get a complete house at that size, with walls, corners, floor, roof and the blockers that stop the player. There are 16 styles, among them brick, plaster, metal, shack, adobe, warehouse, vault, Navarro, military base, Enclave, rusty ship and stone temple.
+- **Fence**: drag a box and get a whole enclosure, or a single straight fence. The editor learns the fences from the maps of your game. A gate can be on any side. (next)
 - **Tents**: put up the hide tents of Arroyo or the rag tents of the Vault 15 town and the camps, each with its door on the side you choose. (5.2)
 - **Draw wall**: draw single walls in the same styles. They join at the corners. Inside a house, a wall parts it into two rooms.
 - **Add door and Add window**: click a wall to put in a door that opens, with its frame, or a whole window. Both always match the style of the wall.
@@ -313,6 +316,7 @@ The runtime code is in `Assets/OFFalloutEditor/Runtime/` (assembly `OFFalloutEdi
 
 ## Current test status
 
+- **Not yet tried in Unity or with a real game folder:** the Fence tool, the new keys, the elevation buttons and **Recent**. The code compiles against Unity 6000.6.12, and the self tests of the fences pass outside Unity, in plain .NET, on made-up maps. The self tests of the keys in the editor itself still have to run in Unity.
 - **Not yet tried in Unity:** the labels of the town list, the object brushes, black edge, in front or behind, the map picture and the sprite sheets. Outside Unity their self tests pass, also with the archives of Fallout 2 and of the Restoration Project: 208 moves of four critters come back from their sheets the same, and about 140 objects of three maps change their order without moving their picture or opening a way. How the game itself draws objects that were brought to the front was not looked at.
 - **Not yet tried in Unity or with a real game folder:** script areas, map scripts, texts in other languages, the night view, endings and holodisks, and the town generator. Their self tests pass outside Unity, in plain .NET, on small made-up games. Their scripts were compiled with sfall's `sslc` and played by the self test. Run the batch self test with both game folders before the next release.
 - Editor C# code compiles against the installed Unity 6000.6.12f1 editor libraries.

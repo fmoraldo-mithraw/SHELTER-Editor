@@ -66,6 +66,7 @@ namespace OFFalloutEditor
             HandleStripKeys();
             HandleBrushKeys();
             HandleTestKey();
+            HandleEditorKeys();
             // Fixed screen areas: the top bar, the side panel and the map. What a tab holds never moves the map.
             float topHeight = TopBarHeight + (showGameDetails ? 64f : 0f);
             float sideWidth = Mathf.Clamp(sidePanelWidth, MinSideWidth, Mathf.Max(MinSideWidth, UiWidth * 0.6f));

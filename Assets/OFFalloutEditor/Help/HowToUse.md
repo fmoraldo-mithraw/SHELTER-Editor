@@ -74,7 +74,7 @@ The editor remembers the folder. On the first start it also tries the usual plac
 ## The Build tab {tools}
 What a first map needs stands in front:
 - **Basics**: **Select**, **Select area**, **Place object**, **Delete**.
-- **Build**: **Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave** and the **Cave planner...**.
+- **Build**: **Floor**, **Building**, **Wall**, **Door**, **Window**, **Fence**, **Cave** and the **Cave planner...**.
 - **Start and exits**: **Entrance** (where the player starts) and **Exit grid** (the way out).
 
 Click **More tools** for the rest: **Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Street**, **Ruin**, **Blocker**, **Fill the ground...** and **Tilesets...**. The editor remembers if it is open. It opens by itself when you use a tool in it.
@@ -85,7 +85,8 @@ The buttons have short names. The full name of the tool, what it does and its se
 - **Mouse wheel**: zoom in and out. The point under the mouse stays where it is.
 - **Right drag**, **middle drag** or **Alt + left drag**: move the view.
 - **Zoom -**, **Zoom +** and **Fit** on the map bar. **Fit** shows the whole map.
-- **Elevation**: maps have up to three levels (0, 1, 2). Pick the one you work on in the **Build** tab (**Active elevation**).
+- **Elevation**: maps have up to three levels (0, 1, 2). Click **0**, **1** or **2** beside **Elevation** on the map bar, press **Page Up** or **Page Down**, or use **Active elevation** in the **Build** tab. A number in brackets is a level that the map does not have yet.
+- **Arrow keys** move the view, **+** and **-** zoom, **Home** shows the whole map.
 - The yellow hexagon under the mouse is the hex your next click acts on.
 
 ## Undo, save and unsaved changes {undo}
@@ -120,6 +121,11 @@ Open it from the top bar (**Options...**) or from the start screen.
 
 ## Keybindings {keybindings}
 These keys work in the editor:
+- **Tools**: **V** Select, **A** Select area, **P** Place object, **X** Delete, **F** Floor, **B** Building, **W** Wall, **D** Door, **N** Window, **G** Fence, **C** Cave, **S** Spray, **E** Eraser.
+- **I**: take what is under the mouse: the object to place, or the tile for the floor and roof tools.
+- **Esc**: stop a drag before it changes the map. Without a drag it puts the tool away.
+- **Ctrl+N**: new map. **Ctrl+O**: open a map file. **Ctrl+S**: save.
+- **Arrow keys**: move the view. **+** and **-**: zoom. **Home**: show the whole map. **Page Up** and **Page Down**: other elevation.
 - **Ctrl+Z**: undo. **Ctrl+Y** or **Ctrl+Shift+Z**: redo.
 - **Ctrl+C**: copy the area selection (Area tool). **Ctrl+V**: paste (when a copy exists; also the Area tool). **Ctrl+D**: duplicate the area selection (Area tool).
 - **Delete**: delete the area selection (Area tool). **Arrow keys**: move it one hex (Area tool). **R**: turn the area selection (Area tool); also rotates the object to place.
@@ -250,6 +256,19 @@ Paints roads and yards in any direction. Every square gets the tile whose corner
 - **Rough ground** over a road takes it away.
 - The broken edges are for desert and rough ground. Other floors beside your stroke, such as grass, a cave or a house, stay as they are, so the edge there is hard.
 
+## Fences and enclosures {fence}
+**Fence** draws a whole enclosure with one drag: four sides, corners and, if you like, a gate.
+1. In the **Build** tab pick **Fence**, or press **G**. The first time, the editor learns the fences from the game's maps.
+2. Choose the kind of fence in the panel.
+3. Drag from one corner to the corner across. You see the fence and its size before you let go. **Esc** stops.
+
+- **No gate** opens a list: the gate can be at the back, at the front, on the left or on the right. **Gate width (hexes)** is its size. Green hexes show it.
+- **One straight fence** draws a single side along a row or a column. It joins the fences of the same kind that it meets, and stops at a house wall.
+- **Use the picked object** builds it from the object you picked in the strip under the map, such as sandbags, barrels or stones. **One every (hexes)** leaves gaps between them.
+- The box can get one hex wider than your drag, so that the corners fit.
+- With **Wall blockers** on, nobody can slip through a gap in the pictures.
+- One **Undo** takes the whole fence away. The **Eraser** makes a hole in it.
+
 ## Spray and Eraser {spray}
 Two round brushes for objects. Both are in the **Build** tab, under **More tools**. Each drag is one Undo step.
 
@@ -310,7 +329,8 @@ Puts a whole town on the map: streets that cross, houses with doors and windows 
 
 ## The sprite strip {strip}
 The strip under the map shows the game's real sprites.
-- Click a category: **Walls**, **Scenery**, **Items**, **Critters**, **Floors**, **Roofs** or **Buildings**.
+- Click a category: **Walls**, **Scenery**, **Items**, **Critters**, **Floors**, **Roofs**, **Buildings** or **Recent**.
+- **Recent** has the last 24 objects you placed, the newest first. They stay after a new start.
 - Type in **Find** to filter by name or number.
 - **<** and **>**, or the mouse wheel over the strip, show more. **2 rows** shows a bigger strip.
 - Hover a sprite to see its name.
@@ -1079,7 +1099,8 @@ The editor adds a readme that tells how to install and remove the mod. It reads 
 - **Left click**: use the tool. **Double click** an exit grid, a ladder or stairs: go where it leads.
 - **Right click**: switch to **Select** and back.
 - **Right drag**, **middle drag**, **Alt + left drag**: move the view. **Wheel**: zoom.
-- **R**: turn the object you are placing.
+- **R**: turn the object you are placing. **I**: take the object or tile under the mouse.
+- A letter for each tool, **Esc**, and the keys for the view: see **Keybindings**. The tooltip of a tool names its key.
 - **[** and **]**: make the brush smaller or larger. **{** and **}**: how many the spray puts down.
 - **Delete**: delete the selected object, or the selected box or reply in the dialogue designer.
 - **Ctrl+Z**: undo. **Ctrl+Y** or **Ctrl+Shift+Z**: redo. They work on the map, the cave plan, a cave module, the world map or the dialogue: whatever is open.
@@ -1088,7 +1109,7 @@ The editor adds a readme that tells how to install and remove the mod. It reads 
 - **F1**: open this help at the page for what you are doing.
 
 ## The map bar {mapbar}
-- **Zoom -**, **Zoom +**, **Fit**.
+- **Zoom -**, **Zoom +**, **Fit**, and **Elevation** **0**, **1**, **2**.
 - **Hide:** **Walls**, **Roofs**, **Objects**, **Critters** hide a layer in the editor only (the map keeps it). A lit switch means hidden.
 - **Show:** **Hex grid**, **Scroll blockers**, **Wall blockers**, **Exit grids**, **Lights** show things the game does not draw. The status line says how many there are.
 - **Show: Idle**: critters on the map move now and then while they stand (see **Moving critters**).

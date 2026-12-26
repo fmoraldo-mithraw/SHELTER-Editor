@@ -93,6 +93,7 @@ namespace OFFalloutEditor
                 scriptIndexInput = obj.ScriptIndex.ToString();
                 MarkDirtyAs("Place object");
                 canvas.Idle.PlayNow(obj);
+                RememberPlaced(selectedProto.Pid);
                 statusMessage = "Placed " + ObjectName(obj) + " (id " + obj.Id + ") at hex " + tile + ", elevation " + activeElevation + ", rotation " + placeRotation + "."
                     + AddedBlockers(blockers) + (cleared > 0 ? " Took away the blocker that closed the doorway." : "");
             }

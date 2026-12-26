@@ -59,6 +59,7 @@ namespace OFFalloutEditor
         {
             ResetTerrainKits();
             ResetTilesets();
+            ResetFences();
             buildingStyles = null;
             selectedStyle = null;
             foreach (Texture2D t in housePreviews.Values) if (t != null) DestroyImmediate(t);

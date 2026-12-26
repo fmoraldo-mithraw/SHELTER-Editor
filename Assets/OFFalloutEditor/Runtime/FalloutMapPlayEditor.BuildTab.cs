@@ -14,7 +14,7 @@ namespace OFFalloutEditor
             if (map == null) return;
             Section("Build tools");
             int newElev = Choice("activeelev", "Active elevation", activeElevation, MapConstants.ElevationNames);
-            if (newElev != activeElevation) { activeElevation = newElev; selectedObject = selectedObject != null && selectedObject.Elevation == activeElevation ? selectedObject : null; RefreshCanvas(); }
+            ShowElevation(newElev);
             if (!map.HasElevation(activeElevation))
                 Box("Elevation " + activeElevation + " is not present. Paint or place an object to add it, or enable it in the Map tab.");
 
@@ -128,7 +128,7 @@ namespace OFFalloutEditor
                 case ToolMode.WallLine: return "Drag to draw one straight wall. Walls that meet join into corners; a closed building gets a floor and roof.";
                 case ToolMode.Door: return "Click a straight part of a building wall to open a doorway with a door.";
                 case ToolMode.Window: return "Click a straight part of a building wall to put a window in it.";
-                case ToolMode.Zone: case ToolMode.Spray: case ToolMode.Eraser: case ToolMode.BlackEdge: return ToolHelp();
+                case ToolMode.Zone: case ToolMode.Spray: case ToolMode.Eraser: case ToolMode.BlackEdge: case ToolMode.Fence: return ToolHelp();
                 case ToolMode.Fill: case ToolMode.FillRect: case ToolMode.Erase: case ToolMode.Road: case ToolMode.Blocker: case ToolMode.ExitGrid: case ToolMode.Street: case ToolMode.Ruin: case ToolMode.Cave: return ToolHelp();
                 default: return "Click an object marker to select it. Middle or right mouse drag pans. Mouse wheel zooms.";
             }
