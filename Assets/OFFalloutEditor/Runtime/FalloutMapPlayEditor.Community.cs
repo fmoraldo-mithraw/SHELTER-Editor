@@ -114,7 +114,8 @@ namespace OFFalloutEditor
             GUILayout.EndScrollView();
             GUILayout.BeginHorizontal();
             GUI.enabled = !communityBusy;
-            if (GUILayout.Button(Tip("Tick all shown"))) communityPicked.UnionWith(shown.Where(c => !c.OnlyMoves && !Sources.Has(c.Id)).Select(c => c.Id));
+            if (GUILayout.Button(Tip("Tick all shown"))) communityPicked.UnionWith(shown.Where(c => !Sources.Has(c.Id)).Select(c => c.Id));
+            if (GUILayout.Button(Tip("Tick new critters"))) communityPicked.UnionWith(shown.Where(c => !c.OnlyMoves && !Sources.Has(c.Id)).Select(c => c.Id));
             if (GUILayout.Button(Tip("Tick none"))) communityPicked.Clear();
             GUI.enabled = !communityBusy && communityAgreed && communityPicked.Count > 0;
             int size = communitySets.Where(c => communityPicked.Contains(c.Id)).Sum(c => c.Kilobytes) / 1000;

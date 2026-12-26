@@ -346,7 +346,7 @@ Critters, heads, scenery and tiles that other people made, beside those of the g
 4. Close the game, click **Download and add**, then **OK**. The files come from GitHub.
 
 - New critters stand under **Critters**. They fight and behave like the critter of the game with the most similar look.
-- Some rows only have more or better moves for a critter of the game. Every critter with that look gets them. **Tick all shown** leaves these out.
+- Some rows only have more or better moves for a critter of the game. Every critter with that look gets them. **Tick all shown** takes these too; **Tick new critters** leaves them out.
 - **Talking heads** and **FRM archives**: those places do not let the editor in. Open the page, download with your browser, unpack, and choose the folder with **Add heads from a folder...** or **Add art from a folder...**.
 - Heads do not move. Pictures of 80 x 36 become floor tiles, a folder with wall in its name gives walls, the rest becomes scenery.
 - The switches on the right show or hide each source in all lists. They change nothing in the game.
