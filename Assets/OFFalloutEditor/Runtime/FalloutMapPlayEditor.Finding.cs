@@ -8,7 +8,7 @@ namespace OFFalloutEditor
     /// <summary>Finding art: favorites, the file names of the pictures, and switches for the places art comes from.</summary>
     public sealed partial class FalloutMapPlayEditor : MonoBehaviour
     {
-        private const string PrefFavorites = "OFFalloutEditor.Play.Favorites", PrefSources = "OFFalloutEditor.Play.ArtSources";
+        private const string PrefFavorites = "OFFalloutEditor.Play.Favorites", PrefSources = "OFFalloutEditor.Play.ArtSourcesHidden";
         private static readonly Color FavoriteMark = new Color(1f, 0.82f, 0.25f, 1f);
         private RecentList favorites;
         private readonly Dictionary<int, string> pictureNames = new Dictionary<int, string>();
@@ -52,10 +52,14 @@ namespace OFFalloutEditor
         {
             get
             {
-                if (sourceMask < 0) sourceMask = PlayerPrefs.GetInt(PrefSources, ArtSources.All);
+                if (sourceMask < 0) sourceMask = ArtSources.All & ~PlayerPrefs.GetInt(PrefSources, 0);
                 return sourceMask;
             }
         }
+
+        private int SourcesInRow { get { return Mathf.Clamp(Mathf.FloorToInt((UiWidth - sidePanelWidth - 150f) / 118f), 3, ArtSources.Count); } }
+        /// <summary>What the open switches take in the strip.</summary>
+        private float SourcesHeight { get { return sourcesShown ? 24f * Mathf.CeilToInt(ArtSources.Count / (float)SourcesInRow) : 0f; } }
 
         private bool ShowsSource(ArtSource s) { return ArtSources.Shows(SourceMask, s); }
         private bool ShowsObject(int pid) { return ShowsSource(Sources.OfObject(pid)); }
@@ -71,7 +75,7 @@ namespace OFFalloutEditor
                     bool on = ShowsSource((ArtSource)k), now = GUILayout.Toggle(on, Tip(ArtSources.Labels[k], "Source:" + ArtSources.Labels[k]));
                     if (now == on) continue;
                     sourceMask = SourceMask ^ 1 << k;
-                    PlayerPrefs.SetInt(PrefSources, sourceMask);
+                    PlayerPrefs.SetInt(PrefSources, ArtSources.All & ~sourceMask);
                     stripPage = 0;
                 }
                 GUILayout.EndHorizontal();

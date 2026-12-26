@@ -334,7 +334,7 @@ The strip under the map shows the game's real sprites.
 - **Recent** has the last 24 objects you placed, the newest first. They stay after a new start.
 - **Favorites**: right click a picture to put it in or take it out. A yellow corner marks it. Floors, roofs and buildings cannot be favorites.
 - Type in **Find** to filter by name, by number, or by the name of the picture file, such as fen2001. The file name shows when you hover a picture.
-- **Sources** opens switches for the art you see: **Game and mods**, **Rotators**, **Hero Appearance**, **Talking heads** and **FRM archives**. The last four come from **Community art...**.
+- **Sources** opens switches for the art you see: **Game and mods**, **Rotators**, **Hero Appearance**, **Talking heads**, **FRM archives**, **Sonora**, **Nevada**, **Resurrection** and **Other games**. All but the first come from **Community art...**.
 - **<** and **>**, or the mouse wheel over the strip, show more. **2 rows** shows a bigger strip.
 - Hover a sprite to see its name.
 
@@ -347,10 +347,12 @@ Critters, heads, scenery and tiles that other people made, beside those of the g
 
 - New critters stand under **Critters**. They fight and behave like the critter of the game with the most similar look.
 - Some rows only have more or better moves for a critter of the game. Every critter with that look gets them. **Tick all shown** takes these too; **Tick new critters** leaves them out.
+- **Sonora**, **Nevada**, **Resurrection** and **Other games** are whole games. Click **Get Sonora...** and the editor does the rest: it finds the game on your computer, or downloads it (only Sonora), takes everything your game does not have, and deletes the download. The others must be installed; **Choose its folder...** helps when the editor does not find one.
+- The game's lists have room for 4096 pictures of a kind. When a game brings more, what stands on its own maps most often goes first.
 - **Talking heads** and **FRM archives**: those places do not let the editor in. Open the page, download with your browser, unpack, and choose the folder with **Add heads from a folder...** or **Add art from a folder...**.
 - Heads do not move. Pictures of 80 x 36 become floor tiles, a folder with wall in its name gives walls, the rest becomes scenery.
 - The switches on the right show or hide each source in all lists. They change nothing in the game.
-- What was added cannot be taken out here: maps may use it. A mod with this art must bring its files.
+- What was added cannot be taken out here: maps may use it. **Export as a mod** brings the files your maps use.
 
 ## Place an object {place}
 1. Click a sprite in the strip (or a prototype in the **Objects** tab). The editor switches to **Place object** and a see-through copy follows the mouse.
@@ -1085,6 +1087,8 @@ It does not play the game: try your work with **Test in Game** as well.
 
 # Share your work
 ## Export as a mod {modexport}
+With **Everything my maps use** on (it is from the start), the mod works by itself: every picture, critter, item, script and text your maps use gets a tick, also from other mods and from Community art, with the lists they stand in. Added art that nothing uses stays out. You only click **Write the mod...**.
+
 Puts everything you changed into one folder, one `.zip`, or both, ready to share. Your game does not change.
 1. Open your mod with **Mods...**, or save your map in the game's `data\maps` folder. Save dialogues, quests and the world map to the game.
 2. Click **Export as a mod...** in the **Map** tab, the **Dialogue** tab or the quest editor.

@@ -84,7 +84,10 @@ namespace OFFalloutEditor
             {
                 hand.Set("gameFs", fs);
                 hand.Set("modName", "");
+                int kept = UnityEngine.PlayerPrefs.GetInt("OFFalloutEditor.Play.ModWhole", 1);
+                UnityEngine.PlayerPrefs.SetInt("OFFalloutEditor.Play.ModWhole", 0);
                 hand.Call("OpenModExport");
+                UnityEngine.PlayerPrefs.SetInt("OFFalloutEditor.Play.ModWhole", kept);
                 for (int i = 0; i < 2000 && hand.Get<IEnumerator<string>>("modScanRun") != null; i++) hand.Call("StepModScan", 0.01f);
                 ModScan scan = hand.Get<ModScan>("modScan");
                 Check(hand.Get<bool>("modExportOpen") && scan != null && scan.Done && hand.Get<string>("modName") == "town" && scan.Files.Count(f => f.On) == 12, "Mod screen: opens, looks through the game step by step and proposes a name");

@@ -66,7 +66,7 @@ namespace OFFalloutEditor
             string text = File.ReadAllText(path);
             string[] required =
             {
-                "Draw fence", "Whole enclosure", "Use the picked object", "Keys", "Recent", "Favorites", "Community art", "Add heads from a folder...", "The door picked in the strip",
+                "Draw fence", "Whole enclosure", "Use the picked object", "Keys", "Recent", "Favorites", "Community art", "Sonora", "Everything my maps use", "Add heads from a folder...", "The door picked in the strip",
                 "Make this label...", "Spray objects", "Erase objects", "Black edge", "Add picked object to the mix", "To front", "Save a picture of the map...", "Save its moves as sprite sheets...",
                 "Script areas", "What happens here...", "What happens on this map...", "Language of the game's texts", "Show the map at night", "Endings and holodisks", "New ending", "New holodisk", "Town generator", "Another town",
                 "Open the editor", "Start screen", "Load the game folder", "Mods and load order", "Editor choices", "Map tab", "Build tab", "Objects tab",

@@ -19,6 +19,8 @@ namespace OFFalloutEditor
         /// <summary>Files that are the same as the game's, and files that never go into a mod.</summary>
         public int Same, Skipped;
         public bool Done;
+        /// <summary>Added art keeps its tick also when nothing uses it: for moving old work, where the lists still name it.</summary>
+        public bool KeepAdded;
 
         private readonly GameFileSystem fs;
         private readonly string openMap;
@@ -56,6 +58,8 @@ namespace OFFalloutEditor
                 Try(m.Key.Rel, () => Follow(m.Key, m.Value));
             }
             foreach (ModFile s in Files.Where(f => f.Kind == ModKind.Script).ToList()) Try(s.Rel, () => { foreach (string rel in refs.Pictures(s.Read(fs)).ToList()) Use(rel, s.Name); });
+            yield return "Looking which added art is used";
+            Try(ArtSources.File, JudgeAdded);
             Files.Sort((a, b) => a.Kind != b.Kind ? a.Kind.CompareTo(b.Kind) : string.CompareOrdinal(a.Rel, b.Rel));
             maps.Clear();
             Done = true;

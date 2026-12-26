@@ -57,15 +57,18 @@ namespace OFFalloutEditor
         /// <summary>
         /// Gives every picture a free name and the object it works like. A picture that the game has already is left out.
         /// </summary>
-        public void Prepare(GameFileSystem fs, ProtoInfo scenery, ProtoInfo wall)
+        public void Prepare(GameFileSystem fs, ProtoInfo scenery, ProtoInfo wall) { Prepare(Pictures, fs, scenery, wall, Left); }
+
+        internal static void Prepare(List<NewPicture> pictures, GameFileSystem fs, ProtoInfo scenery, ProtoInfo wall, List<string> left)
         {
             var used = new HashSet<string>();
-            foreach (NewPicture p in Pictures.ToList())
+            var gone = new HashSet<NewPicture>();
+            foreach (NewPicture p in pictures)
             {
                 string folder = "art/" + ArtImport.FolderOf(p.Kind) + "/", name = ArtImport.CleanName(Path.GetFileNameWithoutExtension(p.Source));
                 if (name.Length == 0) name = "pic";
                 byte[] now = fs.ReadFile(folder + name + ".frm");
-                if (now != null && now.SequenceEqual(p.Frm)) { Pictures.Remove(p); Left.Add(p.Source + ": the game has it already"); continue; }
+                if (now != null && now.SequenceEqual(p.Frm)) { gone.Add(p); left.Add(p.Source + ": the game has it already"); continue; }
                 string free = name;
                 for (int n = 2; used.Contains(folder + free) || fs.FileExists(folder + free + ".frm"); n++)
                     free = name.Substring(0, Math.Min(name.Length, 8 - n.ToString().Length)) + n;
@@ -73,6 +76,7 @@ namespace OFFalloutEditor
                 p.Name = free;
                 p.LikeIt = p.Kind == Tileset.Wall ? wall : p.Kind == Tileset.Tile ? null : scenery;
             }
+            pictures.RemoveAll(gone.Contains);
         }
     }
 }

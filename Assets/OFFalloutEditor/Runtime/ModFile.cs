@@ -23,6 +23,8 @@ namespace OFFalloutEditor
         public string Why = "", Warn = "";
         /// <summary>The installed mod whose file this is, or whose file it was made from.</summary>
         public string Mod = "";
+        /// <summary>The source it came from through Community art, or empty.</summary>
+        public string From = "";
         /// <summary>The maps in the list that use it.</summary>
         public readonly SortedSet<string> UsedBy = new SortedSet<string>(StringComparer.Ordinal);
 
@@ -54,7 +56,7 @@ namespace OFFalloutEditor
             // The recipes of the Fix-Boy are game data, though their name ends like a settings file.
             if (rel == FixboyBook.File) return false;
             string name = System.IO.Path.GetFileName(rel);
-            return rel == ModWork.InfoFile || name.EndsWith(ModWork.AsideEnding, StringComparison.Ordinal) || rel.StartsWith("savegame/", StringComparison.Ordinal) || name.EndsWith("bak", StringComparison.Ordinal) || name.Contains(".bak.") || name.StartsWith(".", StringComparison.Ordinal) || NeverEndings.Any(e => name.EndsWith(e, StringComparison.Ordinal));
+            return rel == ModWork.InfoFile || rel == ArtSources.File || name.EndsWith(ModWork.AsideEnding, StringComparison.Ordinal) || rel.StartsWith("savegame/", StringComparison.Ordinal) || name.EndsWith("bak", StringComparison.Ordinal) || name.Contains(".bak.") || name.StartsWith(".", StringComparison.Ordinal) || NeverEndings.Any(e => name.EndsWith(e, StringComparison.Ordinal));
         }
 
         public static ModKind KindOf(string rel)

@@ -10,7 +10,7 @@ namespace OFFalloutEditor
     {
         private const int CritterType = (int)ObjectType.Critter;
 
-        private static string First(string line) { return line.Trim().Split(' ', '\t', ';', ',')[0].ToLowerInvariant(); }
+        internal static string First(string line) { return line.Trim().Split(' ', '\t', ';', ',')[0].ToLowerInvariant(); }
 
         /// <summary>0 man, 1 woman, 2 creature, from the first letters of the game's own names.</summary>
         public static int SortOf(string art)
@@ -32,9 +32,8 @@ namespace OFFalloutEditor
         }
 
         /// <summary>Six letters no critter of the game has.</summary>
-        private static string FreeArt(GameFileSystem fs, int sort)
+        internal static string FreeArt(HashSet<string> used, int sort)
         {
-            var used = new HashSet<string>(ProtoDatabase.SplitLines(fs.ReadFile(CharacterImport.ArtList)).Select(First));
             for (int n = 1; ; n++)
             {
                 string name = CharacterProject.Prefixes[sort] + "c" + n.ToString("000");
@@ -52,7 +51,7 @@ namespace OFFalloutEditor
             ProtoInfo like = LikeFor(fs, db, art.PadRight(6, '0'));
             if (like == null) throw new InvalidOperationException("The game has no critter to copy the behaviour of.");
             p.Sort = SortOf(art);
-            p.ArtName = FreeArt(fs, p.Sort);
+            p.ArtName = FreeArt(new HashSet<string>(ProtoDatabase.SplitLines(fs.ReadFile(CharacterImport.ArtList)).Select(First)), p.Sort);
             p.Like = like.Pid;
             CharacterImport.Write(fs, db, p, new CharacterSet(p, null, id => null, code => null));
             return p.Pid;

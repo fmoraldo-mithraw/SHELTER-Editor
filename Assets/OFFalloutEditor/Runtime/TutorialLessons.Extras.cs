@@ -58,7 +58,7 @@ namespace OFFalloutEditor
                         "Click *Show me* to see the map. At the strip under it, click *Sources*, then *Community art...*.",
                         "Read the note and tick the line under it. Click a name to see its picture.",
                         "Tick one, close the game, and click the button that begins with Download and add. Then click *OK*.",
-                        "The switches under *Sources* show or hide what you added. Then click *Next*."),
+                        "A whole game such as *Sonora* has one button for all its art. The switches under *Sources* show or hide what you added. Then click *Next*."),
                     new TutorialStep("Mark your favorites", "The things you use often, in one place.", "scenery").Do(
                         "Click *Show me*. Right click a picture under the map: a yellow corner marks it.",
                         "Click *Favorites* in the line above the pictures to see what you marked. Then click *Next*."),

@@ -41,6 +41,8 @@ namespace OFFalloutEditor
                 if (kind.Item2 == 2) FrmPicture.Be(pro, 0x20, 5, 4);
                 Put("proto/" + kind.Item1 + "/00000001.pro", pro);
             }
+            Text("text/english/game/pro_scen.msg", "{100}{}{Thing}\r\n");
+            Text("text/english/game/pro_wall.msg", "{100}{}{Thing}\r\n");
             Text("art/tiles/tiles.lst", "reserved.frm\r\nreserved.frm\r\n");
             Text("art/heads/heads.lst", "elder,1,1,1\r\n");
             return root;

@@ -13,7 +13,7 @@ namespace OFFalloutEditor
         private const string PrefStripRows = "OFFalloutEditor.Play.StripRows";
         /// <summary>Rows of sprites in the strip: 1 or 2.</summary>
         private int stripRows = 1;
-        private float StripHeight { get { return 44f + stripRows * StripCellH + (sourcesShown ? 24f : 0f); } }
+        private float StripHeight { get { return 44f + stripRows * StripCellH + SourcesHeight; } }
 
         private readonly SpriteThumbnails thumbs = new SpriteThumbnails();
         private StripCategory stripCategory = StripCategory.Buildings;
@@ -58,8 +58,10 @@ namespace OFFalloutEditor
             GUILayout.EndHorizontal();
             if (sourcesShown)
             {
-                GUILayout.BeginHorizontal(GUILayout.Height(24));
-                DrawSourceSwitches(ArtSources.Count);
+                GUILayout.BeginHorizontal(GUILayout.Height(SourcesHeight));
+                GUILayout.BeginVertical();
+                DrawSourceSwitches(SourcesInRow);
+                GUILayout.EndVertical();
                 if (GUILayout.Button(Tip("Community art..."), GUILayout.Width(130))) { OpenCommunity(); GUIUtility.ExitGUI(); }
                 GUILayout.EndHorizontal();
             }

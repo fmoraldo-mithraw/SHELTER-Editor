@@ -78,6 +78,16 @@ namespace OFFalloutEditor
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
 
+            bool whole = GUILayout.Toggle(modWhole, Tip(" Everything my maps use"));
+            if (whole != modWhole)
+            {
+                modWhole = whole;
+                PlayerPrefs.SetInt(PrefModWhole, whole ? 1 : 0);
+                // Ticks set by hand were set for the other choice.
+                modTicks.Clear();
+                StartModScan();
+                GUIUtility.ExitGUI();
+            }
             if (modScan == null || !modScan.Done) return;
             // Layout and drawing must see the same text.
             if (Event.current.type == EventType.Layout)

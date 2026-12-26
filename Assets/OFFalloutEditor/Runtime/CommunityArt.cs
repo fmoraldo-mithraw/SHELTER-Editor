@@ -37,9 +37,21 @@ namespace OFFalloutEditor
         public static readonly (ArtSource source, string label, string page)[] Pages =
         {
             (ArtSource.Heads, "Static talking heads", "https://www.nma-fallout.com/threads/static-talking-heads-for-modders.221099/"),
+            (ArtSource.Sonora, "Fallout: Sonora, English version", "https://cambragol.github.io/Fallout-Sonora/download/"),
+            (ArtSource.Nevada, "Fallout of Nevada", "https://fallout-nevada.ru"),
+            (ArtSource.Resurrection, "Fallout 1.5: Resurrection", "https://resurrection.cz/en/download/"),
             (ArtSource.Archive, "FRM archive of No Mutants Allowed", "http://archive.nma-fallout.com/downloads.php?do=cat&id=53"),
             (ArtSource.Archive, "Tools and formats at fodev.net", "https://fodev.net/files/fo2/")
         };
+
+        /// <summary>Whole games that can be fetched by the editor: the address of the .zip and its size in MB.</summary>
+        public static readonly Dictionary<ArtSource, (string url, int size)> Games = new Dictionary<ArtSource, (string, int)>
+        {
+            [ArtSource.Sonora] = ("https://github.com/cambragol/Fallout-Sonora-English/releases/download/1.16.4/Fallout_Sonora_1.16.4E.zip", 1735)
+        };
+
+        /// <summary>Sources that are another game. Everything new in it comes in at once.</summary>
+        public static bool IsGame(ArtSource s) { return s >= ArtSource.Sonora; }
 
         public static List<CommunitySet> Read(string text)
         {

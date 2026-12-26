@@ -29,6 +29,8 @@ namespace OFFalloutEditor
             var onNames = new HashSet<string>(on.Select(f => f.Name));
             List<ModFile> foreign = on.Where(f => f.Foreign).ToList();
             if (foreign.Count > 0) list.Add(foreign.Count + " ticked file(s) belong to other mods (" + Names(foreign.Select(f => f.Mod)) + "). They are other people's work. Share them only when their authors allow it.");
+            List<ModFile> added = on.Where(f => f.From.Length > 0).ToList();
+            if (added.Count > 0) list.Add(added.Count + " ticked file(s) came from " + Names(added.Select(f => f.From)) + ". They are other people's work: for your own use that is fine, but ask before you share the mod.");
             List<string> shared = on.Where(f => f.Shared).Select(f => f.Name).ToList();
             if (shared.Count > 0) list.Add("These files replace the whole list or text file of the game: " + Names(shared, 12) + ". If a player has another mod with the same file, only one of the two counts, and the other mod can break.");
             List<string> bases = on.Where(f => !f.Foreign && f.Mod.Length > 0).Select(f => f.Mod).ToList();
@@ -96,6 +98,9 @@ namespace OFFalloutEditor
                     + "This needs sfall 4.4 or newer (or 3.8.40 or newer). Later lines win over earlier ones.\nFiles in the game's data folder win over every mod.\n");
             s.Append("Start a new game. A saved game keeps the maps it has already visited.\n");
             if (music) s.Append("The music goes to sound\\music. If a map stays silent, copy it to the folder after music_path1 in fallout2.cfg.\n");
+            List<string> others = p.Files.Where(f => f.From.Length > 0 || f.Foreign).Select(f => f.From.Length > 0 ? f.From : f.Mod).Distinct()
+                .OrderBy(n => n, StringComparer.Ordinal).ToList();
+            if (others.Count > 0) s.Append("\nART AND FILES BY OTHERS\nParts of this mod come from: " + string.Join(", ", others) + ".\nThey belong to their authors.\n");
             List<string> shared = p.Files.Where(f => f.Shared).Select(f => f.Name).ToList();
             if (shared.Count > 0) s.Append("\nOTHER MODS\nThese files replace the whole file of the game: " + string.Join(", ", shared) + ".\nA mod that brings one of them too does not fit together with this one.\n");
 

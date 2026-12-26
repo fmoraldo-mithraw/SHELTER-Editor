@@ -65,7 +65,8 @@ namespace OFFalloutEditor
             Divider();
             GUILayout.Label("Community art", accentStyle);
             GUILayout.FlexibleSpace();
-            if (communityBusy && GUILayout.Button(Tip("Stop", "Stop download"))) { communityStop = true; if (communityLoad != null) communityLoad.Stopped = true; }
+            if (communityBusy && GUILayout.Button(Tip("Stop", "Stop download"))) { communityStop = true; if (otherDownload != null) otherDownload.Abort();
+                if (communityLoad != null) communityLoad.Stopped = true; }
             GUILayout.EndHorizontal();
             KeepTip(); GUILayout.EndArea();
             float top = TopBarHeight - 24f, side = Mathf.Clamp(UiWidth * 0.28f, 240f, 380f);
@@ -73,13 +74,18 @@ namespace OFFalloutEditor
             GUILayout.Label(CommunityArt.Notice, wrapStyle);
             GUI.enabled = !communityBusy;
             communityAgreed = GUILayout.Toggle(communityAgreed, Tip("I use it for myself, and ask the authors before I share it"));
-            ArtSource[] tabs = { ArtSource.Rotators, ArtSource.Hero, ArtSource.Heads, ArtSource.Archive };
+            ArtSource[] tabs =
+            {
+                ArtSource.Rotators, ArtSource.Hero, ArtSource.Sonora, ArtSource.Nevada, ArtSource.Resurrection, ArtSource.Other, ArtSource.Heads,
+                    ArtSource.Archive
+            };
             int at = Array.IndexOf(tabs, communityTab);
             GUIContent[] names = tabs.Select(s => Tip(ArtSources.Labels[(int)s], "Source:" + ArtSources.Labels[(int)s])).ToArray();
-            int picked = GUILayout.SelectionGrid(at, names, tabs.Length, tabStyle);
+            int picked = GUILayout.SelectionGrid(at, names, 4, tabStyle);
             GUI.enabled = true;
             if (picked != at) { communityTab = tabs[picked]; communityScroll = Vector2.zero; GUIUtility.ExitGUI(); }
-            if (communityTab == ArtSource.Heads || communityTab == ArtSource.Archive) DrawCommunityFolder(); else DrawCommunitySets();
+            if (CommunityArt.IsGame(communityTab)) DrawOtherGame();
+            else if (communityTab == ArtSource.Heads || communityTab == ArtSource.Archive) DrawCommunityFolder(); else DrawCommunitySets();
             KeepTip(); GUILayout.EndArea();
             GUILayout.BeginArea(new Rect(UiWidth - side, top, side, UiHeight - top), panelStyle);
             DrawCommunitySide(side);
@@ -145,11 +151,10 @@ namespace OFFalloutEditor
         private void DrawCommunitySide(float width)
         {
             if (communityState.Length > 0) Box(communityState);
+            if (communityBusy && otherDownload != null) DrawProgress(width, otherDownload.downloadProgress);
             if (communityBusy && communityLoad != null)
             {
-                Rect bar = GUILayoutUtility.GetRect(width - 30f, 12f);
-                DrawRect(bar, ThemeEdge);
-                DrawRect(new Rect(bar.x, bar.y, bar.width * communityLoad.Done / Mathf.Max(1, communityLoad.Set.Files.Count), bar.height), ThemeAccent);
+                DrawProgress(width, communityLoad.Done / (float)Mathf.Max(1, communityLoad.Set.Files.Count));
             }
             Section("Show in the lists");
             Mini("These switches also stand under Sources in the strip under the map.");
@@ -161,6 +166,13 @@ namespace OFFalloutEditor
             Wrap(communityShown.OnlyMoves ? "More or better moves for the critter " + communityShown.Art + " of the game. Every critter with that look gets them. No new critter comes in."
                 : "A new critter. You find it under Critters.");
             if (communityPicture != null) GUILayout.Label(communityPicture);
+        }
+
+        private void DrawProgress(float width, float part)
+        {
+            Rect bar = GUILayoutUtility.GetRect(width - 30f, 12f);
+            DrawRect(bar, ThemeEdge);
+            DrawRect(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(part), bar.height), ThemeAccent);
         }
 
         private void ShowCommunity(CommunitySet set)

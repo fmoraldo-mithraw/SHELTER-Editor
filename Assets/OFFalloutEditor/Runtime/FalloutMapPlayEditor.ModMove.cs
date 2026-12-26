@@ -30,6 +30,7 @@ namespace OFFalloutEditor
                 modsOpen = false;
                 OpenModExport();
                 if (modExportOpen) modMoveTo = to;
+                if (modExportOpen && modScan != null) modScan.KeepAdded = true;
             });
         }
 

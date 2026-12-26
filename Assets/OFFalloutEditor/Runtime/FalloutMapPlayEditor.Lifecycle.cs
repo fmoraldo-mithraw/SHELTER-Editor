@@ -235,6 +235,7 @@ namespace OFFalloutEditor
             ForgetHeadPictures();
             DropCharacterPictures();
             DropGhost();
+            if (otherGame != null) otherGame.Dispose();
             if (canvas.Art != null) { canvas.Art.Dispose(); canvas.Art = null; }
             if (gameFs != null)
             {

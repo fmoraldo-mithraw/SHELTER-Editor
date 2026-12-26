@@ -44,6 +44,24 @@ namespace OFFalloutEditor
             return files;
         }
 
+        /// <summary>The files of one prototype: its own, its pictures and its script.</summary>
+        public HashSet<string> OfObject(int pid)
+        {
+            var files = new HashSet<string>(StringComparer.Ordinal);
+            if (!db.TryGet(pid, out ProtoInfo p)) return files;
+            var o = new MapObject { Pid = pid, Fid = p.Fid };
+            AddObject(files, FalloutMap.CreateNew("X.MAP", FalloutGame.Fallout2), o, new List<string>());
+            return files;
+        }
+
+        public string OfTile(int tile) { return (art.ResolveTileArt(tile) ?? "").ToLowerInvariant(); }
+
+        public IEnumerable<string> OfHead(int head)
+        {
+            if (head < 0 || head >= heads.Length || heads[head].Length == 0) return new string[0];
+            return In("art/heads").Where(n => n.StartsWith(heads[head], StringComparison.Ordinal) && n.Length <= heads[head].Length + 7).Select(n => "art/heads/" + n);
+        }
+
         private static void Add(HashSet<string> files, string path) { if (path != null) files.Add(path.ToLowerInvariant()); }
 
         private void AddObject(HashSet<string> files, FalloutMap map, MapObject o, ICollection<string> problems)

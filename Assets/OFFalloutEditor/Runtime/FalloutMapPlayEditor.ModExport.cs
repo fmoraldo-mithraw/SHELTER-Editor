@@ -12,6 +12,9 @@ namespace OFFalloutEditor
         private const string PrefModDir = "OFFalloutEditor.Play.ModFolder";
         private static readonly string[] ModLayoutNames = { "sfall mods folder", "Loose files (data folder)" };
 
+        private const string PrefModWhole = "OFFalloutEditor.Play.ModWhole";
+        /// <summary>The mod brings everything its maps use, also from other mods.</summary>
+        private bool modWhole = true;
         private bool modExportOpen, modPreview;
         private ModScan modScan;
         private IEnumerator<string> modScanRun;
@@ -39,6 +42,7 @@ namespace OFFalloutEditor
                 if (OpenMod != null) { ModWork mod = ModWork.Load(gameFs.GameRoot, OpenMod); modName = mod.Name; modAuthor = mod.Author; modAbout = mod.About; }
             }
             if (modName.Length == 0) modName = map == null ? "mymod" : ModPackage.CleanName(MapNaming.BaseName(map.Name));
+            modWhole = PlayerPrefs.GetInt(PrefModWhole, 1) != 0;
             modExportOpen = true;
             modMoveTo = null;
             modWritten = "";
@@ -50,7 +54,7 @@ namespace OFFalloutEditor
             openChoiceKey = null;
             modAdvice = null;
             modReadmeKey = null;
-            modScan = new ModScan(gameFs, currentPath);
+            modScan = new ModScan(gameFs, currentPath) { KeepAdded = modMoveTo != null };
             modScanRun = modScan.Run();
             modScanStep = "Starting";
         }
@@ -66,6 +70,8 @@ namespace OFFalloutEditor
                 {
                     if (modScanRun.MoveNext()) { modScanStep = modScanRun.Current; continue; }
                     modScanRun = null;
+                    // The mod works by itself, without a question. Moving old work into a mod is only about own files.
+                    if (modWhole && modMoveTo == null) modScan.TickAllUsed();
                     foreach (ModFile f in modScan.Files) if (modTicks.TryGetValue(f.Rel, out bool on)) f.On = on;
                     foreach (ModFile f in modScan.Files.Where(f => f.On)) MeasureModFile(f);
                 } while (modScanRun != null && Time.realtimeSinceStartup < until);
