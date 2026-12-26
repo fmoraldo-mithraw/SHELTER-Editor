@@ -40,9 +40,12 @@ namespace OFFalloutEditor
         /// <summary>Squares of the streets, so ruins stand beside them.</summary>
         public HashSet<int> Paved;
 
+        /// <summary>Squares of trodden earth: bare sand, no rough patch and no grass on them. The paths of a poor village.</summary>
+        public HashSet<int> Trails;
+
         public EncounterPlan Clone()
         {
-            var p = new EncounterPlan { Backdrop = Backdrop, Seed = Seed, Rough = Rough, Start = Start, Paved = Paved };
+            var p = new EncounterPlan { Backdrop = Backdrop, Seed = Seed, Rough = Rough, Start = Start, Paved = Paved, Trails = Trails };
             p.Streets.AddRange(Streets);
             p.Lots.AddRange(Lots.Select(l => l.Copy()));
             p.Small.AddRange(Small.Select(l => l.Copy()));
