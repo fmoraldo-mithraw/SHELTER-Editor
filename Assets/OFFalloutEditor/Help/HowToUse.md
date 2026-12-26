@@ -121,7 +121,7 @@ Open it from the top bar (**Options...**) or from the start screen.
 
 ## Keybindings {keybindings}
 These keys work in the editor:
-- **Tools**: **V** Select, **A** Select area, **P** Place object, **X** Delete, **F** Floor, **B** Building, **W** Wall, **D** Door, **N** Window, **G** Fence, **C** Cave, **S** Spray, **E** Eraser.
+- **Tools**: **V** Select, **M** Move, **A** Select area, **P** Place object, **X** Delete, **F** Floor, **B** Building, **W** Wall, **D** Door, **N** Window, **G** Fence, **C** Cave, **S** Spray, **E** Eraser.
 - **I**: take what is under the mouse: the object to place, or the tile for the floor and roof tools.
 - **Esc**: stop a drag before it changes the map. Without a drag it puts the tool away.
 - **Ctrl+N**: new map. **Ctrl+O**: open a map file. **Ctrl+S**: save.
@@ -264,6 +264,7 @@ Paints roads and yards in any direction. Every square gets the tile whose corner
 
 - **No gate** opens a list: the gate can be at the back, at the front, on the left or on the right. **Gate width (hexes)** is its size. Green hexes show it.
 - **One straight fence** draws a single side along a row or a column. It joins the fences of the same kind that it meets, and stops at a house wall.
+- **A door in the gate**: click **Open gate** and choose a door. The list has the doors that stand in such a fence on the game's maps. Or take **The door picked in the strip**. What is left of the opening beside the door is closed.
 - **Use the picked object** builds it from the object you picked in the strip under the map, such as sandbags, barrels or stones. **One every (hexes)** leaves gaps between them.
 - The box can get one hex wider than your drag, so that the corners fit.
 - With **Wall blockers** on, nobody can slip through a gap in the pictures.
@@ -329,11 +330,27 @@ Puts a whole town on the map: streets that cross, houses with doors and windows 
 
 ## The sprite strip {strip}
 The strip under the map shows the game's real sprites.
-- Click a category: **Walls**, **Scenery**, **Items**, **Critters**, **Floors**, **Roofs**, **Buildings** or **Recent**.
+- Click a category: **Walls**, **Scenery**, **Items**, **Critters**, **Floors**, **Roofs**, **Buildings**, **Recent** or **Favorites**.
 - **Recent** has the last 24 objects you placed, the newest first. They stay after a new start.
-- Type in **Find** to filter by name or number.
+- **Favorites**: right click a picture to put it in or take it out. A yellow corner marks it. Floors, roofs and buildings cannot be favorites.
+- Type in **Find** to filter by name, by number, or by the name of the picture file, such as fen2001. The file name shows when you hover a picture.
+- **Sources** opens switches for the art you see: **Game and mods**, **Rotators**, **Hero Appearance**, **Talking heads** and **FRM archives**. The last four come from **Community art...**.
 - **<** and **>**, or the mouse wheel over the strip, show more. **2 rows** shows a bigger strip.
 - Hover a sprite to see its name.
+
+## Community art {community}
+Critters, heads, scenery and tiles that other people made, beside those of the game. Fallout 2 only.
+1. Click **Sources** at the strip, then **Community art...**. It also stands under **More tools**, in Helpers.
+2. Read the note at the top and tick the line under it. Most of this art does not say how it may be used: take it for yourself, and ask its authors before you share a mod with it.
+3. Choose **Rotators** or **Hero Appearance**. Click a name to see its picture. Tick what you want.
+4. Close the game, click **Download and add**, then **OK**. The files come from GitHub.
+
+- New critters stand under **Critters**. They fight and behave like the critter of the game with the most similar look.
+- Some rows only have more or better moves for a critter of the game. Every critter with that look gets them. **Tick all shown** leaves these out.
+- **Talking heads** and **FRM archives**: those places do not let the editor in. Open the page, download with your browser, unpack, and choose the folder with **Add heads from a folder...** or **Add art from a folder...**.
+- Heads do not move. Pictures of 80 x 36 become floor tiles, a folder with wall in its name gives walls, the rest becomes scenery.
+- The switches on the right show or hide each source in all lists. They change nothing in the game.
+- What was added cannot be taken out here: maps may use it. A mod with this art must bring its files.
 
 ## Place an object {place}
 1. Click a sprite in the strip (or a prototype in the **Objects** tab). The editor switches to **Place object** and a see-through copy follows the mouse.
@@ -343,7 +360,7 @@ The strip under the map shows the game's real sprites.
 Walls, wide scenery and containers get invisible blockers on the hexes they cover (see **Wall blockers**). Orange hexes under the mouse show where.
 
 ## Select and change an object {select}
-- **Right click** (without dragging) switches to **Select**. Right click again to go back to your tool.
+- **Right click** (without dragging) goes from **Select** to **Move**, then to **Select area**, and round again. From any other tool it goes to **Select** first.
 - Click an object to select it. The **Objects** tab shows it: hex, direction, frame, light, script, the data of its type, and what it carries.
 - Change any value there; the map changes at once. Only **Tile** waits: type the hex and press **Enter**, or click somewhere else.
 - Moving an object takes its blockers along.
@@ -1097,7 +1114,7 @@ The editor adds a readme that tells how to install and remove the mod. It reads 
 
 ## Keys and mouse {keys}
 - **Left click**: use the tool. **Double click** an exit grid, a ladder or stairs: go where it leads.
-- **Right click**: switch to **Select** and back.
+- **Right click**: the next of **Select**, **Move** and **Select area**. On a picture in the strip: make it a favorite.
 - **Right drag**, **middle drag**, **Alt + left drag**: move the view. **Wheel**: zoom.
 - **R**: turn the object you are placing. **I**: take the object or tile under the mouse.
 - A letter for each tool, **Esc**, and the keys for the view: see **Keybindings**. The tooltip of a tool names its key.

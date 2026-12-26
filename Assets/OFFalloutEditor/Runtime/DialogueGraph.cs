@@ -7,7 +7,7 @@ namespace OFFalloutEditor
 {
     public enum CondKind { Skill, Stat, Level, Gender, Item, GlobalVar, LocalVar, Karma, Perk, Trait, Quest, Script,
         Caps, GlobalFlag, LocalFlag, MapVar, InParty, PartySize, Wears, HoldsWeapon, Hour, Days, Month, MonthDay, OnMap, InTown, AreaKnown, FirstVisit, NpcItem, NpcCaps, Health, Poisoned, SeesPlayer, Variable,
-        GlobalPart, HasItem, NpcHasItem, NpcIsHurt, PlayerIsHurt, NpcState, NpcIs, NpcKind, NpcOnHex, NpcInParty, NpcTeam, NpcSeesMember, LineExists, OtherStat, RoomForFollower }
+        GlobalPart, HasItem, NpcHasItem, NpcIsHurt, PlayerIsHurt, NpcState, NpcIs, NpcKind, NpcOnHex, NpcInParty, NpcTeam, NpcSeesMember, LineExists, OtherStat, RoomForFollower, SharedValue }
     public enum CondOp { AtLeast, AtMost, Equal, NotEqual, MoreThan, LessThan }
     public enum ActionKind { GiveItem, TakeItem, SetGlobal, AddGlobal, SetLocal, AddLocal, Karma, GiveXp, SetQuest, Barter, Combat, StopTalking, RunScript,
         GlobalFlagOn, GlobalFlagOff, LocalFlagOn, LocalFlagOff, SetMapVar, AddMapVar, Caps, NpcCaps, FadeOut, FadeIn, PassTime, MarkArea, Heal, Poison, RadiationUp, RadiationDown, TrainSkill,
@@ -15,7 +15,7 @@ namespace OFFalloutEditor
         Message, FloatLine, SetVariable, AddVariable, Remember, RandomVariable, RollVariable, CallPart, DebugNote, SayAndWait, SayLine, GivePerk, NpcTeam, NpcFights, CurePoison, HandOver, SharedValue,
         BecomeFollower, FollowerLeaves, FollowerWaits, FollowDistance,
         HurtPlayer, Explosion, CritterAppears, EnemyAppears, ItemAppears, ObjectOpens, ObjectUnlocks, ObjectLocks, ObjectGone,
-        ShowEndings }
+        ShowEndings, AddSharedValue }
     public enum CheckKind { None, SkillRoll, StatRoll }
     public enum Reaction { Good, Neutral, Bad }
 

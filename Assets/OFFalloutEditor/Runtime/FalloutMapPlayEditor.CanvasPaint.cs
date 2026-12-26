@@ -53,15 +53,15 @@ namespace OFFalloutEditor
 
 
         private Vector2 rightClickStart = new Vector2(-9999f, -9999f);
-        private ToolMode toolBeforeSelect = ToolMode.Select;
-
-        /// <summary>Right click: Select, or back to the tool used before it.</summary>
+        /// <summary>Right click: the next of Select, Move and Select area. From any other tool it goes to Select.</summary>
         private void ToggleSelectTool()
         {
             if (tool == ToolMode.Area && StopGroupAction()) return;
-            if (tool == ToolMode.Select) { if (toolBeforeSelect != ToolMode.Select) tool = toolBeforeSelect; }
-            else { toolBeforeSelect = tool; tool = ToolMode.Select; }
+            DropObjectDrag();
+            // Any other tool is at -1, so it goes to the first one.
+            tool = QuickTools[(System.Array.IndexOf(QuickTools, tool) + 1) % QuickTools.Length];
             canvasDirty = true;
+            statusMessage = "Tool: " + ToolNames[(int)tool] + ". Right click for the next one.";
         }
 
         /// <summary>A "Show" switch: lit when the markers are shown. Hex grid changes need the map drawn again.</summary>

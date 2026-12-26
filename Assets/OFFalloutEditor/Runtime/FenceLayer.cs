@@ -9,7 +9,7 @@ namespace OFFalloutEditor
     {
         public struct Result
         {
-            public int Laid, Blockers;
+            public int Laid, Blockers, Doors;
         }
 
         /// <summary>
@@ -21,6 +21,9 @@ namespace OFFalloutEditor
         {
             var result = new Result();
             List<MapObject> objects = map.Objects[elevation];
+            var gate = new HashSet<int>(plan.Path.Gate);
+            // Drawing the same gate again changes its door, and does not hang a second one.
+            foreach (MapObject o in objects.Where(o => o != null && gate.Contains(o.Tile) && BuildingTemplate.IsDoor(db, o.Pid)).ToList()) map.RemoveObject(o);
             var wanted = plan.Pieces.ToDictionary(p => p.hex, p => p.pid);
             var clear = new HashSet<int>(wanted.Keys.Concat(plan.Bare).Concat(plan.Path.Gate));
             foreach (MapObject o in objects.Where(o => o != null && clear.Contains(o.Tile) && kind.Contains(o.Pid)).ToList())
@@ -42,9 +45,16 @@ namespace OFFalloutEditor
             foreach (int hex in plan.Bare.Where(h => closer != null && !WallBlockers.IsBlocked(map, elevation, h)))
                 objects.Add(MapObjectFactory.CreateFromProto(map, closer, hex, elevation, 0, false));
             // The blockers of the last pieces may reach into the gate.
-            var gate = new HashSet<int>(plan.Path.Gate);
             foreach (MapObject o in objects.Where(o => !before.Contains(o) && gate.Contains(o.Tile)).ToList()) map.RemoveObject(o);
-            result.Blockers = objects.Count(o => !before.Contains(o)) - result.Laid;
+            if (plan.Door.hex >= 0 && db.TryGet(plan.Door.pid, out ProtoInfo door))
+            {
+                objects.Add(MapObjectFactory.CreateFromProto(map, door, plan.Door.hex, elevation, 0, true));
+                result.Doors = 1;
+                // The door is the only way in: what is left of the opening beside it is closed.
+                foreach (int hex in plan.Path.Gate.Where(h => closer != null && h != plan.Door.hex && !WallBlockers.IsBlocked(map, elevation, h)))
+                    objects.Add(MapObjectFactory.CreateFromProto(map, closer, hex, elevation, 0, false));
+            }
+            result.Blockers = objects.Count(o => !before.Contains(o)) - result.Laid - result.Doors;
             return result;
         }
     }

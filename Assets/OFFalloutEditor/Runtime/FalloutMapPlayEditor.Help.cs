@@ -72,6 +72,7 @@ namespace OFFalloutEditor
             if (optionsOpen) return "options";
             if (whatsNewOpen) return "whatsnew";
             if (cacheOpen) return "cache";
+            if (communityOpen) return "community";
             if (f1WorldOpen) return "fallout1world";
             if (chrCheckOpen) return "crittermoves";
             if (worldMapOpen) return encountersOpen ? "encounters" : "worldmap";

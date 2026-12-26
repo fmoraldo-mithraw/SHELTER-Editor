@@ -23,6 +23,8 @@ namespace OFFalloutEditor
         /// <summary>The piece used most in a straight stretch, for the picture of the style.</summary>
         public int Sample;
         public HashSet<int> Pieces = new HashSet<int>();
+        /// <summary>The doors that stand in it on the maps.</summary>
+        public List<FenceDoor> Doors = new List<FenceDoor>();
         /// <summary>For each place in a fence, how often each piece stands there. The most exact places also hold the piece before.</summary>
         public Dictionary<string, Dictionary<int, int>> Seen = new Dictionary<string, Dictionary<int, int>>();
 

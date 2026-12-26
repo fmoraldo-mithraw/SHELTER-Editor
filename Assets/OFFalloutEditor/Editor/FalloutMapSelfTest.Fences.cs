@@ -89,7 +89,7 @@ namespace OFFalloutEditor
                                 // The second column stands one hex lower when the row goes to the right first from an odd column.
                                 int inside = !up && (x & 1) == 1 ? 72 : 71;
                                 bool leaks = CaveCheck.Walk(BuildingGeometry.Tile(x + 1, inside), closed).Contains(5);
-                                bool wantsGate = gate != FenceGate.None && (gate == FenceGate.Back || gate == FenceGate.Front ? wide : deep) >= 5;
+                                bool wantsGate = gate != FenceGate.None && (gate == FenceGate.Back || gate == FenceGate.Front ? wide : deep) >= 4;
                                 if (leaks != wantsGate || closed.Count + p.Gate.Count != 2 * (wide + deep))
                                     bad.Add(x + "/" + wide + "x" + deep + "/" + up + "/" + gate);
                             }
@@ -151,6 +151,8 @@ namespace OFFalloutEditor
             bool gate = Out() && open.Gate.Count == 4 && map.Objects[0].All(o => !open.Gate.Contains(o.Tile));
             Check(shut && same && gate, "Fence: it shuts people in, drawing it again changes nothing, and a gate opens it (" + shut + same + gate + ")");
 
+            TestFenceDoor(style, db);
+
             // A fence that ends on the left side of the box, and one that runs into a house wall.
             int post = BuildingGeometry.Tile(70, 86), house = BuildingGeometry.Tile(120, 100);
             map.Objects[0].Add(new MapObject { Id = 9000, Pid = BrickPid, Tile = house, Data = new int[0] });
@@ -163,6 +165,39 @@ namespace OFFalloutEditor
             FencePlan stones = FencePlan.Row(BrushMap(), 0, box, db.ByPid[StonePid], 1), gaps = FencePlan.Row(BrushMap(), 0, box, db.ByPid[StonePid], 3);
             Check(stones.Pieces.Count == box.Hexes.Count && Math.Abs(gaps.Pieces.Count - box.Hexes.Count / 3f) <= 1f,
                 "Fence: the picked object goes on every hex, or on every third (" + gaps.Pieces.Count + " of " + box.Hexes.Count + ")");
+        }
+
+        /// <summary>A gate with a door: learned from a map, hung in the right place, and the only way in.</summary>
+        private static void TestFenceDoor(FenceStyle plain, ProtoDatabase db)
+        {
+            var learner = new FenceLearner(db, FenceArtOf);
+            FalloutMap game = BrushMap();
+            Dictionary<int, string> pen = FenceByRule(61, 60, 15, 12);
+            // The front side of the pen opens over three hexes, with the door on the middle one.
+            foreach (int x in new[] { 66, 67, 68 }) pen.Remove(BuildingGeometry.Tile(x, 71));
+            PutFence(game, db, pen);
+            game.Objects[0].Add(MapObjectFactory.CreateFromProto(game, db.ByPid[DoorPid], BuildingGeometry.Tile(67, 71), 0, 0, false));
+            learner.Add(game, 0);
+            FenceDoor door = learner.Styles().SelectMany(s => s.Doors).FirstOrDefault();
+            bool learned = door != null && door.Pid == DoorPid && door.Row && door.Length == 3 && door.At == 1 && plain.Doors.Count == 0;
+            FalloutMap map = BrushMap();
+            int doors = 0;
+            for (int i = 0; i < 2 && learned; i++)
+            {
+                FencePath path = FencePath.BestBox(BuildingGeometry.Tile(70, 80), BuildingGeometry.Tile(84, 92), plain, FenceGate.Front, door.Length);
+                FencePlan plan = FencePlan.Of(map, 0, db, path, plain);
+                plan.Hang(door);
+                doors = FenceLayer.Lay(map, 0, db, plan, plain.Pieces, db.ByPid[SceneryBlockers.SeeThroughPid], o => { }, o => { }).Doors;
+            }
+            HashSet<int> blocked = CaveCheck.Blocked(map, 0, db);
+            List<int> at = map.Objects[0].Where(o => o.Pid == DoorPid).Select(o => o.Tile).ToList();
+            int inside = BuildingGeometry.Tile(75, 85);
+            bool one = at.Count == 1 && doors == 1;
+            blocked.ExceptWith(at);
+            bool open = CaveCheck.Walk(inside, blocked).Contains(5);
+            blocked.UnionWith(at);
+            Check(learned && one && open && !CaveCheck.Walk(inside, blocked).Contains(5) && FenceDoor.InMiddle(1, 1).At == 0,
+                "Fence: a door is learned with its opening, hangs there once, and is the only way in (" + learned + one + open + ")");
         }
 
         private static void TestEditorKeys()
@@ -217,6 +252,10 @@ namespace OFFalloutEditor
                 hand.SetTool("Floor");
                 Key(UnityEngine.KeyCode.I);
                 Check(stone && hand.Get<int>("brushArtId") == 7, "Keys: I takes the object under the mouse, or its floor for the floor brush");
+                hand.SetTool("Building");
+                string cycle = "";
+                for (int i = 0; i < 4; i++) { hand.Call("ToggleSelectTool"); cycle += hand.Get<object>("tool") + " "; }
+                Check(cycle == "Select Move Area Select ", "Right click: goes from any tool to Select, then round Select, Move and Select area (" + cycle + ")");
                 Key(UnityEngine.KeyCode.PageUp);
                 bool up = hand.Get<int>("activeElevation") == 1;
                 Key(UnityEngine.KeyCode.PageDown); Key(UnityEngine.KeyCode.PageDown);

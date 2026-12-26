@@ -59,6 +59,7 @@ namespace OFFalloutEditor
             GUILayout.Space(6);
             protoSearch = TextField("Search", protoSearch);
             protoTypeFilter = Choice("protofilter", "Type", protoTypeFilter, ProtoFilterNames);
+            DrawSourceSwitches(2);
             string search = (protoSearch ?? "").Trim().ToLowerInvariant();
             int wantedType = ProtoFilterTypes[Mathf.Clamp(protoTypeFilter, 0, ProtoFilterTypes.Length - 1)];
             var matches = new List<ProtoInfo>();
@@ -69,10 +70,12 @@ namespace OFFalloutEditor
                     if (!(PidUtil.TypeOf(info.Pid) == (int)ObjectType.Item && info.Subtype == 1)) continue;
                 }
                 else if (wantedType >= 0 && PidUtil.TypeOf(info.Pid) != wantedType) continue;
+                if (!ShowsObject(info.Pid)) continue;
                 if (search.Length > 0)
                 {
                     string names = info.Name + " " + info.EnglishName;
                     string hay = (names + " " + info.TypeName + " " + info.SubtypeName + " " + ((uint)info.Pid).ToString("X8") + " " + info.Pid).ToLowerInvariant();
+                    hay += " " + ArtNameOf(info);
                     if (!hay.Contains(search)) continue;
                 }
                 matches.Add(info);

@@ -21,7 +21,14 @@ namespace OFFalloutEditor
         /// <summary>Each fence piece, and the letters its picture begins with.</summary>
         private readonly Dictionary<int, string> family = new Dictionary<int, string>();
         private readonly Dictionary<int, string> pictures = new Dictionary<int, string>();
-        private readonly List<(Dictionary<int, int> pieces, HashSet<int> solid)> levels = new List<(Dictionary<int, int>, HashSet<int>)>();
+        private readonly List<Level> levels = new List<Level>();
+
+        private sealed class Level
+        {
+            /// <summary>The fence pieces and the doors by their hex.</summary>
+            public Dictionary<int, int> pieces, doors;
+            public HashSet<int> solid;
+        }
 
         /// <summary>pictureOf gives the art file of a prototype.</summary>
         public FenceLearner(ProtoDatabase db, Func<ProtoInfo, string> pictureOf)
@@ -64,11 +71,15 @@ namespace OFFalloutEditor
 
         public void Add(FalloutMap map, int elevation)
         {
-            var pieces = new Dictionary<int, int>();
+            Dictionary<int, int> pieces = new Dictionary<int, int>(), doors = new Dictionary<int, int>();
             foreach (MapObject o in map.Objects[elevation])
-                if (o != null && o.Tile >= 0 && family.ContainsKey(o.Pid)) pieces[o.Tile] = o.Pid;
+            {
+                if (o == null || o.Tile < 0) continue;
+                if (family.ContainsKey(o.Pid)) pieces[o.Tile] = o.Pid;
+                else if (BuildingTemplate.IsDoor(db, o.Pid)) doors[o.Tile] = o.Pid;
+            }
             if (pieces.Count < 2) return;
-            levels.Add((pieces, FencePlan.Solid(map, elevation, db)));
+            levels.Add(new Level { pieces = pieces, doors = doors, solid = FencePlan.Solid(map, elevation, db) });
         }
 
         public List<FenceStyle> Styles()
@@ -77,14 +88,17 @@ namespace OFFalloutEditor
             foreach (HashSet<int> look in Looks())
             {
                 var style = new FenceStyle();
-                foreach (var level in levels)
+                var doors = new List<FenceDoor>();
+                foreach (Level level in levels)
                 {
                     var own = level.pieces.Where(p => look.Contains(p.Value)).ToDictionary(p => p.Key, p => p.Value);
                     if (own.Count < 2) continue;
                     HashSet<int> fence = FencePlan.WithGaps(own.Keys, level.solid);
                     foreach (int hex in fence) style.Learn(hex, fence, h => own.TryGetValue(h, out int pid) ? pid : FenceStyle.Nothing);
+                    doors.AddRange(level.doors.Select(d => FenceDoor.Read(d.Key, d.Value, new HashSet<int>(own.Keys))).Where(d => d != null));
                 }
                 if (style.Uses < FewestUses || !style.GoesBothWays) continue;
+                style.Doors = FenceDoor.Count(doors);
                 style.Finish();
                 string name = db.TryGet(style.Sample, out ProtoInfo p) && !string.IsNullOrEmpty(p.Name) ? p.Name : "Fence";
                 style.Label = name + " (" + pictures[style.Sample] + ")";
@@ -97,7 +111,7 @@ namespace OFFalloutEditor
         private List<HashSet<int>> Looks()
         {
             var meetings = new Dictionary<(int, int), int>();
-            foreach (var level in levels)
+            foreach (Level level in levels)
                 foreach (var piece in level.pieces)
                     foreach (int n in FencePlan.Next(piece.Key))
                     {

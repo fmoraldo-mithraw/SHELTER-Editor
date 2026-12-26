@@ -130,6 +130,7 @@ namespace OFFalloutEditor
                 case ToolMode.Window: return "Click a straight part of a building wall to put a window in it.";
                 case ToolMode.Zone: case ToolMode.Spray: case ToolMode.Eraser: case ToolMode.BlackEdge: case ToolMode.Fence: return ToolHelp();
                 case ToolMode.Fill: case ToolMode.FillRect: case ToolMode.Erase: case ToolMode.Road: case ToolMode.Blocker: case ToolMode.ExitGrid: case ToolMode.Street: case ToolMode.Ruin: case ToolMode.Cave: return ToolHelp();
+                case ToolMode.Move: return "Press on an object and drag: it follows the mouse, hex by hex. Let go to put it down. Its blockers go along; Undo takes the move back.";
                 default: return "Click an object marker to select it. Middle or right mouse drag pans. Mouse wheel zooms.";
             }
         }

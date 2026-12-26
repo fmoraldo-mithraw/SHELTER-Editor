@@ -10,7 +10,9 @@ namespace OFFalloutEditor
     {
         public string Name = "", Kind = Tileset.Wall, Like = "", Source = "";
         public byte[] Frm;
-        public const string Door = "door";
+        /// <summary>The object it works like, when it is not named by its sprite.</summary>
+        public ProtoInfo LikeIt;
+        public const string Door = "door", Scenery = "scenery";
     }
 
     /// <summary>
@@ -21,6 +23,7 @@ namespace OFFalloutEditor
     public static class ArtImport
     {
         private static string ArtFolder(string kind) { return kind == Tileset.Tile ? "tiles" : kind == Tileset.Wall ? "walls" : "scenery"; }
+        internal static string FolderOf(string kind) { return ArtFolder(kind); }
         private static int TypeOf(string kind) { return kind == Tileset.Wall ? (int)ObjectType.Wall : (int)ObjectType.Scenery; }
 
         /// <summary>A name the game accepts: up to 8 plain letters and digits.</summary>
@@ -49,7 +52,8 @@ namespace OFFalloutEditor
                 else if (pictures.Count(q => ArtFolder(q.Kind) == ArtFolder(p.Kind) && q.Name == p.Name) > 1) list.Add(p.Name + ": two of the new pictures have this name.");
                 string bad = FrmPicture.Problem(p.Frm, p.Kind == Tileset.Tile, out _, out _);
                 if (bad != null) list.Add(label + ": " + bad);
-                if (p.Kind != Tileset.Tile && LikeProto(names, p) == null) list.Add(label + ": choose the " + (p.Kind == NewPicture.Door ? "door" : "wall") + " it works like.");
+                if (p.Kind != Tileset.Tile && LikeProto(names, p) == null)
+                    list.Add(label + ": choose the " + (p.Kind == NewPicture.Door ? "door" : p.Kind == NewPicture.Scenery ? "scenery" : "wall") + " it works like.");
             }
             foreach (var g in pictures.GroupBy(p => ArtFolder(p.Kind)))
             {
@@ -60,8 +64,24 @@ namespace OFFalloutEditor
             return list.Distinct().ToList();
         }
 
+        /// <summary>The numbers the pictures will get, in their order: objects and tiles are counted by the lines of their lists.</summary>
+        public static List<(string kind, int number)> NumbersOf(GameFileSystem fs, IList<NewPicture> pictures)
+        {
+            var next = new Dictionary<string, int>();
+            var numbers = new List<(string, int)>();
+            foreach (NewPicture p in pictures)
+            {
+                string f = ArtFolder(p.Kind), list = (p.Kind == Tileset.Tile ? "art/" : "proto/") + f + "/" + f + ".lst";
+                if (!next.TryGetValue(list, out int n)) n = ProtoDatabase.SplitLines(fs.ReadFile(list)).Length;
+                next[list] = n + 1;
+                numbers.Add(p.Kind == Tileset.Tile ? (ArtSources.Tile, n) : (ArtSources.Object, TypeOf(p.Kind) << 24 | n + 1));
+            }
+            return numbers;
+        }
+
         private static ProtoInfo LikeProto(ArtNames names, NewPicture p)
         {
+            if (p.LikeIt != null) return PidUtil.TypeOf(p.LikeIt.Pid) == TypeOf(p.Kind) ? p.LikeIt : null;
             return names.Building.TryGetValue(p.Like ?? "", out ProtoInfo like) && PidUtil.TypeOf(like.Pid) == TypeOf(p.Kind) ? like : null;
         }
 

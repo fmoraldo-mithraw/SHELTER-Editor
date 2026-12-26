@@ -7,13 +7,13 @@ namespace OFFalloutEditor
     /// <summary>Sprite strip under the map: real sprites to pick for placing or painting.</summary>
     public sealed partial class FalloutMapPlayEditor : MonoBehaviour
     {
-        private enum StripCategory { Buildings, Walls, Scenery, Items, Critters, FloorTiles, RoofTiles, Recent }
-        private static readonly string[] StripCategoryNames = { "Buildings", "Walls", "Scenery", "Items", "Critters", "Floors", "Roofs", "Recent" };
-        private const float StripCellW = 104f, StripCellH = 100f;
+        private enum StripCategory { Buildings, Walls, Scenery, Items, Critters, FloorTiles, RoofTiles, Recent, Favorites }
+        private static readonly string[] StripCategoryNames = { "Buildings", "Walls", "Scenery", "Items", "Critters", "Floors", "Roofs", "Recent", "Favorites" };
+        private const float StripCellW = 104f, StripCellH = 100f, StripTabW = 68f;
         private const string PrefStripRows = "OFFalloutEditor.Play.StripRows";
         /// <summary>Rows of sprites in the strip: 1 or 2.</summary>
         private int stripRows = 1;
-        private float StripHeight { get { return 44f + stripRows * StripCellH; } }
+        private float StripHeight { get { return 44f + stripRows * StripCellH + (sourcesShown ? 24f : 0f); } }
 
         private readonly SpriteThumbnails thumbs = new SpriteThumbnails();
         private StripCategory stripCategory = StripCategory.Buildings;
@@ -35,11 +35,12 @@ namespace OFFalloutEditor
         private void DrawSpriteStrip()
         {
             // Narrow screens put the tools on a second header line, so nothing runs off the right edge.
-            float headerWidth = StripCategoryNames.Length * 73f + 610f;
+            float headerWidth = StripCategoryNames.Length * StripTabW + 690f;
             bool twoLines = UiWidth - Mathf.Clamp(sidePanelWidth, MinSideWidth, Mathf.Max(MinSideWidth, UiWidth * 0.6f)) < headerWidth;
             GUILayout.BeginVertical(panelStyle, GUILayout.Height(StripHeight + (twoLines ? 26f : 0f)));
             GUILayout.BeginHorizontal(GUILayout.Height(26));
-            int cat = GUILayout.SelectionGrid((int)stripCategory, UiTips.Tips(StripCategoryNames, "Strip:"), StripCategoryNames.Length, tabStyle, GUILayout.Width(StripCategoryNames.Length * 73f));
+            int cat = GUILayout.SelectionGrid((int)stripCategory, UiTips.Tips(StripCategoryNames, "Strip:"), StripCategoryNames.Length, tabStyle,
+                GUILayout.Width(StripCategoryNames.Length * StripTabW));
             if (cat != (int)stripCategory) { stripCategory = (StripCategory)cat; stripPage = 0; }
             if (twoLines) { GUILayout.FlexibleSpace(); GUILayout.EndHorizontal(); GUILayout.BeginHorizontal(GUILayout.Height(26)); }
             GUILayout.Space(6);
@@ -50,10 +51,18 @@ namespace OFFalloutEditor
             if (GUILayout.Button(Tip("Rotate (R): " + placeRotation, "Rotate (R)"), GUILayout.Width(110))) RotatePlacement();
             autoWallBlockers = GUILayout.Toggle(autoWallBlockers, Tip("Wall blockers"), GUILayout.Width(110));
             if (GUILayout.Button(Tip(stripRows == 1 ? "2 rows" : "1 row"), GUILayout.Width(66))) { stripRows = stripRows == 1 ? 2 : 1; PlayerPrefs.SetInt(PrefStripRows, stripRows); stripPage = 0; }
+            sourcesShown = GUILayout.Toggle(sourcesShown, Tip("Sources"), tabStyle, GUILayout.Width(64));
             if (stripCategory == StripCategory.Critters && GUILayout.Button(Tip("New character..."), GUILayout.Width(118))) { OpenCharacters(); GUIUtility.ExitGUI(); }
             GUILayout.FlexibleSpace();
             GUILayout.Label(stripHoverLabel, miniStyle, GUILayout.Height(21));
             GUILayout.EndHorizontal();
+            if (sourcesShown)
+            {
+                GUILayout.BeginHorizontal(GUILayout.Height(24));
+                DrawSourceSwitches(ArtSources.Count);
+                if (GUILayout.Button(Tip("Community art..."), GUILayout.Width(130))) { OpenCommunity(); GUIUtility.ExitGUI(); }
+                GUILayout.EndHorizontal();
+            }
 
             RefreshStripList();
             Rect cells = GUILayoutUtility.GetRect(100f, StripCellH * stripRows, GUILayout.ExpandWidth(true), GUILayout.Height(StripCellH * stripRows));
@@ -63,8 +72,7 @@ namespace OFFalloutEditor
 
         private void RefreshStripList()
         {
-            string key = stripCategory + "|" + stripSearch + "|" + (protos == null ? 0 : protos.Catalog.Count)
-                + "|" + (stripCategory == StripCategory.Recent ? Recent.Text : "");
+            string key = stripCategory + "|" + stripSearch + "|" + (protos == null ? 0 : protos.Catalog.Count) + StripFilterKey();
             if (key == stripCacheKey) return;
             stripCacheKey = key;
             stripProtos = new List<ProtoInfo>();
@@ -78,15 +86,15 @@ namespace OFFalloutEditor
                 {
                     string name = protos.TileNames[i] ?? "";
                     if (name.Length == 0 || name.StartsWith("reserve", System.StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!ShowsSource(Sources.OfTile(i))) continue;
                     if (s.Length == 0 || name.ToLowerInvariant().Contains(s) || i.ToString() == s) stripTiles.Add(i);
                 }
                 return;
             }
-            if (stripCategory == StripCategory.Recent)
+            if (stripCategory == StripCategory.Recent || stripCategory == StripCategory.Favorites)
             {
-                foreach (int pid in Recent.Items)
-                    if (protos.TryGet(pid, out ProtoInfo r)
-                        && (s.Length == 0 || (r.Name + " " + r.EnglishName).ToLowerInvariant().Contains(s))) stripProtos.Add(r);
+                foreach (int pid in stripCategory == StripCategory.Recent ? Recent.Items : Favorites.Items)
+                    if (protos.TryGet(pid, out ProtoInfo r) && StripFinds(r, s)) stripProtos.Add(r);
                 return;
             }
             int type = stripCategory == StripCategory.Walls ? (int)ObjectType.Wall : stripCategory == StripCategory.Scenery ? (int)ObjectType.Scenery
@@ -94,9 +102,7 @@ namespace OFFalloutEditor
             foreach (ProtoInfo p in protos.Catalog)
             {
                 if (PidUtil.TypeOf(p.Pid) != type) continue;
-                string names = p.Name + " " + p.EnglishName;
-                if (s.Length > 0 && !(names + " " + p.SubtypeName + " " + ((uint)p.Pid).ToString("X8")).ToLowerInvariant().Contains(s)) continue;
-                stripProtos.Add(p);
+                if (StripFinds(p, s)) stripProtos.Add(p);
             }
         }
 
@@ -170,6 +176,12 @@ namespace OFFalloutEditor
                 else GUI.Label(pic, "(no art)", miniStyle);
                 GUI.Label(new Rect(cell.x + 3, cell.yMax - 22, cell.width - 6, 20), label, miniStyle);
                 if (cell.Contains(e.mousePosition)) stripHoverLabel = label;
+            }
+            if (!StripShowsStyles && !StripShowsTiles)
+            {
+                DrawFavoriteCell(cell, stripProtos[index], e);
+                string file = ArtNameOf(stripProtos[index]);
+                if (e.type == EventType.Repaint && file.Length > 0 && cell.Contains(e.mousePosition)) stripHoverLabel = label + " (" + file + ")";
             }
             if (e.type == EventType.MouseDown && e.button == 0 && cell.Contains(e.mousePosition))
             {

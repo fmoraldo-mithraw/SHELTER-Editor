@@ -40,7 +40,10 @@ namespace OFFalloutEditor
             ["Tab:Check"] = "Problems in the map. Errors must be fixed before saving.",
             ["Tab:Dialogue"] = "NPC dialogue designer, quest editor and game text files.",
             // Tools
-            ["Tool:Select"] = "Click an object to select and edit it. Right click switches to Select and back.",
+            ["Tool:Select"] = "Click an object to select and edit it. A right click on the map goes to the next of Select, Move and Select area.",
+            ["Tool:Move object"] = "Press on an object and drag it to another hex. Its blockers go along.",
+            ["Turn:left"] = "Turn the selected object one step to the left (60 degrees). Lit only when its picture changes with the direction.",
+            ["Turn:right"] = "Turn the selected object one step to the right (60 degrees). Lit only when its picture changes with the direction.",
             ["Tool:Paint floor"] = "Click or drag to paint floor tiles with the brush.",
             ["Tool:Paint roof"] = "Click or drag to paint roof tiles with the brush.",
             ["Tool:Place object"] = "Click a hex to place the picked object. R turns it.",
@@ -255,6 +258,7 @@ namespace OFFalloutEditor
             foreach (KeyValuePair<string, string> tip in UiTipsPlaces.Text) Text[tip.Key] = tip.Value;
             foreach (KeyValuePair<string, string> tip in UiTipsBrushes.Text) Text[tip.Key] = tip.Value;
             foreach (KeyValuePair<string, string> tip in UiTipsFences.Text) Text[tip.Key] = tip.Value;
+            foreach (KeyValuePair<string, string> tip in UiTipsCommunity.Text) Text[tip.Key] = tip.Value;
         }
 
         /// <summary>The control's label with its tooltip. Key is the label, or a key like "Hide:Walls".</summary>

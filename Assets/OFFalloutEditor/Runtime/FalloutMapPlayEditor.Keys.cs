@@ -15,9 +15,14 @@ namespace OFFalloutEditor
 
         private void RememberPlaced(int pid) { if (Recent.Add(pid)) PlayerPrefs.SetString(PrefRecentObjects, Recent.Text); }
 
-        private string NoSprites() { return stripCategory == StripCategory.Recent && stripSearch.Length == 0 ? "What you place on the map comes here." : "No sprites match."; }
+        private string NoSprites()
+        {
+            if (stripSearch.Length > 0) return "No sprites match.";
+            return stripCategory == StripCategory.Recent ? "What you place on the map comes here."
+                : stripCategory == StripCategory.Favorites ? "Right click a picture in the strip to make it a favorite." : "Nothing here. Look at the switches under Sources.";
+        }
 
-        private bool MouseBusy { get { return buildDragging || mapToolDragging || painting || panning || GroupDragging; } }
+        private bool MouseBusy { get { return buildDragging || mapToolDragging || painting || panning || GroupDragging || ObjectDragArmed; } }
 
         /// <summary>The button of a tool. Its tooltip also names the key.</summary>
         private GUIContent ToolButton(ToolMode t)
@@ -88,7 +93,7 @@ namespace OFFalloutEditor
             canvasDirty = true;
             statusMessage = "Tool: " + ToolNames[(int)tool] + ".";
             // The settings of these stand in the Build tab.
-            if (tool == ToolMode.Select || tool == ToolMode.Object || tool == ToolMode.Delete) return;
+            if (tool == ToolMode.Select || tool == ToolMode.Move || tool == ToolMode.Object || tool == ToolMode.Delete) return;
             pendingTab = SideTab.Build;
             hasPendingTab = true;
         }
@@ -113,10 +118,9 @@ namespace OFFalloutEditor
                 return;
             }
             if (MouseBusy || tool == ToolMode.Select) return;
-            toolBeforeSelect = tool;
             tool = ToolMode.Select;
             canvasDirty = true;
-            statusMessage = "Tool: Select. A right click on the map brings the last tool back.";
+            statusMessage = "Tool: Select.";
         }
 
         /// <summary>Makes the thing under the mouse the one to place, or the tile under it the brush.</summary>

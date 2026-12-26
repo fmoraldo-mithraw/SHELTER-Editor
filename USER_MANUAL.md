@@ -129,8 +129,10 @@ Canvas controls:
 
 - Left click — use the active tool. A left click on the canvas also takes keyboard focus away from text fields, so the Delete key works after you edit a field.
 - Right or middle drag, or Alt + left drag — move the view.
-- Right click (without dragging) — switch to the **Select** tool, to pick an object already on the map. Right click again to go back to the tool you had before (for example **Place object** or **Draw building**).
-- **Keys** for the tools: **V** Select, **A** Select area, **P** Place object, **X** Delete, **F** Floor, **B** Building, **W** Wall, **D** Door, **N** Window, **G** Fence, **C** Cave, **S** Spray, **E** Eraser. The tooltip of a tool names its key. Letters do nothing while you type in a field or hold a drag.
+- With **Move**: press the left button on an object and drag — the object moves with the mouse, hex by hex, and is put down where you let go. Its blockers go along and the move is one **Undo** step. **Select** itself never moves an object.
+- **Select**, **Move**, **Select area** on the map bar, beside the name of the tool — choose one of these three tools with one click; the active one is lit. **< Turn** and **Turn >** beside them turn the selected object by 60 degrees; they are lit only when the picture of the object changes with the direction (critters always, walls never).
+- Right click (without dragging) — go from **Select** to **Move**, then to **Select area**, and round again. From any other tool it goes to **Select** first. The mouse may move up to 10 pixels during the click.
+- **Keys** for the tools: **V** Select, **M** Move, **A** Select area, **P** Place object, **X** Delete, **F** Floor, **B** Building, **W** Wall, **D** Door, **N** Window, **G** Fence, **C** Cave, **S** Spray, **E** Eraser. The tooltip of a tool names its key. Letters do nothing while you type in a field or hold a drag.
 - **I** — take what is under the mouse. An object becomes the one to place, with its rotation. With a floor or roof tool, or over bare ground, the tile becomes the brush.
 - **Esc** — stop a drag of a house, wall, fence, street, cave, exit grids, Fill selection or Black edge before it changes the map. Without a drag it goes back to **Select**.
 - **Ctrl+N**, **Ctrl+O**, **Ctrl+S** — New, Open Map... and Save.
@@ -154,7 +156,7 @@ Canvas controls:
 
 **UI size** (**-** and **+**, right end of the line under the top bar) sets the size of all text, buttons and panels, from 100% to 160% (120% at first). The editor remembers it. A small window uses a smaller size so the bars fit. The map is drawn at the full resolution of the screen.
 
-Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Fence**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**, **Script area**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
+Tools (Build tab), in groups: **Basics** (**Select**, **Move**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Fence**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**, **Script area**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
 
 ## 5. Map tab
 
@@ -596,6 +598,9 @@ It needs sfall 4.4 (or 3.8.40) or newer, or Fallout 2 CE. Fallout 1 has no `mods
 
 - **Choose item...**, **How many it makes** — the `output` of the recipe. The picture sizes `pic_w` and `pic_h` are set from the item's inventory picture.
 - **Unlocked by variable** — the `gvar` line: the name of an sfall global (exactly 8 letters) or the number of a global variable. A dialogue sets the first kind with the result **Set a shared value (sfall)**.
+
+**Shared values (sfall): story variables without a limit.** The game has a fixed number of global variables, and a mod that adds one shifts the saved games of every other mod. A shared value has a name instead of a number, is saved with the game, and there are as many as you like. In the dialogue designer: the condition **Shared value (sfall)** compares one with a number, the results **Set a shared value (sfall)** and **Add to a shared value (sfall)** change it. A value never set is 0. The name may have any length: sfall keeps it under exactly eight characters, so a name of eight is used as it is, a shorter one is filled up with `_`, and a longer one keeps its first four letters and gets four more worked out from the whole name. The Pip-Boy quest list and the ending slides read global variables only.
+
 - **Components** (`input1`, `input2`...), **Tools** (`tool1`...) and **Skills** (`skill1`...) — each line is needed. Items of one line replace each other; skills of one line are added up.
 - **Needs a schematic** and **Can be taken apart again** — the `schema` and `undo` lines.
 - **Save recipes** writes the file into the open mod, or into the `data` folder. Lines that you did not change keep every byte, also their notes. New problems must be fixed before saving; problems the mod already had do not stop it.
@@ -715,7 +720,7 @@ The Play mode editor uses its own file picker instead of the Unity file dialog:
 
 The Play mode editor has a **sprite strip** under the map. It shows the real game sprites, so you can pick what to place by how it looks.
 
-- Click a category: **Walls**, **Scenery**, **Items**, **Critters**, **Floors**, **Roofs** or **Recent**. Type in **Find** to filter by name or PID. **Recent** has the last 24 objects you placed, the newest first; the editor remembers them.
+- Click a category: **Walls**, **Scenery**, **Items**, **Critters**, **Floors**, **Roofs**, **Recent** or **Favorites**. Type in **Find** to filter by name, PID or the name of the picture file (for example `fen2001`), which shows when you hover a picture. **Favorites** has the objects you marked: right click a picture to put it in or take it out; a yellow corner marks it. **Recent** has the last 24 objects you placed, the newest first; the editor remembers them.
 - Click **<** and **>**, or turn the mouse wheel over the strip, to see more sprites. The label on the right shows the page and how many sprites match. Hover a sprite to see its name.
 - Click a wall, scenery, item or critter sprite: the editor switches to **Place object**. A see-through copy of the sprite follows the mouse on the map. Click a hex to place it.
 - Click a floor or roof sprite: it becomes the paint brush, and the editor switches to **Paint floor** or **Paint roof**.
@@ -739,6 +744,18 @@ The Play mode editor has a **sprite strip** under the map. It shows the real gam
 - **Delete** removes the blockers that only this object needs. **Tile** and **Rotation** in the **Objects** tab move them along, as one Undo step. The line under the map says how many.
 - For a picture judged by its shape, and for a wall, only the blockers placed together with the object go. Others may close a gap, so they stay, and the line under the map says so.
 - A click with **Select** or **Delete object** finds the object, not the invisible blocker on the same hex.
+
+### Community art
+
+**Community art...** (under **Sources** at the strip, and under **More tools**) adds art that other people published to a Fallout 2 game. It then stands in the lists beside the art of the game.
+
+- **Read this first:** the places this art comes from do not say under which terms it may be used. Take it for your own use, and ask the authors before you share a mod with it. The buttons work only after you tick **I use it for myself, and ask the authors before I share it**.
+- **Rotators** and **Hero Appearance**: 100 sets on GitHub. Click a name for its picture and its makers, tick what you want, then **Download and add**. The editor loads a fixed version of the files and checks each one. **Stop** ends the download; what was added stays.
+- A new critter gets its own file name (`nmc001` and so on), a line at the end of both critter lists, a name, and the behaviour of the critter of the game with the most similar look. No old number moves.
+- Sets marked as moves for a critter of the game write into `art\critters`. A file that was in the folder is kept as `.bak`. A move that the game has as six files, one for each side, stays.
+- **Talking heads** and **FRM archives**: these sites do not let programs in. Open the page, download with the browser, unpack, then use **Add heads from a folder...** or **Add art from a folder...**. A head is a PNG or FRM picture, made smaller to 388 x 200 when needed. It does not move.
+- In a folder, critters are found by their standing picture (`...aa.frm`). Pictures of 80 x 36 become tiles, those in a folder with `wall` in its name walls, all others scenery. New scenery and walls work like the object picked in the strip.
+- **Sources** has a switch for each place: **Game and mods**, **Rotators**, **Hero Appearance**, **Talking heads**, **FRM archives**. They filter the strip, the **Objects** tab and **Choose head...**. The editor keeps what came from where in `shelter_community.txt` in the data folder.
 
 ### Buildings
 
@@ -852,7 +869,8 @@ The **Build** tab has these tools besides painting and placing. Each drag is one
 - **Fence** (Draw fence, in the group **Build**): drag from one corner to the other, and a fence goes all round the box. You see it, and its size, before you let go.
   - The first time, click **Learn fences from the game maps**, or just drag. The editor reads which fence pieces stand beside each other on the game's maps: corners, ends and pieces that take turns. The list shows the kinds it found.
   - **Whole enclosure** or **One straight fence**. A straight fence follows a row or a column, joins the fences of the same kind that it meets and stops at other walls.
-  - **No gate**, or a gate at the back, front, left or right, 2 to 10 hexes wide (**Gate width (hexes)**). A piece always stays beside each corner, so a short side has a narrower gate or none.
+  - **No gate**, or a gate at the back, front, left or right, 1 to 10 hexes wide (**Gate width (hexes)**). A piece always stays beside each corner, so a short side has a narrower gate or none.
+  - **A door in the gate:** the list at **Open gate** has the doors that stand in this kind of fence on the game's maps, with the width of their opening, and **The door picked in the strip**. With **Wall blockers** on, the rest of the opening is closed, so the door is the only way in.
   - **Use the picked object** repeats the object picked in the strip, such as sandbags, barrels or stones, **One every (hexes)**.
   - The box can be one hex wider than the drag, when the game's corners only fit then. The smallest box is 4 x 4 hexes. With **Wall blockers** on, hexes that only a wide picture covers are closed too.
 - **Spray** (Spray objects, under **More tools**): click or drag to scatter the picked object round the mouse. **Spread (hexes)** (1 to 15) is how far it reaches and **How many at once** (1 to 10) how much each handful has; while you drag, a new handful comes every few hexes. **Add picked object to the mix** makes a list, and the spray takes one of it by chance. It takes items, critters and plain scenery, not walls, doors, stairs, ladders or blockers. Nothing lands on a hex that holds something, is blocked, or lies beside the player start, a door, an exit grid, a ladder, a person or an item. Wide things get their blockers. **Only where there is a floor** (on at first) leaves out squares without a floor tile, and **Turn critters by chance** gives each critter a direction of its own.

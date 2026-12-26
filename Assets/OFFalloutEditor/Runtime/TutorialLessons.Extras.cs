@@ -54,6 +54,14 @@ namespace OFFalloutEditor
                         "With a copy there, a button Recover unsaved work stands below the others. Click it, then *Open this snapshot*.",
                         "No such button? Then nothing was lost. Click *Next*.")),
                 new TutorialLesson("care", "Settings and all maps at once", "Set the editor up, see what is new, and change something on every map in one go.", "options", Folder(),
+                    new TutorialStep("Get more critters", "Other people made critters for Fallout 2. The editor can load them into your game.", "map").Do(
+                        "Click *Show me* to see the map. At the strip under it, click *Sources*, then *Community art...*.",
+                        "Read the note and tick the line under it. Click a name to see its picture.",
+                        "Tick one, close the game, and click the button that begins with Download and add. Then click *OK*.",
+                        "The switches under *Sources* show or hide what you added. Then click *Next*."),
+                    new TutorialStep("Mark your favorites", "The things you use often, in one place.", "scenery").Do(
+                        "Click *Show me*. Right click a picture under the map: a yellow corner marks it.",
+                        "Click *Favorites* in the line above the pictures to see what you marked. Then click *Next*."),
                     new TutorialStep("Set up the editor", "Size of the text, the start screen, the game folder, and a list of all keys.", "options").Do(
                         "Click *Show me*. The same screen opens with *Options...* in the top bar.",
                         "Under UI size, make the text bigger or smaller. Under Keybindings you see every key.",

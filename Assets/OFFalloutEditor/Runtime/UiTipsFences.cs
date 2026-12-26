@@ -10,6 +10,7 @@ namespace OFFalloutEditor
             ["Tool:Draw fence"] = "Drag a box: a fence goes all round it, with corners and, if you like, a gate. It can also draw one straight fence.",
             ["Pick:fenceshape"] = "A whole enclosure draws all four sides at once. One straight fence follows a row or a column.",
             ["Pick:fencegate"] = "Leave an opening in the middle of one side. The back is at the top of the screen, the front at the bottom.",
+            ["Pick:fencedoor"] = "What closes the gate: nothing, the door you picked last in the strip, or a door that stands in such a fence on the game's maps.",
             ["Pick:fencestyle"] = "The kinds of fence that stand on the maps of your game.",
             ["Gate width (hexes)"] = "How wide the opening is. A short side makes it narrower, so that a piece stays at each corner.",
             ["Use the picked object"] = "Build it from the object picked in the strip under the map, such as sandbags, barrels or stones.",

@@ -13,7 +13,7 @@ namespace OFFalloutEditor
         /// <summary>The key, the tool as the editor calls it inside, and its name on the button.</summary>
         public static readonly (KeyCode key, string tool, string name)[] Tools =
         {
-            (KeyCode.V, "Select", "Select"), (KeyCode.A, "Area", "Select area"), (KeyCode.P, "Object", "Place object"), (KeyCode.X, "Delete", "Delete"),
+            (KeyCode.V, "Select", "Select"), (KeyCode.M, "Move", "Move"), (KeyCode.A, "Area", "Select area"), (KeyCode.P, "Object", "Place object"), (KeyCode.X, "Delete", "Delete"),
             (KeyCode.F, "Floor", "Floor"), (KeyCode.B, "Building", "Building"), (KeyCode.W, "WallLine", "Wall"), (KeyCode.D, "Door", "Door"),
             (KeyCode.N, "Window", "Window"), (KeyCode.G, "Fence", "Fence"), (KeyCode.C, "Cave", "Cave"), (KeyCode.S, "Spray", "Spray"),
             (KeyCode.E, "Eraser", "Eraser")

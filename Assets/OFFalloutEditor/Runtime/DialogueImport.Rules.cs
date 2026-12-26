@@ -93,7 +93,7 @@ namespace OFFalloutEditor
         private static DialogueCondition Counted(string script)
         {
             foreach (var t in DialogueTerms.Conditions)
-                if (!t.Value.YesNo && t.Value.Read(script, out int about, out int extra, out _, out _)) return new DialogueCondition { Kind = t.Key, Ref = about, Extra = extra };
+                if (!t.Value.YesNo && t.Value.Read(script, out int about, out int extra, out _, out string name)) return new DialogueCondition { Kind = t.Key, Ref = about, Extra = extra, Text = name };
             return null;
         }
 

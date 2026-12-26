@@ -42,6 +42,7 @@ namespace OFFalloutEditor
             if (modCheckOpen) { DrawModCheck(); return; }
             if (findOpen) { DrawFindText(); return; }
             if (cacheOpen) { DrawCache(); return; }
+            if (communityOpen) { DrawCommunity(); return; }
             if (optionsOpen) { DrawOptions(); return; }
             if (whatsNewOpen) { DrawWhatsNew(); return; }
             if (f1WorldOpen) { DrawF1World(); return; }

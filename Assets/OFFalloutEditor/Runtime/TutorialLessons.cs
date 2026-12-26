@@ -174,7 +174,7 @@ namespace OFFalloutEditor
                     new TutorialStep("Put up a fence", "A pen for brahmin or a yard, all four sides with one drag.", "tool:Fence", "edit:Fence", StepRule.Up).Do(
                         "Click *Show me*. It picks the tool *Fence* in the *Build* tab.",
                         "If the panel shows a button that begins with Learn fences, click it and wait a few seconds.",
-                        "Want a way in? Click *No gate* and choose the side of the gate.",
+                        "Want a way in? Click *No gate* and choose the side of the gate. *Open gate* under it hangs a door in it.",
                         "Hold the left button on free ground and drag to the corner across. You see the fence and its size. Let go."),
                     new TutorialStep("Scatter grass and stones", "Bare ground looks empty. The spray puts small things down by chance, never two on one place.", "tool:Spray", "edit:Spray", StepRule.Up).Do(
                         "Click *Show me*. It picks *Spray* under *More tools*.",

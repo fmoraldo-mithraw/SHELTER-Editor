@@ -18,6 +18,8 @@ namespace OFFalloutEditor
         /// <summary>Hex and prototype of every piece to lay. A hex whose picture comes from the piece beside it is in Bare.</summary>
         public readonly List<(int hex, int pid)> Pieces = new List<(int, int)>();
         public readonly List<int> Bare = new List<int>();
+        /// <summary>The door in the gate and its hex, or a hex of -1.</summary>
+        public (int hex, int pid) Door = (-1, 0);
         /// <summary>Hexes of the path that hold another wall already.</summary>
         public int Walled;
 
@@ -75,6 +77,15 @@ namespace OFFalloutEditor
                 at = next >= 0 ? next : left.Count == 0 ? -1 : left.First();
             }
             return plan;
+        }
+
+        /// <summary>Hangs a door in the gate. False when there is no gate.</summary>
+        public bool Hang(FenceDoor door)
+        {
+            if (door == null || Path.Gate.Count == 0) return false;
+            // A short side has a narrower gate than the door asked for.
+            Door = (Path.Gate[Math.Min(door.At, Path.Gate.Count - 1)], door.Pid);
+            return true;
         }
 
         private static float Left(int hex)

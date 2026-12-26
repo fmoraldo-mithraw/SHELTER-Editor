@@ -68,8 +68,10 @@ namespace OFFalloutEditor
         private void DrawHeadGrid(ref int head)
         {
             headSearch = TextField("Find head", headSearch);
+            DrawSourceSwitches(2);
             string s = headSearch.Trim().ToLowerInvariant();
-            List<TalkingHeads.Entry> shown = heads.Heads.Where(x => s.Length == 0 || x.Name.Contains(s) || x.Index.ToString() == s).ToList();
+            List<TalkingHeads.Entry> shown = heads.Heads.Where(x => ShowsSource(Sources.OfHead(x.Index)))
+                .Where(x => s.Length == 0 || x.Name.Contains(s) || x.Index.ToString() == s).ToList();
             if (shown.Count == 0) { Mini("No head has that name."); return; }
             const float w = 97f, tall = 50f, row = 72f;
             const int perRow = 3;

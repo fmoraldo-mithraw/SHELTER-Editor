@@ -43,6 +43,7 @@ namespace OFFalloutEditor
                 TestTown();
                 TestBrushes();
                 TestFences();
+                TestCommunity();
                 TestFencesGame(Environment.GetEnvironmentVariable("OF_FALLOUT_GAME") ?? "D:/Games/Fallout 2");
                 TestTownLabel();
                 TestBrushesGame(Environment.GetEnvironmentVariable("OF_FALLOUT_GAME") ?? "D:/Games/Fallout 2");

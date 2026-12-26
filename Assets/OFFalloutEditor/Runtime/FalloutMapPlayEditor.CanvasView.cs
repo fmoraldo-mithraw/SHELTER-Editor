@@ -31,6 +31,7 @@ namespace OFFalloutEditor
             if (GUILayout.Button(Tip("Fit"), GUILayout.Width(44))) { canvas.RequestFit(); canvasDirty = true; }
             DrawElevationButtons();
             GUILayout.Label(string.Format("Zoom {0:0}%   Tool: {1}", canvas.Zoom * 100f, ToolNames[(int)tool]), miniStyle);
+            DrawQuickTools();
             GUILayout.FlexibleSpace();
             if (map != null)
             {
@@ -102,15 +103,17 @@ namespace OFFalloutEditor
                 // The hover outline is a GUI overlay; the map texture does not change.
             }
 
-            if (inside || panning || painting || buildDragging || GroupDragging)
+            if (inside || panning || painting || buildDragging || GroupDragging || ObjectDragArmed)
             {
                 if (e.type == EventType.MouseDown && inside)
                 {
+                    DropObjectDrag();
                     history.BreakGroup();
                     GUIUtility.keyboardControl = 0;
                     if (e.button == 0 && !e.alt)
                     {
                         if (e.clickCount != 2 || !TryFollowLink(canvasRect, mouse) && !TryOpenContents(canvasRect, mouse)) HandleCanvasClick(canvasRect, mouse);
+                        ArmObjectDrag(canvasRect, mouse);
                         e.Use();
                     }
                     else if (e.button == 1 || e.button == 2 || (e.button == 0 && e.alt))
@@ -123,7 +126,8 @@ namespace OFFalloutEditor
                 }
                 else if (e.type == EventType.MouseDrag)
                 {
-                    if (GroupDragging && !panning) { GroupDragTo(canvasRect, mouse); e.Use(); }
+                    if (ObjectDragArmed && !panning) { ObjectDragTo(canvasRect, mouse); e.Use(); }
+                    else if (GroupDragging && !panning) { GroupDragTo(canvasRect, mouse); e.Use(); }
                     else if (mapToolDragging) { MapToolDrag(canvasRect, mouse); e.Use(); }
                     else if (panning)
                     {
@@ -146,10 +150,12 @@ namespace OFFalloutEditor
                 }
                 else if (e.type == EventType.MouseUp)
                 {
+                    if (ObjectDragArmed && e.button == 0) { DropObjectDrag(); e.Use(); }
                     if (GroupDragging && e.button == 0) { GroupUp(); e.Use(); }
                     if (mapToolDragging) { MapToolUp(); e.Use(); }
-                    // A right click without dragging switches to Select, and back to the last tool.
-                    if (e.button == 1 && panning && (mouse - rightClickStart).sqrMagnitude < 16f) ToggleSelectTool();
+                    // A right click without dragging goes to the next of Select, Move and Select area.
+                    // The hand may move up to 10 pixels: with less, many clicks were taken for a drag.
+                    if (e.button == 1 && panning && (mouse - rightClickStart).sqrMagnitude < 100f) ToggleSelectTool();
                     if (buildDragging) { FinishBuildDrag(); e.Use(); }
                     if (panning || painting)
                     {
@@ -250,6 +256,7 @@ namespace OFFalloutEditor
                     ClickDoorOrWindow(tile);
                     break;
                 case ToolMode.Select:
+                case ToolMode.Move:
                     {
                         MapObject hit = ObjectAt(tile);
                         selectedObject = hit;

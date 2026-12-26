@@ -62,7 +62,7 @@ namespace OFFalloutEditor
                 if (GUILayout.Button(Tip("x"), GUILayout.Width(24))) { list.RemoveAt(i); graphDirty = true; GUILayout.EndHorizontal(); GUILayout.EndVertical(); GUIUtility.ExitGUI(); break; }
                 GUILayout.EndHorizontal();
                 int kind = PickList(k + "kind", was, choices);
-                if (kind != was) { c.Kind = askKinds[kind]; c.Ref = 0; c.Extra = c.Kind == CondKind.Wears || c.Kind == CondKind.HoldsWeapon ? 0 : 1; c.Value = DefaultValue(c.Kind); if (c.Kind == CondKind.Variable && !DialogueAction.IsName(c.Text)) c.Text = "my_value"; c.Op = c.Kind == CondKind.Script || c.Kind == CondKind.Variable || DialogueTerms.Conditions.TryGetValue(c.Kind, out DialogueTerm t) && t.YesNo ? CondOp.NotEqual : CondOp.AtLeast; if (c.Kind == CondKind.Script && c.Text.Length == 0) c.Text = "local_var(0) == 1"; graphDirty = true; GUIUtility.ExitGUI(); }
+                if (kind != was) { c.Kind = askKinds[kind]; c.Ref = 0; c.Extra = c.Kind == CondKind.Wears || c.Kind == CondKind.HoldsWeapon ? 0 : 1; c.Value = DefaultValue(c.Kind); if (c.Kind == CondKind.Variable && !DialogueAction.IsName(c.Text)) c.Text = "my_value"; if (c.Kind == CondKind.SharedValue && c.Text.Length == 0) c.Text = "MY_VALUE"; c.Op = c.Kind == CondKind.Script || c.Kind == CondKind.Variable || DialogueTerms.Conditions.TryGetValue(c.Kind, out DialogueTerm t) && t.YesNo ? CondOp.NotEqual : CondOp.AtLeast; if (c.Kind == CondKind.Script && c.Text.Length == 0) c.Text = "local_var(0) == 1"; graphDirty = true; GUIUtility.ExitGUI(); }
                 if (DrawTerm(c, k)) { }
                 else if (c.Kind == CondKind.Script) DrawScriptCondition(c, k + "script");
                 else if (c.Kind == CondKind.Gender)
@@ -151,7 +151,7 @@ namespace OFFalloutEditor
             if (kind == ActionKind.RunScript) a.Text = DialogueScript.Example;
             else if (a.HasWords) { a.Text = "..."; a.Value = kind == ActionKind.SayAndWait ? 50 : 0; }
             else if (a.HasVariable) a.Text = "my_value";
-            else if (kind == ActionKind.SharedValue) { a.Text = "MY_VALUE"; a.Value = 1; }
+            else if (kind == ActionKind.SharedValue || kind == ActionKind.AddSharedValue) { if (a.Text.Length == 0) a.Text = "MY_VALUE"; a.Value = 1; }
             else if (kind == ActionKind.DebugNote) a.Script = "\"Hello\"";
             else if (kind == ActionKind.FadeIn || kind == ActionKind.FadeOut) a.Value = 600;
             else if (kind == ActionKind.PassTime) a.Value = 60;

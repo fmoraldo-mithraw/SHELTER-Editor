@@ -63,7 +63,10 @@ namespace OFFalloutEditor
                 // The first place gives the number; the others must have the same.
                 p = p.Substring(0, at) + @"\(?(?<" + part[1] + @">-?\d+)\)?" + p.Substring(at + token.Length).Replace(token, @"\k<" + part[1] + ">");
             }
-            return new Regex("^" + p.Replace(@"\{s\}", "\"(?<s>[^\"\\\\]*)\"") + "$");
+            const string word = @"\{s\}";
+            int text = p.IndexOf(word, StringComparison.Ordinal);
+            if (text >= 0) p = p.Substring(0, text) + "\"(?<s>[^\"\\\\]*)\"" + p.Substring(text + word.Length).Replace(word, "\"\\k<s>\"");
+            return new Regex("^" + p + "$");
         }
     }
 
@@ -80,6 +83,9 @@ namespace OFFalloutEditor
             [CondKind.GlobalFlag] = Ask("Flag in a global", "((global_var({0}) bwand {1}) != 0)", "{0} has flag {1}", TermRef.Global, "Flag"),
             [CondKind.LocalFlag] = Ask("Flag in a local", "((local_var({0}) bwand {1}) != 0)", "local {0} has flag {1}", TermRef.Local, "Flag"),
             [CondKind.MapVar] = Count("Map variable", "map_var({0})", "map variable {0}", TermRef.Number),
+            // The game has a fixed number of global variables, and a mod that adds one breaks the saved games of the others.
+            // A shared value of sfall has a name, is saved with the game, and there are as many as one likes.
+            [CondKind.SharedValue] = Count("Shared value (sfall)", "get_sfall_global_int({s})", "shared value {s}"),
             [CondKind.InParty] = Ask("Party member", "(party_member_obj({0}) != 0)", "{0} is in the party", TermRef.Critter),
             [CondKind.PartySize] = Count("Party size", "metarule(16, 0)", "Party size (with the player)"),
             [CondKind.Wears] = Ask("Item worn or held", "(obj_pid(critter_inven_obj(dude_obj, {1})) == {0})", "Has {0} {1}", TermRef.Item, "Slot"),
@@ -162,6 +168,7 @@ namespace OFFalloutEditor
             [ActionKind.ObjectGone] = Do("Remove an object", "destroy_object(" + At + ");", "{0} at hex {v}, level {1}, is gone", HexValue, TermRef.Placed, HexLevel),
             [ActionKind.ShowEndings] = Do("The game ends", "endgame_slideshow;", "The endings are shown and the game is won"),
             [ActionKind.SharedValue] = Do("Set a shared value (sfall)", "set_sfall_global({s}, {v});", "Shared value {s} becomes {v}", "Value"),
+            [ActionKind.AddSharedValue] = Do("Add to a shared value (sfall)", "set_sfall_global({s}, (get_sfall_global_int({s}) + {v}));", "Shared value {s} changes by {v}", "Value"),
         };
 
         /// <summary>The names of the two numbers that are a place on the map. The editor offers to pick them there.</summary>

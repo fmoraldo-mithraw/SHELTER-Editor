@@ -7,6 +7,13 @@ namespace OFFalloutEditor
     /// <summary>Takes pictures of the user into a character: a set of ready FRM files, or a PNG sheet for one move.</summary>
     public static class CharacterSource
     {
+        /// <summary>A .frm file or one for a single side, in small or capital letters.</summary>
+        public static bool IsFrm(string path)
+        {
+            string end = Path.GetExtension(path);
+            return end.Length == 4 && end.StartsWith(".fr", StringComparison.OrdinalIgnoreCase);
+        }
+
         /// <summary>
         /// Takes every move of a ready set. "stand" is its file that ends with AA; the others stand beside it. Returns how many
         /// files came in.
@@ -17,7 +24,7 @@ namespace OFFalloutEditor
             if (!file.EndsWith("aa.frm") || file.Length < 7) throw new InvalidDataException("Choose the standing picture of the critter: its name ends with AA.FRM.");
             string name = file.Substring(0, file.Length - 6);
             int n = 0;
-            foreach (string path in Directory.GetFiles(Path.GetDirectoryName(stand), "*.fr?").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+            foreach (string path in Directory.GetFiles(Path.GetDirectoryName(stand)).Where(IsFrm).OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
             {
                 string f = Path.GetFileName(path).ToLowerInvariant();
                 if (f.Length != file.Length || !f.StartsWith(name) || !CharacterProject.IsMoveFile(f.Substring(name.Length))) continue;

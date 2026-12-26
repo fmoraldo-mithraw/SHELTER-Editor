@@ -99,6 +99,9 @@ namespace OFFalloutEditor
             EncounterKit.Backdrop back = plan.Backdrop;
             uint[] tiles = map.Tiles[back.Level], now = (uint[])tiles.Clone();
             foreach (int s in back.Ground.Concat(back.Dark)) now[s] = (now[s] & 0xFFFF0000u) | MapConstants.NoTile;
+            // A trail is sand already laid: no patch may cover it, and one may stand beside it.
+            var trail = plan.Trails == null ? new List<int>() : back.Ground.Where(plan.Trails.Contains).ToList();
+            foreach (int s in trail) now[s] = (now[s] & 0xFFFF0000u) | (uint)kit.Library.Sand.TileAt(s, back.Sand);
             // Patches fall anywhere, also under the black covers: take the try that gives the open part its share.
             List<int> seen = back.Ground.Where(s => BuildingGeometry.HexesOf(s).Any(back.Open.Contains)).ToList();
             List<(GroundPatch patch, int x, int y)> patches = null;
@@ -113,6 +116,7 @@ namespace OFFalloutEditor
                 off = Math.Abs(share - plan.Rough); floor = next; patches = laid;
             }
             foreach (int s in back.Ground) if (floor[s] != GroundFill.Keep) tiles[s] = (tiles[s] & 0xFFFF0000u) | (uint)floor[s];
+            foreach (int s in trail) tiles[s] = (tiles[s] & 0xFFFF0000u) | (now[s] & 0xFFFFu);
             var room = new HashSet<int>(HexLattice.Disc(plan.Start, 1));
             int count = 0;
             foreach (var p in patches)

@@ -14,7 +14,7 @@ namespace OFFalloutEditor
     {
         /// <summary>Hexes from corner to corner, at least: with less there is no room inside.</summary>
         public const int SmallestSide = 3;
-        public const int NarrowestGate = 2, WidestGate = 10;
+        public const int NarrowestGate = 1, WidestGate = 10;
 
         public readonly List<int> Hexes = new List<int>();
         /// <summary>The hexes of the gate. They stay free.</summary>

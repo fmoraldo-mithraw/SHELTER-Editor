@@ -16,7 +16,7 @@ namespace OFFalloutEditor
 
         private static readonly (string, ToolMode[])[] ToolGroups =
         {
-            (BasicsGroup, new[] { ToolMode.Select, ToolMode.Area, ToolMode.Object, ToolMode.Delete }),
+            (BasicsGroup, new[] { ToolMode.Select, ToolMode.Move, ToolMode.Area, ToolMode.Object, ToolMode.Delete }),
             (BuildGroup, new[] { ToolMode.Floor, ToolMode.Building, ToolMode.WallLine, ToolMode.Door, ToolMode.Window, ToolMode.Fence, ToolMode.Cave }),
             (StartGroup, new[] { ToolMode.Entrance, ToolMode.ExitGrid, ToolMode.Zone })
         };
@@ -49,6 +49,7 @@ namespace OFFalloutEditor
                 case ToolMode.Floor: return "Floor";
                 case ToolMode.Roof: return "Roof";
                 case ToolMode.Delete: return "Delete";
+                case ToolMode.Move: return "Move";
                 case ToolMode.Entrance: return "Entrance";
                 case ToolMode.Building: return "Building";
                 case ToolMode.WallLine: return "Wall";
@@ -96,6 +97,7 @@ namespace OFFalloutEditor
             if (title == BuildGroup) DrawTownPanel();
             GUI.enabled = moduleEdit == null;
             if (title == HelpersGroup && GUILayout.Button(Tip("Tilesets..."))) { OpenTilesets(); GUIUtility.ExitGUI(); }
+            if (title == HelpersGroup && GUILayout.Button(Tip("Community art..."))) { OpenCommunity(); GUIUtility.ExitGUI(); }
             if (title == BuildGroup && GUILayout.Button(Tip("Cave planner..."))) { OpenCavePlanner(); GUIUtility.ExitGUI(); }
             if (title == BuildGroup && GUILayout.Button(Tip("Encounter planner..."))) { OpenEncounterPlanner(); GUIUtility.ExitGUI(); }
             GUI.enabled = true;

@@ -25,6 +25,8 @@ Windows: get **SHELTER-0.7-windows.zip** from the [releases page](https://github
 - **Spray and eraser**: scatter grass, stones or a mix of objects with a round brush, and rub objects out again. The eraser takes only what you can see.
 - **Fences and enclosures**: drag a box, and a fence of the game goes all round it, with its corners and a gate. Or build it from sandbags, barrels or any other object.
 - **Quicker work**: a letter for every common tool, **I** takes what is under the mouse, **Esc** stops a drag, the size shows while you drag, elevation buttons on the map bar, and a list of the objects you placed last.
+- **Community art**: download critters made by the Rotators and the Hero Appearance mod, or add heads, scenery and tiles from a folder. They stand beside the art of the game, with a switch for each source. The editor brings no art itself: ask the authors before you share it.
+- **Favorites and file names**: right click a picture to keep it under Favorites, and search by the name of the picture file.
 - **Town list labels**: a new place on the world map gets its name in the town list, in the look of the game's own labels.
 - **Black edge**: drag a box, and black pieces hide the ragged end of the floor, as on the maps of the Restoration Project.
 - **In front or behind**: bring a hidden object before the one that covers it, without moving its picture.
@@ -316,7 +318,7 @@ The runtime code is in `Assets/OFFalloutEditor/Runtime/` (assembly `OFFalloutEdi
 
 ## Current test status
 
-- **Not yet tried in Unity or with a real game folder:** the Fence tool, the new keys, the elevation buttons and **Recent**. The code compiles against Unity 6000.6.12, and the self tests of the fences pass outside Unity, in plain .NET, on made-up maps. The self tests of the keys in the editor itself still have to run in Unity.
+- **Not yet tried in Unity or with a real game folder:** the Fence tool and its doors, Community art, the sources, favorites, the right click, the new keys, the elevation buttons and **Recent**. The code compiles against Unity 6000.6.12, and the self tests of the fences and of Community art pass outside Unity, in plain .NET, on made-up maps and a made-up game. All 100 sets of the list were read with the real files. The self tests of the keys in the editor itself still have to run in Unity.
 - **Not yet tried in Unity:** the labels of the town list, the object brushes, black edge, in front or behind, the map picture and the sprite sheets. Outside Unity their self tests pass, also with the archives of Fallout 2 and of the Restoration Project: 208 moves of four critters come back from their sheets the same, and about 140 objects of three maps change their order without moving their picture or opening a way. How the game itself draws objects that were brought to the front was not looked at.
 - **Not yet tried in Unity or with a real game folder:** script areas, map scripts, texts in other languages, the night view, endings and holodisks, and the town generator. Their self tests pass outside Unity, in plain .NET, on small made-up games. Their scripts were compiled with sfall's `sslc` and played by the self test. Run the batch self test with both game folders before the next release.
 - Editor C# code compiles against the installed Unity 6000.6.12f1 editor libraries.
