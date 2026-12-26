@@ -55,11 +55,17 @@ namespace OFFalloutEditor
         private Vector2 rightClickStart = new Vector2(-9999f, -9999f);
         private ToolMode toolBeforeSelect = ToolMode.Select;
 
-        /// <summary>Right click: Select, or back to the tool used before it.</summary>
+        /// <summary>Right click: Select, or back to the tool used before it; between Select and Move when there is none.</summary>
         private void ToggleSelectTool()
         {
             if (tool == ToolMode.Area && StopGroupAction()) return;
-            if (tool == ToolMode.Select) { if (toolBeforeSelect != ToolMode.Select) tool = toolBeforeSelect; }
+            DropObjectDrag();
+            // From Select or Move: back to the tool used before. With none to go back to, the click changes between the two, so it always does something.
+            if (tool == ToolMode.Select || tool == ToolMode.Move)
+            {
+                if (toolBeforeSelect != ToolMode.Select && toolBeforeSelect != ToolMode.Move) tool = toolBeforeSelect;
+                else tool = tool == ToolMode.Select ? ToolMode.Move : ToolMode.Select;
+            }
             else { toolBeforeSelect = tool; tool = ToolMode.Select; }
             canvasDirty = true;
         }

@@ -129,7 +129,9 @@ Canvas controls:
 
 - Left click — use the active tool. A left click on the canvas also takes keyboard focus away from text fields, so the Delete key works after you edit a field.
 - Right or middle drag, or Alt + left drag — move the view.
-- Right click (without dragging) — switch to the **Select** tool, to pick an object already on the map. Right click again to go back to the tool you had before (for example **Place object** or **Draw building**).
+- With **Move**: press the left button on an object and drag — the object moves with the mouse, hex by hex, and is put down where you let go. Its blockers go along and the move is one **Undo** step. **Select** itself never moves an object.
+- **Select**, **Move**, **Select area** on the map bar, beside the name of the tool — choose one of these three tools with one click; the active one is lit. **< Turn** and **Turn >** beside them turn the selected object by 60 degrees; they are lit only when the picture of the object changes with the direction (critters always, walls never).
+- Right click (without dragging) — switch to the **Select** tool, to pick an object already on the map. Right click again to go back to the tool you had before (for example **Place object** or **Draw building**); with no tool to go back to, it changes between **Select** and **Move**. The mouse may move up to 10 pixels during the click.
 - Mouse wheel — zoom in when you scroll up and zoom out when you scroll down. The point under the mouse pointer stays under the pointer.
 - **Zoom -**, **Zoom +**, **Fit** on the map bar — change the zoom. **Fit** shows the whole map, centered in the canvas.
 - **Hide:** **Walls**, **Roofs**, **Objects**, **Critters** on the map bar — hide that layer on the canvas, for example to see inside buildings. A lit switch means the layer is hidden. **Objects** covers items, scenery and other objects. Hidden layers are only hidden in the editor; the map file keeps them.
@@ -147,7 +149,7 @@ Canvas controls:
 
 **UI size** (**-** and **+**, right end of the line under the top bar) sets the size of all text, buttons and panels, from 100% to 160% (120% at first). The editor remembers it. A small window uses a smaller size so the bars fit. The map is drawn at the full resolution of the screen.
 
-Tools (Build tab), in groups: **Basics** (**Select**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**, **Script area**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
+Tools (Build tab), in groups: **Basics** (**Select**, **Move**, **Select area**, **Place object**, **Delete**), **Build** (**Floor**, **Building**, **Wall**, **Door**, **Window**, **Cave**, and the **Cave planner...** button) and **Start and exits** (**Entrance**, **Exit grid**, **Script area**). These are what a first map needs. **More tools** opens the rest: **More ground** (**Roof**, **Fill**, **Fill selection**, **Erase**, **Road**, **Fill the ground...**), **Streets and ruins** (**Street**, **Ruin**) and **Helpers** (**Blocker**, **Tilesets...**). The editor remembers if **More tools** is open, and opens it when the active tool is in it. Closing it puts that tool away. The buttons have short names; the full name (for example **Draw building** for **Building**), what the tool does and its settings are right under its group.
 
 ## 5. Map tab
 
